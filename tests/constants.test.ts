@@ -59,6 +59,7 @@ describe("Model", () => {
   });
 
   it("has correct Google model values", () => {
+    expect(Model.Google.GEMINI_4_NEON).toBe("gemini-4-neon");
     expect(Model.Google.GEMINI_4_CARBON).toBe("gemini-4-carbon");
     expect(Model.Google.GEMINI_4_HYDROGEN).toBe("gemini-4-hydrogen");
     expect(Model.Google.GEMINI_4_ARGON).toBe("gemini-4-argon");

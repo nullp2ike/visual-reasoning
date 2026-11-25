@@ -107,6 +107,8 @@ export interface ReportHtmlOptions {
    * judge whose ranking chose them. Omitted: every model is shown.
    */
   defaultSeries?: { series: readonly string[]; rankJudge: string };
+  /** Other benchmarks published beside this report, linked under the title. */
+  benchLinks?: readonly { label: string; href: string }[];
 }
 
 /**
@@ -130,7 +132,14 @@ export function buildReportHtml(
     comparisonHref = "comparison.html",
     readOnly = false,
     defaultSeries,
+    benchLinks = [],
   } = options;
+  const benchLinksHtml =
+    benchLinks.length > 0
+      ? `<div class="meta">Also on this site: ${benchLinks
+          .map((link) => `<a href="${escapeHtml(link.href)}">${escapeHtml(link.label)}</a>`)
+          .join(" · ")}</div>`
+      : "";
   const payload = {
     scores,
     manifest: manifest.entries,
@@ -263,6 +272,7 @@ ${MODEL_FILTER_CSS}  .effort-filter { display: flex; flex-wrap: wrap; align-item
 <body${readOnly ? ' class="read-only"' : ""}>
 <main>
   <h1>Defect discovery benchmark</h1>
+  ${benchLinksHtml}
   ${aboutSectionHtml(
     scores,
     manifest,

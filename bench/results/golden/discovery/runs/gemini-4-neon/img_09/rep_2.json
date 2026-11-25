@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "model": "gemini-4-neon",
+  "provider": "google",
+  "imageId": "img_09",
+  "rep": 2,
+  "promptHash": "eb5cd65bcbb75ec155d3cf4ddaa2190b4e967d27e85b3d948f8bc90812282571",
+  "reasoningEffort": "medium",
+  "imageFidelity": "auto",
+  "maxTokens": 8192,
+  "timestamp": "2026-11-20T11:40:19.209Z",
+  "status": "ok",
+  "result": {
+    "summary": "Found 1 layout issue: a restaurant title in the 'Popular right now' section is unexpectedly clipped despite having ample horizontal space.",
+    "issues": [
+      {
+        "priority": "major",
+        "category": "layout",
+        "description": "In the 'Popular right now' section, the restaurant title 'Tokumaru Ramen' is abruptly clipped mid-character on the letter 'n' (appearing as 'Tokumaru Rameı'), even though there is plenty of unused horizontal space between the title and the '4.8 (500+)' rating on the right.",
+        "suggestion": "Remove the overly restrictive width constraint on the restaurant title container so it can expand to fill the available space before the rating, and apply graceful text truncation with an ellipsis (e.g., text-overflow: ellipsis) only when the title genuinely runs out of room."
+      }
+    ]
+  },
+  "usage": {
+    "inputTokens": 1605,
+    "outputTokens": 1073,
+    "reasoningTokens": 868,
+    "estimatedCost": 0.02091,
+    "durationSeconds": 26.036292624999973
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "model": "gemini-4-hydrogen",
+  "provider": "google",
+  "filename": "02_invalid_placeholder_data.png",
+  "imageSha256": "81cd8429e1976d1eb506c45b83e452ececb4e0be2d3b4ce968094671a1399d11",
+  "track": "verdict",
+  "rep": 5,
+  "reasoningEffort": "medium",
+  "imageFidelity": "auto",
+  "maxTokens": 8192,
+  "calls": [
+    {
+      "unit": "no-visual-defects",
+      "statementIds": [
+        "no-visual-defects"
+      ],
+      "statements": [
+        "This screen has no visual defects."
+      ],
+      "instructions": [
+        "A horizontally scrollable row (restaurant carousels, category filter chips) whose last item is only partially visible at the right screen edge, including that item's title being clipped by the edge, is a feature, not a defect.",
+        "Content cut off by the bottom of the viewport, such as a partially visible card at the end of a vertical list, is a feature, not a defect."
+      ],
+      "statementsHash": "4397983adaf9b950e7b2104b2a3c2b019bcbd2aa87ac81e1168152a6b83a84f0",
+      "libraryVersion": "0.30.0",
+      "libraryPromptHash": "3970b9a10f269e21026ca310c8004bd2058fd3ebd09a0d788d286bf385798a53",
+      "timestamp": "2026-11-20T11:42:47.360Z",
+      "status": "ok",
+      "answers": [
+        {
+          "statement": "This screen has no visual defects.",
+          "pass": false,
+          "reasoning": "In the 'Fastest near you' section, the 'Smash Bros Burgers' card displays '€NaN delivery' instead of a valid numeric delivery fee.",
+          "confidence": "high"
+        }
+      ],
+      "usage": {
+        "inputTokens": 1867,
+        "outputTokens": 676,
+        "reasoningTokens": 456,
+        "estimatedCost": 0.007870499999999999,
+        "durationSeconds": 16.95849116700003
+      }
+    }
+  ]
+}

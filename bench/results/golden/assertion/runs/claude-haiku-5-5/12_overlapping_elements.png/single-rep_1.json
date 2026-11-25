@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "model": "claude-haiku-5-5",
+  "provider": "anthropic",
+  "filename": "12_overlapping_elements.png",
+  "imageSha256": "4b1a061b19b2bd5e90a88866cd54132ec944c63b7f75add095111309ca6703ae",
+  "track": "single",
+  "rep": 1,
+  "reasoningEffort": "medium",
+  "imageFidelity": "auto",
+  "maxTokens": 8192,
+  "calls": [
+    {
+      "unit": "no-invalid-values",
+      "statementIds": [
+        "no-invalid-values"
+      ],
+      "statements": [
+        "No \"NaN\", \"undefined\" or \"null\" values are shown anywhere on the screen."
+      ],
+      "instructions": [],
+      "statementsHash": "ab62cfca1029d751f0e8d0674d870d67d95e0aed16a2c5e17cfa31610ce27544",
+      "libraryVersion": "0.30.0",
+      "libraryPromptHash": "3970b9a10f269e21026ca310c8004bd2058fd3ebd09a0d788d286bf385798a53",
+      "timestamp": "2026-11-20T14:56:34.336Z",
+      "status": "ok",
+      "answers": [
+        {
+          "statement": "No \"NaN\", \"undefined\" or \"null\" values are shown anywhere on the screen.",
+          "pass": true,
+          "reasoning": "All visible text (delivery addresses, category chips, promo banner, restaurant names, delivery fees like €0.90, €2.40, €1.90, ratings, and times) is valid. No NaN, undefined, or null strings are visible. The overlapping text under Tokumaru Ramen Bar is garbled layout, not an invalid value.",
+          "confidence": "high"
+        }
+      ],
+      "usage": {
+        "inputTokens": 2333,
+        "outputTokens": 413,
+        "cachedInputTokens": 0,
+        "estimatedCost": 0.0004398,
+        "durationSeconds": 2.4461266659982503
+      }
+    },
+    {
+      "unit": "no-text-overlap",
+      "statementIds": [
+        "no-text-overlap"
+      ],
+      "statements": [
+        "No text overlaps other text."
+      ],
+      "instructions": [],
+      "statementsHash": "423adcdcccca0813e9287fa6a6da14e3eddb11a14b6143854819a9d484cc0f32",
+      "libraryVersion": "0.30.0",
+      "libraryPromptHash": "3970b9a10f269e21026ca310c8004bd2058fd3ebd09a0d788d286bf385798a53",
+      "timestamp": "2026-11-20T14:56:36.822Z",
+      "status": "ok",
+      "answers": [
+        {
+          "statement": "No text overlaps other text.",
+          "pass": false,
+          "reasoning": "The delivery time and delivery fee text on the Tokumaru Ramen Bar card are rendered on top of each other at the bottom-left of the card, causing overlapping text. All other visible text appears separated.",
+          "confidence": "high"
+        }
+      ],
+      "usage": {
+        "inputTokens": 2314,
+        "outputTokens": 371,
+        "cachedInputTokens": 0,
+        "estimatedCost": 0.0004169,
+        "durationSeconds": 2.2384871670007707
+      }
+    }
+  ]
+}

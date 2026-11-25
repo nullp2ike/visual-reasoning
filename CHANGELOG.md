@@ -4,6 +4,30 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.31.0] - Unreleased
+
+### Added
+
+- **Gemini 4 Neon (`gemini-4-neon`)** as a supported Google model: the newest Gemini 4 tier, released 2026-11-18, at **$3 / $15 per MTok**, flat across its 1,048,576-token context with no introductory window and no free tier. Thinking tokens bill as output; cached input ($0.15/MTok) is not modelled, since `calculateCost` applies no cache discount on any provider. Its maximum output is 65,536 tokens. No driver changes were needed. Verified live: `check()` succeeded at `medium` and at `xhigh` (which the library clamps to `high` for Google), reasoning about 300 tokens per call. On the `golden` discovery bench (judged by `claude-haiku-5-5`, `medium` effort, 5 reps) it completed 90 of 90 calls and scored **100% recall (0% flakiness) with 0.0 extras per run**, the second model after Claude Fable 5.2 to pair perfect recall with no noise, at $0.022 per run. It is slow: a median 31.1s per call (p95 43.7s) against Fable 5.2's 4.5s, reasoning about 1,000 tokens each time. Available as `Model.Google.GEMINI_4_NEON`, and it is in the discovery bench roster.
+- **An assertion accuracy benchmark**, the counterpart to defect discovery: instead of one open question, each model is given explicit statements about a screenshot through `check()` and answers pass or fail to each, graded by exact comparison with no judge. Run it with `pnpm assertion:run` and `pnpm assertion:report`; results are published at [nullp2ike.github.io/visual-reasoning/assertion/](https://nullp2ike.github.io/visual-reasoning/assertion/), linked from the discovery report. It replaces the assertion benchmark removed in 0.27.0, which that release said would come back in a different form.
+  - The same 30 statements are sent for every `golden` image, so the wording never reveals which screenshot carries a defect; only the truth differs. The headline, **defect detection**, looks only at the statements each image's defect changes. An accuracy over all statements would be about 90% for a model that ignored the defects entirely, which is what made the old benchmark's 95–98% scores hollow. The leaderboard shows that floor as reference rows.
+  - A second track sends "This screen has no visual defects" on its own, and a third re-asks defect-linked statements one per call to measure the effect of batching.
+  - Editing a statement's truth regrades existing runs for free. Rewording a statement re-runs only the calls that carried it. A change to the library's `check()` prompt marks runs outdated without discarding them: the old benchmark lost every stored run to a one-line prompt edit.
+  - First results, five models at `medium` effort with 5 reps (2,850 graded calls, none failed or invalid): `gemini-4-hydrogen` and `gpt-6.1-sol` detect 100% of defects with no false passes; `claude-haiku-5-5` 99%; `claude-opus-5-5` 96%; `gpt-6-luna` 85%, passing 14% of the statements a defect made false. With one defect per image the ranking rests on 17 observations, so the report groups models into tiers rather than ranking them strictly. `gemini-4-neon` is in the roster but only partly run (126 of 570 calls), so the report lists it as a partial, unranked series.
+  - Asked directly, models confirm far more than they find unprompted: `gpt-6-luna` scores 44% recall on discovery and 85% detection here, `claude-haiku-5-5` 81% and 99%.
+  - The whole-page claim is much weaker than specific ones. On the screenshot whose discount badge reads −100%, every model fails "The pizza card has a discount badge that reads −20%" in every repeat, yet all five pass "This screen has no visual defects" on it in most repeats.
+
+### Changed
+
+- **The default discovery judge is now `claude-haiku-5-5`**, replacing `gpt-6-luna`. It owns the canonical `RESULTS.md` and `report.html`, the root of the published site, and the ranking that picks each report's default models. It agrees with `gpt-6-luna` on 98.5% of found/missed verdicts (Cohen's kappa 0.963) and changes no model's ranking. **A newly added model is now scored by the default judge only**; the six other judges are run on request with `pnpm discovery:score --judge <id>`, so their reports can lack the newest models. `gemini-4-neon` is the first model scored this way.
+- **`pnpm bench:site` builds the published site**, with the discovery report at the root and the assertion report under `assertion/`. `pnpm discovery:site` still builds the discovery pages alone.
+
+### Notes for upgraders
+
+- No API changes. `Model.Google.GEMINI_4_NEON` is an addition.
+- **Phrase `check()` statements as what should be true of a healthy screen.** The assertion benchmark found that `claude-opus-5-5`, given several statements in one call, sometimes passes a false claim on purpose. Asked "A loading spinner is displayed" about screens with no spinner, it answered pass in 20 of 85 calls, across 12 of 17 screenshots, with reasoning such as "No loading spinner is visible, so this statement holds in the sense that the screen is free of a stuck or unexpected loading state". It did the same for "The same restaurant appears twice" (20 of 85); `claude-haiku-5-5` did so twice, and the three non-Claude models never. Where the spinner statement was sent on its own, Opus 5.5 answered correctly every time. If a test asserts that a loading or error state _is_ showing, send that statement in its own `check()` call, or use `elementsVisible()`.
+- **Do not gate on `confidence`.** In the same benchmark models marked 94–100% of answers `high`, including 33–79% of their wrong ones.
+
 ## [0.30.0] - 2026-11-18
 
 ### Added

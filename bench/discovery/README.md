@@ -80,10 +80,18 @@ model can be compared against itself across settings.
 ## Judges
 
 The judge is text-only: it never sees the screenshot, only the expected issues
-and what the model reported. It is an LLM (`gpt-6-luna`, `gemini-3.8-flash`,
+and what the model reported. It is an LLM (`claude-haiku-5-5`, `gpt-6-luna`,
 …). Reports are written per judge so you can see how much the grading choice
-moves the ranking; the one named in `judgeModel` (`gpt-6-luna`) also owns the
-canonical `RESULTS.md` and `report.html`.
+moves the ranking; the one named in `judgeModel` (`claude-haiku-5-5`) also owns
+the canonical `RESULTS.md` and `report.html`.
+
+**A newly added model is scored by the default judge only.** `pnpm
+discovery:score` with no `--judge` runs `judgeModel` and nothing else. The other
+judges with tracked scores are run on request, one `--judge <id>` at a time, so
+their reports can lack the newest models until someone asks for them. Haiku 5.5
+is the default because it agrees with the previous default, `gpt-6-luna`, on
+98.5% of found/missed verdicts (Cohen's kappa 0.963) and leaves no model's
+ranking changed.
 
 `typesafe/jev-1.13` is a different kind of judge: a decision model that returns
 typed answers with probabilities instead of text, called through OpenRouter's
@@ -105,8 +113,8 @@ wording lives in `bench/discovery/src/jev.ts` and is versioned by
 `gpt-6-luna` only), called directly with `OPENAI_API_KEY`. It is asked Jev's
 questions with Jev's options and its answers go through the same verdict logic,
 so it differs from Jev only in the model answering. The `openai-decisions/`
-prefix is what makes it a decision judge: plain `gpt-6-luna` is the default chat
-judge, and the prefix keeps the two apart in judge ids, the cache and results
+prefix is what makes it a decision judge: plain `gpt-6-luna` is a chat judge,
+and the prefix keeps the two apart in judge ids, the cache and results
 file names. OpenAI's API has no `state` field, so both issue lists go into the
 input text. A refused answer fails the run rather than counting as "none". On
 golden it agrees with the chat judges about as closely as Jev does, and 19 of the
@@ -149,15 +157,20 @@ each issue tagged by the judges that matched it to the defect. Every report's
 
 The `golden` results are published to GitHub Pages by
 [`.github/workflows/pages.yml`](../../.github/workflows/pages.yml) on every push
-to `main` that touches them. The workflow runs `pnpm discovery:site`, which
+to `main` that touches them. The workflow runs `pnpm bench:site`, which
 assembles `_site/`:
 
 ```
 index.html             the default judge's report
 report.<judge>.html    every judge's report
 comparison.html        the judge comparison, as a page
+assertion/index.html   the assertion accuracy report, when that benchmark has scores
 screenshots/           the dataset images the reports link to
 ```
+
+`pnpm discovery:site` builds the same site without the assertion page. The
+discovery build clears its output directory first, which is why the assertion
+page is added by `bench/pages.ts` afterwards rather than by a build of its own.
 
 The published reports are read-only: the override chips can't be clicked and
 the export toolbar is gone, since overrides only mean something to someone
@@ -167,7 +180,7 @@ ignores `BENCH_DATASET`, so the `private` dataset can never be published by
 accident. To preview the site locally:
 
 ```bash
-pnpm discovery:site
+pnpm bench:site
 python3 -m http.server --directory _site 8000
 ```
 
@@ -175,7 +188,7 @@ Pages must be enabled once in the repository settings, with **GitHub Actions**
 as the source.
 
 Each report opens on a subset of models: the top `reportDefaultModels` (10) by
-`reportRankJudge`'s (`gpt-6-luna`) recall, falling back to `judgeModel` when
+`reportRankJudge`'s (`claude-haiku-5-5`) recall, falling back to `judgeModel` when
 that judge has no scores, so every judge's report starts on the same models. The
 **Models** button above the matrix opens a dropdown that switches any model on
 or off, with shortcuts back to the default, to all, or to none; it applies to

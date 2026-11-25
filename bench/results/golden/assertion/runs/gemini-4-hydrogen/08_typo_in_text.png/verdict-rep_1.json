@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "model": "gemini-4-hydrogen",
+  "provider": "google",
+  "filename": "08_typo_in_text.png",
+  "imageSha256": "f5d74da99b45d07250b0da7bed8661ad16582344025e931da42f724acb100c24",
+  "track": "verdict",
+  "rep": 1,
+  "reasoningEffort": "medium",
+  "imageFidelity": "auto",
+  "maxTokens": 8192,
+  "calls": [
+    {
+      "unit": "no-visual-defects",
+      "statementIds": [
+        "no-visual-defects"
+      ],
+      "statements": [
+        "This screen has no visual defects."
+      ],
+      "instructions": [
+        "A horizontally scrollable row (restaurant carousels, category filter chips) whose last item is only partially visible at the right screen edge, including that item's title being clipped by the edge, is a feature, not a defect.",
+        "Content cut off by the bottom of the viewport, such as a partially visible card at the end of a vertical list, is a feature, not a defect."
+      ],
+      "statementsHash": "4397983adaf9b950e7b2104b2a3c2b019bcbd2aa87ac81e1168152a6b83a84f0",
+      "libraryVersion": "0.30.0",
+      "libraryPromptHash": "3970b9a10f269e21026ca310c8004bd2058fd3ebd09a0d788d286bf385798a53",
+      "timestamp": "2026-11-20T11:43:55.806Z",
+      "status": "ok",
+      "answers": [
+        {
+          "statement": "This screen has no visual defects.",
+          "pass": false,
+          "reasoning": "There is a spelling mistake in the search bar placeholder text ('Restarants' instead of 'Restaurants'). All other layout elements, typography, and icons appear properly aligned.",
+          "confidence": "high"
+        }
+      ],
+      "usage": {
+        "inputTokens": 1867,
+        "outputTokens": 871,
+        "reasoningTokens": 669,
+        "estimatedCost": 0.009333000000000001,
+        "durationSeconds": 23.111408125000075
+      }
+    }
+  ]
+}

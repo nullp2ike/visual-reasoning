@@ -103,6 +103,7 @@ export const Model = {
     GPT_5_MINI: "gpt-5-mini",
   },
   Google: {
+    GEMINI_4_NEON: "gemini-4-neon",
     GEMINI_4_CARBON: "gemini-4-carbon",
     GEMINI_4_HYDROGEN: "gemini-4-hydrogen",
     GEMINI_4_ARGON: "gemini-4-argon",

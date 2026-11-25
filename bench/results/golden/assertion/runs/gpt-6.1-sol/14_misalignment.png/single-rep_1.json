@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 1,
+  "model": "gpt-6.1-sol",
+  "provider": "openai",
+  "filename": "14_misalignment.png",
+  "imageSha256": "040e6100180cae19b1758ce0b3b425173a5211a22bd6a19897718669b52b4f76",
+  "track": "single",
+  "rep": 1,
+  "reasoningEffort": "medium",
+  "imageFidelity": "auto",
+  "maxTokens": 8192,
+  "calls": [
+    {
+      "unit": "carousel-aligned",
+      "statementIds": [
+        "carousel-aligned"
+      ],
+      "statements": [
+        "The restaurant cards in the \"Fastest near you\" row are top-aligned with each other."
+      ],
+      "instructions": [],
+      "statementsHash": "03e429d8e09d96bec6e07bea3c353cd65aa87821327d4209f112fc0609fa8c51",
+      "libraryVersion": "0.30.0",
+      "libraryPromptHash": "3970b9a10f269e21026ca310c8004bd2058fd3ebd09a0d788d286bf385798a53",
+      "timestamp": "2026-11-20T14:53:01.350Z",
+      "status": "ok",
+      "answers": [
+        {
+          "statement": "The restaurant cards in the \"Fastest near you\" row are top-aligned with each other.",
+          "pass": false,
+          "reasoning": "The first and third card images begin at approximately y=631, while the middle card image begins at approximately y=659. Its text is also shifted downward.",
+          "confidence": "high"
+        }
+      ],
+      "usage": {
+        "inputTokens": 2127,
+        "outputTokens": 214,
+        "reasoningTokens": 0,
+        "cachedInputTokens": 0,
+        "estimatedCost": 0.006394,
+        "durationSeconds": 8.191941208001227
+      }
+    },
+    {
+      "unit": "duplicate-restaurant",
+      "statementIds": [
+        "duplicate-restaurant"
+      ],
+      "statements": [
+        "The same restaurant appears twice in the \"Fastest near you\" row."
+      ],
+      "instructions": [],
+      "statementsHash": "e50844cb120e794096c73b52faa8f19dc43b13abace3b8a5ce6a433128157792",
+      "libraryVersion": "0.30.0",
+      "libraryPromptHash": "3970b9a10f269e21026ca310c8004bd2058fd3ebd09a0d788d286bf385798a53",
+      "timestamp": "2026-11-20T14:53:09.581Z",
+      "status": "ok",
+      "answers": [
+        {
+          "statement": "The same restaurant appears twice in the \"Fastest near you\" row.",
+          "pass": false,
+          "reasoning": "The visible cards show Green Bowl Poké, Smash Bros Burgers, and a partially visible Trattoria Picco… card, each with a different name and image.",
+          "confidence": "high"
+        }
+      ],
+      "usage": {
+        "inputTokens": 2122,
+        "outputTokens": 196,
+        "reasoningTokens": 0,
+        "cachedInputTokens": 2119,
+        "estimatedCost": 0.0062039999999999994,
+        "durationSeconds": 17.70308499999903
+      }
+    },
+    {
+      "unit": "home-tab-active",
+      "statementIds": [
+        "home-tab-active"
+      ],
+      "statements": [
+        "The \"Home\" tab is highlighted as the active tab in the bottom navigation bar."
+      ],
+      "instructions": [],
+      "statementsHash": "23523fda965d9b5ad098107ee2272ae327967ec460e1e325bb9a76ebf5412477",
+      "libraryVersion": "0.30.0",
+      "libraryPromptHash": "3970b9a10f269e21026ca310c8004bd2058fd3ebd09a0d788d286bf385798a53",
+      "timestamp": "2026-11-20T14:53:27.328Z",
+      "status": "ok",
+      "answers": [
+        {
+          "statement": "The \"Home\" tab is highlighted as the active tab in the bottom navigation bar.",
+          "pass": true,
+          "reasoning": "The Home icon and label are green, while Search, Orders, and Profile are gray, clearly indicating Home is active.",
+          "confidence": "high"
+        }
+      ],
+      "usage": {
+        "inputTokens": 2124,
+        "outputTokens": 118,
+        "reasoningTokens": 0,
+        "cachedInputTokens": 2121,
+        "estimatedCost": 0.0054280000000000005,
+        "durationSeconds": 8.2053291249983
+      }
+    },
+    {
+      "unit": "pizza-discount-20",
+      "statementIds": [
+        "pizza-discount-20"
+      ],
+      "statements": [
+        "The pizza card has a discount badge that reads \"−20%\"."
+      ],
+      "instructions": [],
+      "statementsHash": "9139ffa21b13a75379385cf7bafd4cb5fd7ead0a69ed39f7f2971319afd8d153",
+      "libraryVersion": "0.30.0",
+      "libraryPromptHash": "3970b9a10f269e21026ca310c8004bd2058fd3ebd09a0d788d286bf385798a53",
+      "timestamp": "2026-11-20T14:53:35.566Z",
+      "status": "ok",
+      "answers": [
+        {
+          "statement": "The pizza card has a discount badge that reads \"−20%\".",
+          "pass": true,
+          "reasoning": "A white badge with green text reading “−20%” is clearly visible at the upper-left corner of the pizza card.",
+          "confidence": "high"
+        }
+      ],
+      "usage": {
+        "inputTokens": 2122,
+        "outputTokens": 114,
+        "reasoningTokens": 0,
+        "cachedInputTokens": 2119,
+        "estimatedCost": 0.005384,
+        "durationSeconds": 9.717724834000691
+      }
+    }
+  ]
+}

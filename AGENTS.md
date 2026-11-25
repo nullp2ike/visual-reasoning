@@ -17,6 +17,11 @@ Run all checks: `pnpm typecheck && pnpm lint && pnpm test && pnpm build`
 
 ## Benchmarks
 
+- **Two benchmarks share the datasets.** Defect discovery (`bench/discovery/`, `pnpm discovery:*`) asks one open question and is graded by an LLM judge. Assertion accuracy (`bench/assertion/`, `pnpm assertion:*`) sends true/false statements through `check()` and is graded by exact comparison. `pnpm bench:site` publishes both.
+- **Assertion ground truth is `bench/datasets/<id>/assertions.json`.** Editing a statement's `default`, `flips`, `role`, `skip` or `category` regrades existing runs for free: re-run `pnpm assertion:report` only, and bump `revision`. Rewording a statement or changing its `batch` stales the calls that carried it; the next `pnpm assertion:run` re-runs just those. A change to the library's `check()` prompt never stales assertion runs: it marks them outdated, and `--refresh-outdated` re-runs them.
+- **Verify assertion truth by eye.** View every screenshot before adding or changing a statement. Truth cannot be inferred from a defect's name: on `golden` the `€NaN` fee is on a carousel card, not the card the filename suggests.
+- **Never import a bench `run.ts`.** Both run a sweep on import. Shared logic belongs in a module beside it.
+- **Score a newly added model with the default discovery judge only.** That is `judgeModel` in `bench/bench.config.ts`, currently `claude-haiku-5-5`: run `pnpm discovery:score` with no `--judge`. Run another judge only when asked to, with `--judge <id>`. Do not sweep every judge with tracked scores just because their files exist.
 - **A discovery dataset has exactly one prompt: `bench/datasets/<id>/prompt.md`.** There are no prompt variants and no `--prompt` flag. To benchmark a different wording, create a new dataset directory with its own `prompt.md` rather than editing an existing one: editing it changes the prompt hash, so the manifest guard refuses to run until `--force`, and the next `discovery:run` re-runs every cell for that dataset.
 
 ## Development rules
@@ -39,7 +44,8 @@ Run all checks: `pnpm typecheck && pnpm lint && pnpm test && pnpm build`
 - `src/templates/` — Built-in prompt templates
 - `src/types.ts` — Shared types and Zod schemas
 - `src/errors.ts` — Typed error classes
-- `tests/` — Mirrors src/ structure
+- `bench/` — Benchmark harnesses (`discovery/`, `assertion/`, `video/`), their datasets and tracked results
+- `tests/` — Mirrors src/ structure; `tests/bench/` mirrors `bench/`
 
 ## Naming conventions
 

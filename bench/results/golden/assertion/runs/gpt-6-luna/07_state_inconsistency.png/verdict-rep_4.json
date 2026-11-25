@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "model": "gpt-6-luna",
+  "provider": "openai",
+  "filename": "07_state_inconsistency.png",
+  "imageSha256": "f320cfac83dd6ebcb5e62b8c3ee9ed33d3abf97e97e2cc872fd4b1add3d62424",
+  "track": "verdict",
+  "rep": 4,
+  "reasoningEffort": "medium",
+  "imageFidelity": "auto",
+  "maxTokens": 8192,
+  "calls": [
+    {
+      "unit": "no-visual-defects",
+      "statementIds": [
+        "no-visual-defects"
+      ],
+      "statements": [
+        "This screen has no visual defects."
+      ],
+      "instructions": [
+        "A horizontally scrollable row (restaurant carousels, category filter chips) whose last item is only partially visible at the right screen edge, including that item's title being clipped by the edge, is a feature, not a defect.",
+        "Content cut off by the bottom of the viewport, such as a partially visible card at the end of a vertical list, is a feature, not a defect."
+      ],
+      "statementsHash": "4397983adaf9b950e7b2104b2a3c2b019bcbd2aa87ac81e1168152a6b83a84f0",
+      "libraryVersion": "0.30.0",
+      "libraryPromptHash": "3970b9a10f269e21026ca310c8004bd2058fd3ebd09a0d788d286bf385798a53",
+      "timestamp": "2026-11-20T11:37:20.249Z",
+      "status": "ok",
+      "answers": [
+        {
+          "statement": "This screen has no visual defects.",
+          "pass": false,
+          "reasoning": "A prominent loading spinner overlays the ramen restaurant image and obscures it, creating a visible defect.",
+          "confidence": "high"
+        }
+      ],
+      "usage": {
+        "inputTokens": 2197,
+        "outputTokens": 322,
+        "reasoningTokens": 175,
+        "cachedInputTokens": 2194,
+        "estimatedCost": 0.0003807,
+        "durationSeconds": 27.437615375000053
+      }
+    }
+  ]
+}

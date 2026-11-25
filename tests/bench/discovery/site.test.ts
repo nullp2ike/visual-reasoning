@@ -53,13 +53,13 @@ describe("buildSite", () => {
     expect(summary.judges).toContain("gpt-5.6-luna");
 
     const index = await readFile(join(out, "index.html"), "utf8");
-    expect(index).toContain("judge gpt-6-luna");
+    expect(index).toContain("judge claude-haiku-5-5");
     expect(index).toContain("const READ_ONLY = true;");
     expect(index).toContain('"imageBase":"screenshots"');
     expect(index).toContain('<a href="comparison.html">comparison</a>');
     // Every judge's page opens on the same top models, ranked by the configured judge.
     const defaults = /"defaultSeries":(\[[^\]]*\]),"defaultSeriesJudge":"([^"]+)"/.exec(index);
-    expect(defaults?.[2]).toBe("gpt-6-luna");
+    expect(defaults?.[2]).toBe("claude-haiku-5-5");
     expect(JSON.parse(defaults?.[1] ?? "[]")).toHaveLength(10);
     const gemini = await readFile(join(out, "report.gemini-3.8-flash.html"), "utf8");
     expect(gemini).toContain(`"defaultSeries":${defaults?.[1] ?? ""}`);
