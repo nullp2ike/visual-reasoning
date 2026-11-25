@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "model": "gemini-4-hydrogen",
+  "provider": "google",
+  "filename": "09_text_truncation.png",
+  "imageSha256": "78f2c149f82bf5153e59f3ec296bcec9fe030cb8312c9818a70d85d91f6b5362",
+  "track": "verdict",
+  "rep": 4,
+  "reasoningEffort": "medium",
+  "imageFidelity": "auto",
+  "maxTokens": 8192,
+  "calls": [
+    {
+      "unit": "no-visual-defects",
+      "statementIds": [
+        "no-visual-defects"
+      ],
+      "statements": [
+        "This screen has no visual defects."
+      ],
+      "instructions": [
+        "A horizontally scrollable row (restaurant carousels, category filter chips) whose last item is only partially visible at the right screen edge, including that item's title being clipped by the edge, is a feature, not a defect.",
+        "Content cut off by the bottom of the viewport, such as a partially visible card at the end of a vertical list, is a feature, not a defect."
+      ],
+      "statementsHash": "4397983adaf9b950e7b2104b2a3c2b019bcbd2aa87ac81e1168152a6b83a84f0",
+      "libraryVersion": "0.30.0",
+      "libraryPromptHash": "3970b9a10f269e21026ca310c8004bd2058fd3ebd09a0d788d286bf385798a53",
+      "timestamp": "2026-11-20T11:44:18.945Z",
+      "status": "ok",
+      "answers": [
+        {
+          "statement": "This screen has no visual defects.",
+          "pass": false,
+          "reasoning": "The title 'Tokumaru Ramen' under the 'Popular right now' card is visually clipped mid-character on the letter 'n' even though there is plenty of available space to the right.",
+          "confidence": "high"
+        }
+      ],
+      "usage": {
+        "inputTokens": 1867,
+        "outputTokens": 1023,
+        "reasoningTokens": 782,
+        "estimatedCost": 0.010473,
+        "durationSeconds": 11.636735041999957
+      }
+    }
+  ]
+}

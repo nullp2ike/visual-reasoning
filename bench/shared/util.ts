@@ -121,12 +121,20 @@ export function inferProvider(model: string): ProviderName {
  * in-flight runs that produce an identical (expected, reported) pair race on
  * one cache path. With a fixed `.tmp` suffix the first rename wins and the
  * second fails with ENOENT, killing the whole scoring pass.
+ *
+ * `compact` writes a single line. For generated files that are committed but
+ * never read by a person, where indentation is most of the bytes.
  */
-export async function atomicWriteJson(filePath: string, value: unknown): Promise<void> {
+export async function atomicWriteJson(
+  filePath: string,
+  value: unknown,
+  options: { compact?: boolean } = {},
+): Promise<void> {
   await mkdir(dirname(filePath), { recursive: true });
   const tmpPath = `${filePath}.${randomUUID()}.tmp`;
   try {
-    await writeFile(tmpPath, JSON.stringify(value, null, 2) + "\n", "utf8");
+    const json = options.compact ? JSON.stringify(value) : JSON.stringify(value, null, 2);
+    await writeFile(tmpPath, json + "\n", "utf8");
     await rename(tmpPath, filePath);
   } catch (error) {
     await rm(tmpPath, { force: true });

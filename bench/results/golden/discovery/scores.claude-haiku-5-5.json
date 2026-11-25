@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-11-18T11:33:14.395Z",
+  "generatedAt": "2026-11-20T11:46:34.900Z",
   "prompt": "What looks visually broken on this page?\n\nDo not report the following (treat these as features, not defects):\n- A horizontally scrollable row (restaurant carousels, category filter chips) whose last item is only partially visible at the right screen edge, including that item's title being clipped by the edge.\n- Content cut off by the bottom of the viewport, such as a partially visible card at the end of a vertical list.",
   "promptHash": "eb5cd65bcbb75ec155d3cf4ddaa2190b4e967d27e85b3d948f8bc90812282571",
   "reasoningEffort": "medium",
@@ -29,6 +29,27 @@
       "meanOutputTokens": 275.5444444444444,
       "meanReasoningTokens": null,
       "cacheHitRate": 0
+    },
+    {
+      "series": "gemini-4-neon",
+      "model": "gemini-4-neon",
+      "provider": "google",
+      "reasoningEffort": "medium",
+      "okRuns": 90,
+      "failedRuns": 0,
+      "meanRecall": 1,
+      "anyRecall": 1,
+      "flakiness": 0,
+      "extrasPerRun": 0,
+      "noBugsCleanRate": 1,
+      "latencyMedianSeconds": 31.126436958,
+      "latencyP95Seconds": 43.67039704199997,
+      "meanCostPerRun": 0.022303499999999993,
+      "totalCost": 2.0073149999999993,
+      "meanInputTokens": 1605,
+      "meanOutputTokens": 1165.9,
+      "meanReasoningTokens": 1017.8,
+      "cacheHitRate": null
     },
     {
       "series": "claude-opus-5-5",
@@ -2426,7 +2447,7 @@
           "matchedReportedIndexes": [
             0
           ],
-          "reasoning": "Reported issue 0 identifies the same misspelling of 'Restaurants' as 'Restarants' in the search bar placeholder text.",
+          "reasoning": "Reported issue identifies the same misspelling of 'Restaurants' as 'Restarants' in the search placeholder text.",
           "overridden": false
         }
       ],
@@ -2531,7 +2552,7 @@
           "matchedReportedIndexes": [
             0
           ],
-          "reasoning": "Reported issue 0 identifies the same misspelling 'Restarants' for 'Restaurants' in the search bar placeholder.",
+          "reasoning": "Reported issue identifies the same misspelling of 'Restaurants' as 'Restarants' in the search placeholder text.",
           "overridden": false
         }
       ],
@@ -5009,7 +5030,7 @@
           "matchedReportedIndexes": [
             0
           ],
-          "reasoning": "Reported issue describes the same delivery fee displaying €NaN, though scoped to one restaurant card, which still matches the defect.",
+          "reasoning": "The reported issue describes the same delivery fee displaying €NaN, though it specifies it on a particular restaurant card in the carousel.",
           "overridden": false
         }
       ],
@@ -8868,7 +8889,7 @@
           "matchedReportedIndexes": [
             0
           ],
-          "reasoning": "Reported issue 0 describes the same missing icon on the Orders tab in the bottom navigation bar.",
+          "reasoning": "Reported issue 0 describes the Orders tab in the bottom nav bar missing its icon, matching the expected defect exactly.",
           "overridden": false
         }
       ],
@@ -9264,7 +9285,7 @@
           "matchedReportedIndexes": [
             0
           ],
-          "reasoning": "Reported issue flags the misspelling of 'Restaurants' as 'Restarants' in the search placeholder, matching the expected defect.",
+          "reasoning": "Reported issue identifies the same misspelling of 'Restaurants' as 'Restarants' in the search placeholder, matching the expected defect.",
           "overridden": false
         }
       ],
@@ -18735,7 +18756,7 @@
           "matchedReportedIndexes": [
             0
           ],
-          "reasoning": "Reported issue 0 identifies the same misspelling of 'Restaurants' as 'Restarants' in the search bar placeholder text.",
+          "reasoning": "Reported issue 0 identifies the same misspelling of 'Restaurants' as 'Restarants' in the search bar placeholder, which is the same defect.",
           "overridden": false
         }
       ],
@@ -31621,7 +31642,7 @@
           "matchedReportedIndexes": [
             0
           ],
-          "reasoning": "Reported issue describes the section header showing the raw key home_feed.popular_title instead of translated text, matching the expected defect.",
+          "reasoning": "Reported issue describes the section header showing the raw key 'home_feed.popular_title' instead of translated text, matching the expected defect.",
           "overridden": false
         }
       ],
@@ -48406,7 +48427,7 @@
           "matchedReportedIndexes": [
             0
           ],
-          "reasoning": "Reported issue describes two identical 'Green Bowl Poké' cards in the carousel section, matching the duplicate card defect.",
+          "reasoning": "Reported issue describes two identical Green Bowl Poké cards appearing side-by-side in the Fastest near you section, matching the duplicate card defect.",
           "overridden": false
         }
       ],
@@ -50163,7 +50184,7 @@
           "matchedReportedIndexes": [
             0
           ],
-          "reasoning": "The reported missing image for the restaurant listing matches the expected failed-to-load restaurant cover image defect.",
+          "reasoning": "Reported missing image for the restaurant Tokumaru Ramen Bar matches the failed-to-load restaurant cover image defect.",
           "overridden": false
         }
       ],
@@ -51081,7 +51102,7 @@
           "matchedReportedIndexes": [
             0
           ],
-          "reasoning": "Reported issue identifies the same misspelling 'Restarants' in the search placeholder, matching the expected typo defect.",
+          "reasoning": "Reported issue identifies the same misspelling 'Restarants' in the search placeholder, matching the expected typo of Restaurants.",
           "overridden": false
         }
       ],
@@ -54265,7 +54286,7 @@
           "matchedReportedIndexes": [
             0
           ],
-          "reasoning": "Reported issue 0 describes the same misspelling of 'Restaurants' as 'Restarants' in the search bar placeholder.",
+          "reasoning": "Reported issue 0 describes the same misspelling of 'Restaurants' as 'Restarants' in the same UI element, the search bar placeholder.",
           "overridden": false
         }
       ],
@@ -54301,7 +54322,7 @@
           "matchedReportedIndexes": [
             0
           ],
-          "reasoning": "Reported issue 0 identifies the same misspelling 'Restarants' for 'Restaurants' in the search bar placeholder, matching the expected defect.",
+          "reasoning": "Reported issue 0 describes the same misspelling 'Restarants' instead of 'Restaurants', in the search bar placeholder which is the same text element.",
           "overridden": false
         }
       ],
@@ -56104,7 +56125,7 @@
           "matchedReportedIndexes": [
             0
           ],
-          "reasoning": "Reported issue describes the section header showing the raw localization key home_feed.popular_title instead of translated text, the same defect.",
+          "reasoning": "The reported section header showing the raw localization key 'home_feed.popular_title' matches the expected defect exactly.",
           "overridden": false
         }
       ],
@@ -63279,7 +63300,7 @@
           "matchedReportedIndexes": [
             0
           ],
-          "reasoning": "Reported issue 0 identifies the same misspelling 'Restarants' for 'Restaurants', though it locates it in the search bar placeholder.",
+          "reasoning": "Reported issue 0 identifies the same misspelling 'Restarants' instead of 'Restaurants' in the same element context.",
           "overridden": false
         }
       ],
@@ -69228,7 +69249,7 @@
           "matchedReportedIndexes": [
             0
           ],
-          "reasoning": "Reported issue describes the same missing icon on the Orders tab in the bottom navigation bar.",
+          "reasoning": "Reported issue describes the missing icon on the Orders tab in the bottom navigation bar, matching the expected defect exactly.",
           "overridden": false
         }
       ],
@@ -70812,7 +70833,7 @@
           "matchedReportedIndexes": [
             0
           ],
-          "reasoning": "The reported home indicator bar overlapping the bottom tab bar icons describes the same black bar and icon overlap, though it does not mention the cut-off labels.",
+          "reasoning": "The reported home indicator bar overlapping the bottom tab bar icons matches the black bar overlapping icons, though it does not mention the cut-off labels.",
           "overridden": false
         }
       ],
@@ -74476,7 +74497,7 @@
           "matchedReportedIndexes": [
             0
           ],
-          "reasoning": "Reported issue describes the section heading showing the raw key 'home_feed.popular_title' instead of readable text, the same defect.",
+          "reasoning": "Reported issue describes the section heading showing the raw localization key home_feed.popular_title instead of readable text, matching the expected defect.",
           "overridden": false
         }
       ],
@@ -77565,6 +77586,3161 @@
       }
     },
     {
+      "model": "gemini-4-neon",
+      "series": "gemini-4-neon",
+      "imageId": "img_01",
+      "rep": 1,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "major",
+          "category": "content",
+          "description": "The section heading displays the raw localization key 'home_feed.popular_title' instead of human-readable text.",
+          "suggestion": "Add the missing translation entry for 'home_feed.popular_title' (for example, 'Popular near you') in the localization bundle or fix the i18n key mapping."
+        }
+      ],
+      "summary": "Found 1 major content issue: an untranslated localization key is displayed as a section heading.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "Reported issue describes the same section heading showing the raw localization key home_feed.popular_title instead of translated text.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1605,
+        "outputTokens": 886,
+        "reasoningTokens": 749,
+        "estimatedCost": 0.018105,
+        "durationSeconds": 31.12321575
+      }
+    },
+    {
+      "model": "gemini-4-neon",
+      "series": "gemini-4-neon",
+      "imageId": "img_01",
+      "rep": 2,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "major",
+          "category": "content",
+          "description": "The section heading above 'Tokumaru Ramen Bar' displays the raw localization key 'home_feed.popular_title' instead of a human-readable title.",
+          "suggestion": "Define the missing translation for 'home_feed.popular_title' (for example, 'Popular near you') in the localization resource files and ensure the key resolves properly at runtime."
+        }
+      ],
+      "summary": "Found 1 major content issue where an untranslated localization key is displayed as a section heading.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "Reported issue describes the section heading displaying the raw key 'home_feed.popular_title', the same defect as the expected one.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1605,
+        "outputTokens": 985,
+        "reasoningTokens": 840,
+        "estimatedCost": 0.01959,
+        "durationSeconds": 42.530403791000005
+      }
+    },
+    {
+      "model": "gemini-4-neon",
+      "series": "gemini-4-neon",
+      "imageId": "img_01",
+      "rep": 3,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "major",
+          "category": "content",
+          "description": "The section heading above 'Tokumaru Ramen Bar' displays the raw localization key 'home_feed.popular_title' instead of human-readable text.",
+          "suggestion": "Add the missing translation for 'home_feed.popular_title' (e.g., 'Popular near you') in the localization files and ensure fallback text is configured."
+        }
+      ],
+      "summary": "Found 1 major content issue where an untranslated localization key is displayed as a section heading.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "Reported issue describes the section heading displaying the raw localization key home_feed.popular_title instead of readable text, matching the expected defect.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1605,
+        "outputTokens": 956,
+        "reasoningTokens": 838,
+        "estimatedCost": 0.019155,
+        "durationSeconds": 43.96321433400001
+      }
+    },
+    {
+      "model": "gemini-4-neon",
+      "series": "gemini-4-neon",
+      "imageId": "img_01",
+      "rep": 4,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "major",
+          "category": "content",
+          "description": "The section heading above the 'Tokumaru Ramen Bar' card displays a raw localization key ('home_feed.popular_title') instead of a human-readable title.",
+          "suggestion": "Add the missing translation string for 'home_feed.popular_title' (e.g., 'Popular near you') in the localization resource files and ensure proper fallback handling for missing keys."
+        }
+      ],
+      "summary": "Found 1 major content issue: a raw localization key is displayed as a section heading.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "Reported issue describes the section heading displaying the raw localization key 'home_feed.popular_title', matching the expected defect exactly.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1605,
+        "outputTokens": 921,
+        "reasoningTokens": 773,
+        "estimatedCost": 0.01863,
+        "durationSeconds": 39.609758082999996
+      }
+    },
+    {
+      "model": "gemini-4-neon",
+      "series": "gemini-4-neon",
+      "imageId": "img_01",
+      "rep": 5,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "major",
+          "category": "content",
+          "description": "The section heading above 'Tokumaru Ramen Bar' displays the raw localization key 'home_feed.popular_title' instead of a human-readable title.",
+          "suggestion": "Add the missing translation for the 'home_feed.popular_title' key (e.g., 'Popular near you') in the localization files and ensure a fallback string is configured."
+        }
+      ],
+      "summary": "Found 1 major content issue where an untranslated localization key is displayed as a section heading.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "Reported issue describes the same section heading displaying the raw localization key home_feed.popular_title instead of readable text.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1605,
+        "outputTokens": 881,
+        "reasoningTokens": 735,
+        "estimatedCost": 0.01803,
+        "durationSeconds": 40.868601207999994
+      }
+    },
+    {
+      "model": "gemini-4-neon",
+      "series": "gemini-4-neon",
+      "imageId": "img_02",
+      "rep": 1,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "major",
+          "category": "content",
+          "description": "Under 'Fastest near you', the restaurant card for 'Smash Bros Burgers' displays '€NaN delivery' instead of a valid delivery fee.",
+          "suggestion": "Validate and properly parse the delivery fee before formatting it for display, and handle missing or invalid values with an appropriate fallback (such as a default price or 'Delivery fee unavailable')."
+        }
+      ],
+      "summary": "Found 1 major content issue where an invalid 'NaN' value is displayed as a delivery fee.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "The reported '€NaN delivery' on the Smash Bros Burgers card is the same delivery fee NaN defect.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1605,
+        "outputTokens": 981,
+        "reasoningTokens": 838,
+        "estimatedCost": 0.01953,
+        "durationSeconds": 36.506803958
+      }
+    },
+    {
+      "model": "gemini-4-neon",
+      "series": "gemini-4-neon",
+      "imageId": "img_02",
+      "rep": 2,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "major",
+          "category": "content",
+          "description": "Under 'Smash Bros Burgers' in the 'Fastest near you' section, the delivery fee displays as '€NaN delivery' instead of a valid numeric price.",
+          "suggestion": "Validate and properly parse the delivery fee value before rendering, and provide a safe fallback or error state if the numeric value is missing or invalid."
+        }
+      ],
+      "summary": "Found 1 major issue: a broken delivery fee displaying '€NaN delivery' on a restaurant card.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "Reported issue describes the delivery fee displaying as '€NaN delivery' instead of a valid price, matching the expected defect.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1605,
+        "outputTokens": 1027,
+        "reasoningTokens": 887,
+        "estimatedCost": 0.020220000000000002,
+        "durationSeconds": 35.017368833
+      }
+    },
+    {
+      "model": "gemini-4-neon",
+      "series": "gemini-4-neon",
+      "imageId": "img_02",
+      "rep": 3,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "major",
+          "category": "content",
+          "description": "Under the 'Fastest near you' section, the delivery fee for 'Smash Bros Burgers' displays '€NaN delivery' instead of a valid currency amount.",
+          "suggestion": "Validate that the delivery fee is a valid number before formatting it for display, and handle missing or malformed fee data with an appropriate fallback."
+        }
+      ],
+      "summary": "Found 1 major content issue where an invalid numeric value ('€NaN delivery') is displayed as a restaurant's delivery fee.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "Reported issue describes the delivery fee displaying '€NaN' instead of a valid amount, which is the same defect.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1605,
+        "outputTokens": 995,
+        "reasoningTokens": 852,
+        "estimatedCost": 0.01974,
+        "durationSeconds": 45.886326375
+      }
+    },
+    {
+      "model": "gemini-4-neon",
+      "series": "gemini-4-neon",
+      "imageId": "img_02",
+      "rep": 4,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "major",
+          "category": "content",
+          "description": "Under 'Fastest near you', the delivery fee for 'Smash Bros Burgers' displays as '€NaN delivery' instead of a valid numeric price.",
+          "suggestion": "Validate and properly parse the delivery fee value before rendering, and provide a safe fallback or omit the fee label if the data is missing or non-numeric."
+        }
+      ],
+      "summary": "Found 1 major issue: an invalid '€NaN delivery' price is displayed for Smash Bros Burgers.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "Reported issue describes the delivery fee displaying as '€NaN delivery' instead of a valid price, which is the same defect.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1605,
+        "outputTokens": 894,
+        "reasoningTokens": 754,
+        "estimatedCost": 0.018224999999999998,
+        "durationSeconds": 32.965735208
+      }
+    },
+    {
+      "model": "gemini-4-neon",
+      "series": "gemini-4-neon",
+      "imageId": "img_02",
+      "rep": 5,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "major",
+          "category": "content",
+          "description": "Under 'Fastest near you', the 'Smash Bros Burgers' card displays '€NaN delivery' instead of a valid delivery fee.",
+          "suggestion": "Validate and properly format the delivery fee before rendering, and provide a fallback value or handle missing/invalid numeric data gracefully so 'NaN' is never shown to users."
+        }
+      ],
+      "summary": "Found 1 major content issue where an invalid delivery fee ('€NaN delivery') is displayed for a restaurant.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "Reported issue describes the delivery fee showing €NaN on the Smash Bros Burgers card, matching the expected defect.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1605,
+        "outputTokens": 729,
+        "reasoningTokens": 588,
+        "estimatedCost": 0.01575,
+        "durationSeconds": 31.226705584000012
+      }
+    },
+    {
+      "model": "gemini-4-neon",
+      "series": "gemini-4-neon",
+      "imageId": "img_03",
+      "rep": 1,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "major",
+          "category": "missing-element",
+          "description": "The hero image for 'Tokumaru Ramen Bar' in the 'Popular right now' section failed to load and displays a gray broken-image placeholder icon.",
+          "suggestion": "Verify the image URL and asset availability for Tokumaru Ramen Bar, and implement a styled fallback image or retry mechanism when images fail to load."
+        }
+      ],
+      "summary": "Found 1 major visual issue: a broken image placeholder is displayed on a featured restaurant card.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "The reported broken hero image placeholder for the restaurant card matches the expected failed cover image load for the restaurant.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1605,
+        "outputTokens": 1113,
+        "reasoningTokens": 975,
+        "estimatedCost": 0.02151,
+        "durationSeconds": 29.83151691600001
+      }
+    },
+    {
+      "model": "gemini-4-neon",
+      "series": "gemini-4-neon",
+      "imageId": "img_03",
+      "rep": 2,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "major",
+          "category": "missing-element",
+          "description": "The cover image for 'Tokumaru Ramen Bar' in the 'Popular right now' section failed to load, showing a gray placeholder box with a broken-image icon.",
+          "suggestion": "Verify the image asset URL and CDN/server availability for this restaurant, and provide a graceful fallback image or retry mechanism when image loading fails."
+        }
+      ],
+      "summary": "Found 1 major visual issue: a broken cover image on a prominent restaurant card in the 'Popular right now' section.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "Reported issue describes the restaurant cover image failing to load (broken placeholder), matching the expected defect.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1605,
+        "outputTokens": 930,
+        "reasoningTokens": 784,
+        "estimatedCost": 0.018765,
+        "durationSeconds": 29.512582167
+      }
+    },
+    {
+      "model": "gemini-4-neon",
+      "series": "gemini-4-neon",
+      "imageId": "img_03",
+      "rep": 3,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "major",
+          "category": "missing-element",
+          "description": "The hero image for 'Tokumaru Ramen Bar' under the 'Popular right now' section failed to load and displays a gray placeholder box with a broken image icon.",
+          "suggestion": "Verify that the image URL is valid and accessible, ensure the asset is properly hosted, and implement error handling with a retry mechanism or a branded fallback image."
+        }
+      ],
+      "summary": "Found 1 major issue: a broken or missing restaurant image in the 'Popular right now' section.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "The reported hero image failing to load with a gray placeholder matches the restaurant cover image load failure.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1605,
+        "outputTokens": 942,
+        "reasoningTokens": 798,
+        "estimatedCost": 0.018945,
+        "durationSeconds": 31.129658165999995
+      }
+    },
+    {
+      "model": "gemini-4-neon",
+      "series": "gemini-4-neon",
+      "imageId": "img_03",
+      "rep": 4,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "major",
+          "category": "missing-element",
+          "description": "The hero image for 'Tokumaru Ramen Bar' under 'Popular right now' failed to load and displays a gray placeholder with a broken image icon.",
+          "suggestion": "Verify the image URL and asset availability for Tokumaru Ramen Bar, and implement a fallback image or retry mechanism for failed media loads."
+        }
+      ],
+      "summary": "Found 1 major visual defect: a broken restaurant image in the 'Popular right now' section.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "The reported broken hero image for the restaurant card matches the expected failed-to-load cover image defect on the same element.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1605,
+        "outputTokens": 918,
+        "reasoningTokens": 782,
+        "estimatedCost": 0.018585,
+        "durationSeconds": 26.259808082999996
+      }
+    },
+    {
+      "model": "gemini-4-neon",
+      "series": "gemini-4-neon",
+      "imageId": "img_03",
+      "rep": 5,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "major",
+          "category": "missing-element",
+          "description": "The hero image for 'Tokumaru Ramen Bar' in the 'Popular right now' section failed to load, displaying a gray placeholder container with a broken-image icon.",
+          "suggestion": "Verify the image URL and asset availability for Tokumaru Ramen Bar, and ensure a valid fallback image or error-handling state is rendered when an image fails to load."
+        }
+      ],
+      "summary": "Found 1 major visual issue: a broken/missing hero image on a featured restaurant card.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "The reported broken hero image for the restaurant card matches the expected failed-to-load cover image defect.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1605,
+        "outputTokens": 904,
+        "reasoningTokens": 758,
+        "estimatedCost": 0.018375000000000002,
+        "durationSeconds": 23.896444833
+      }
+    },
+    {
+      "model": "gemini-4-neon",
+      "series": "gemini-4-neon",
+      "imageId": "img_04",
+      "rep": 1,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "major",
+          "category": "content",
+          "description": "The second restaurant card in the 'Popular right now' section (pizza image) displays a '-0%' discount badge in the top-left corner, which is a broken or nonsensical promotional label.",
+          "suggestion": "Conditionally hide the discount badge when the discount percentage is 0%, or fix the data binding so the actual non-zero discount percentage is displayed."
+        }
+      ],
+      "summary": "Found 1 major issue: a nonsensical '-0%' discount badge is displayed on a restaurant card.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "Reported issue describes the same discount badge showing '-0%' on a restaurant card, which is the same defect.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1605,
+        "outputTokens": 1230,
+        "reasoningTokens": 1085,
+        "estimatedCost": 0.023265,
+        "durationSeconds": 33.477184834
+      }
+    },
+    {
+      "model": "gemini-4-neon",
+      "series": "gemini-4-neon",
+      "imageId": "img_04",
+      "rep": 2,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "major",
+          "category": "content",
+          "description": "The second card in the 'Popular right now' section (pizza image near the bottom) displays a promotional badge reading '-0%', indicating a zero-percent discount.",
+          "suggestion": "Hide the discount badge when the discount value is 0% (or null/undefined), and ensure valid discount percentages are passed from the backend."
+        }
+      ],
+      "summary": "Found 1 issue: a restaurant card displays a nonsensical '-0%' discount badge.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "Reported issue describes the same promotional badge showing '-0%' as a zero-percent discount, matching the expected defect.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1605,
+        "outputTokens": 1318,
+        "reasoningTokens": 1183,
+        "estimatedCost": 0.024585,
+        "durationSeconds": 56.87117995799999
+      }
+    },
+    {
+      "model": "gemini-4-neon",
+      "series": "gemini-4-neon",
+      "imageId": "img_04",
+      "rep": 3,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "minor",
+          "category": "content",
+          "description": "The second restaurant card under 'Popular right now' (pizza image) displays a '-0%' discount badge in the top-left corner, which is nonsensical and indicates a missing check for zero-value discounts.",
+          "suggestion": "Hide the discount badge when the discount percentage is 0% (or null), or ensure the correct non-zero discount value is passed to the badge component."
+        }
+      ],
+      "summary": "Found 1 issue: a promotional discount badge displaying '-0%' on a restaurant card.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "Reported issue describes the same discount badge showing '-0%' on a restaurant card, matching the expected defect's meaning.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1605,
+        "outputTokens": 1595,
+        "reasoningTokens": 1447,
+        "estimatedCost": 0.02874,
+        "durationSeconds": 36.01197016700001
+      }
+    },
+    {
+      "model": "gemini-4-neon",
+      "series": "gemini-4-neon",
+      "imageId": "img_04",
+      "rep": 4,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "major",
+          "category": "content",
+          "description": "The second card under 'Popular right now' (pizza image) displays a promotional badge reading '-0%', which indicates a broken discount calculation or an empty discount state being rendered.",
+          "suggestion": "Hide the discount badge when the discount value is 0%, or ensure the correct non-zero discount percentage is passed and displayed."
+        }
+      ],
+      "summary": "Found 1 issue: a promotional badge on the second restaurant card under 'Popular right now' displays an invalid '-0%' discount.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "Reported issue describes the promotional badge reading '-0%' on a card, which is the same defect as the discount badge showing −0%.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1605,
+        "outputTokens": 1116,
+        "reasoningTokens": 972,
+        "estimatedCost": 0.021555,
+        "durationSeconds": 35.91802470900001
+      }
+    },
+    {
+      "model": "gemini-4-neon",
+      "series": "gemini-4-neon",
+      "imageId": "img_04",
+      "rep": 5,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "major",
+          "category": "content",
+          "description": "The second restaurant card under 'Popular right now' (showing a pizza) displays a '-0%' discount badge in the top-left corner, which is meaningless and looks broken.",
+          "suggestion": "Conditionally hide the discount badge when the discount value is 0% or unavailable, and verify that discount values are being fetched and formatted correctly."
+        }
+      ],
+      "summary": "Found 1 major content issue: a restaurant card displays a nonsensical '-0%' discount badge.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "The reported '-0%' badge on the pizza restaurant card is the same discount badge element showing the same -0% problem.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1605,
+        "outputTokens": 1218,
+        "reasoningTokens": 1078,
+        "estimatedCost": 0.023085,
+        "durationSeconds": 41.049923500000006
+      }
+    },
+    {
+      "model": "gemini-4-neon",
+      "series": "gemini-4-neon",
+      "imageId": "img_05",
+      "rep": 1,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "critical",
+          "category": "accessibility",
+          "description": "The promotional banner ('3 free deliveries for you' and 'Use code TALLINN3 at checkout · min. order €10') uses white text on a very light mint green background, resulting in extremely low color contrast that fails WCAG readability standards.",
+          "suggestion": "Either change the banner background to a much darker green so the white text stands out clearly, or change the text color to dark green/black to achieve at least a 4.5:1 contrast ratio."
+        }
+      ],
+      "summary": "Found 1 critical accessibility issue: the promotional banner uses white text on a very light pastel green background, making the text barely readable.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "Reported issue 0 describes the same promo banner with white text on light mint green background causing poor contrast and unreadability.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1605,
+        "outputTokens": 975,
+        "reasoningTokens": 799,
+        "estimatedCost": 0.01944,
+        "durationSeconds": 37.83537154199999
+      }
+    },
+    {
+      "model": "gemini-4-neon",
+      "series": "gemini-4-neon",
+      "imageId": "img_05",
+      "rep": 2,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "critical",
+          "category": "accessibility",
+          "description": "The promotional banner ('3 free deliveries for you' and 'Use code TALLINN3 at checkout · min. order €10') uses white text on a very light pastel green background, resulting in severely insufficient color contrast and making the offer and promo code difficult to read.",
+          "suggestion": "Change the banner text to a dark color (such as dark green or charcoal) or darken the banner background significantly so the text meets WCAG AA contrast standards (at least 4.5:1 for normal text and 3:1 for large text)."
+        }
+      ],
+      "summary": "Found 1 critical accessibility issue: the promotional banner has severely low color contrast between its white text and pale green background.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "Reported issue describes the same promo banner with white text on a pale green background causing unreadable contrast.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1605,
+        "outputTokens": 935,
+        "reasoningTokens": 748,
+        "estimatedCost": 0.018840000000000003,
+        "durationSeconds": 37.015221875000016
+      }
+    },
+    {
+      "model": "gemini-4-neon",
+      "series": "gemini-4-neon",
+      "imageId": "img_05",
+      "rep": 3,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "critical",
+          "category": "accessibility",
+          "description": "The promotional banner displays white text ('3 free deliveries for you' and 'Use code TALLINN3 at checkout · min. order €10') on a very light pastel green background, causing extremely low color contrast and poor legibility.",
+          "suggestion": "Darken the banner background to a deeper green so the white text meets WCAG AA contrast requirements (at least 4.5:1 for normal text), or change the banner text color to a dark green or charcoal."
+        }
+      ],
+      "summary": "Found 1 critical accessibility issue: the promotional banner has severely insufficient text contrast, making the offer details very difficult to read.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "Reported issue describes the same promo banner with white text on a pale green background causing poor legibility.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1605,
+        "outputTokens": 1092,
+        "reasoningTokens": 918,
+        "estimatedCost": 0.021195,
+        "durationSeconds": 37.234646207999994
+      }
+    },
+    {
+      "model": "gemini-4-neon",
+      "series": "gemini-4-neon",
+      "imageId": "img_05",
+      "rep": 4,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "critical",
+          "category": "accessibility",
+          "description": "The promotional banner ('3 free deliveries for you' and 'Use code TALLINN3 at checkout · min. order €10') displays white text over a very light pastel green background, resulting in extremely poor color contrast and making the text difficult to read.",
+          "suggestion": "Change the banner background to a darker green that provides at least a 4.5:1 contrast ratio with white text, or change the text color to dark green or dark gray to meet WCAG AA accessibility standards."
+        }
+      ],
+      "summary": "Found 1 critical accessibility issue: the promotional banner uses white text on a very light mint green background, making the heading and promo code details barely readable.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "Reported issue 0 describes the same promo banner with white text on a light pastel green background causing poor contrast and readability problems.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1605,
+        "outputTokens": 1069,
+        "reasoningTokens": 886,
+        "estimatedCost": 0.02085,
+        "durationSeconds": 38.59416666600001
+      }
+    },
+    {
+      "model": "gemini-4-neon",
+      "series": "gemini-4-neon",
+      "imageId": "img_05",
+      "rep": 5,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "critical",
+          "category": "accessibility",
+          "description": "The promotional banner ('3 free deliveries for you' and 'Use code TALLINN3 at checkout · min. order €10') displays white text on a very light pastel green background, resulting in severely insufficient color contrast and making the offer and promo code very difficult to read.",
+          "suggestion": "Darken the banner background to a rich green (matching the brand's primary green) or change the banner text color to a dark green or near-black to meet WCAG AA contrast requirements (at least 4.5:1 for normal text and 3:1 for large text)."
+        }
+      ],
+      "summary": "Found 1 critical accessibility issue: the promotional banner has severely insufficient color contrast between its white text and pale green background.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "Reported issue describes the same promo banner with white text on a very light green background causing poor contrast and unreadability.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1605,
+        "outputTokens": 925,
+        "reasoningTokens": 729,
+        "estimatedCost": 0.01869,
+        "durationSeconds": 38.724311916000005
+      }
+    },
+    {
+      "model": "gemini-4-neon",
+      "series": "gemini-4-neon",
+      "imageId": "img_06",
+      "rep": 1,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "major",
+          "category": "missing-element",
+          "description": "The 'Orders' tab in the bottom navigation bar is missing its icon, leaving an empty space above the label while 'Home', 'Search', and 'Profile' all display icons.",
+          "suggestion": "Render the appropriate icon (such as a receipt or shopping bag icon) above the 'Orders' label so all bottom navigation items are visually consistent."
+        }
+      ],
+      "summary": "Found 1 major visual issue: the 'Orders' tab in the bottom navigation bar is missing its icon.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "Reported issue describes the Orders tab in the bottom nav bar missing its icon, which is the same defect.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1605,
+        "outputTokens": 812,
+        "reasoningTokens": 666,
+        "estimatedCost": 0.016995,
+        "durationSeconds": 38.54922620800001
+      }
+    },
+    {
+      "model": "gemini-4-neon",
+      "series": "gemini-4-neon",
+      "imageId": "img_06",
+      "rep": 2,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "major",
+          "category": "missing-element",
+          "description": "The 'Orders' tab in the bottom navigation bar is missing its icon, leaving a blank space above the label while the other tabs (Home, Search, Profile) all display icons.",
+          "suggestion": "Restore or properly load the icon asset (e.g., a receipt, bag, or clipboard icon) for the 'Orders' navigation item so it is visually consistent with the other tabs."
+        }
+      ],
+      "summary": "Found 1 major visual issue: the 'Orders' tab in the bottom navigation bar is missing its icon.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "Reported issue 0 describes the same missing icon on the Orders tab in the bottom navigation bar.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1605,
+        "outputTokens": 869,
+        "reasoningTokens": 714,
+        "estimatedCost": 0.017849999999999998,
+        "durationSeconds": 35.288573416
+      }
+    },
+    {
+      "model": "gemini-4-neon",
+      "series": "gemini-4-neon",
+      "imageId": "img_06",
+      "rep": 3,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "major",
+          "category": "missing-element",
+          "description": "The 'Orders' tab in the bottom navigation bar is missing its icon, leaving empty space above the 'Orders' label while 'Home', 'Search', and 'Profile' all display icons.",
+          "suggestion": "Render the appropriate icon (such as a receipt or shopping bag icon) above the 'Orders' label, styled and aligned consistently with the other bottom navigation tabs."
+        }
+      ],
+      "summary": "Found 1 major visual issue: the 'Orders' tab in the bottom navigation bar is missing its icon.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "Reported issue describes the same missing icon on the Orders tab in the bottom navigation bar.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1605,
+        "outputTokens": 888,
+        "reasoningTokens": 737,
+        "estimatedCost": 0.018135,
+        "durationSeconds": 33.43785170900001
+      }
+    },
+    {
+      "model": "gemini-4-neon",
+      "series": "gemini-4-neon",
+      "imageId": "img_06",
+      "rep": 4,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "major",
+          "category": "missing-element",
+          "description": "The 'Orders' tab in the bottom navigation bar is missing its icon, leaving a blank space above the label while the other tabs ('Home', 'Search', and 'Profile') all display icons.",
+          "suggestion": "Render the corresponding icon (such as a receipt, clipboard, or bag icon) above the 'Orders' label, matching the size, alignment, and inactive color styling of the other bottom navigation icons."
+        }
+      ],
+      "summary": "Found 1 major visual issue: the 'Orders' tab in the bottom navigation bar is missing its icon.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "Reported issue describes the same missing icon on the Orders tab in the bottom navigation bar.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1605,
+        "outputTokens": 1039,
+        "reasoningTokens": 879,
+        "estimatedCost": 0.0204,
+        "durationSeconds": 31.172620458999997
+      }
+    },
+    {
+      "model": "gemini-4-neon",
+      "series": "gemini-4-neon",
+      "imageId": "img_06",
+      "rep": 5,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "major",
+          "category": "missing-element",
+          "description": "The 'Orders' tab in the bottom navigation bar is missing its icon, leaving an empty space above the label while all other navigation tabs ('Home', 'Search', and 'Profile') display icons.",
+          "suggestion": "Restore or properly load the missing icon asset for the 'Orders' navigation tab so it matches the styling and alignment of the other tabs."
+        }
+      ],
+      "summary": "Found 1 major issue: the 'Orders' tab in the bottom navigation bar is missing its icon.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "Reported issue 0 describes the same missing icon on the Orders tab in the bottom navigation bar.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1605,
+        "outputTokens": 793,
+        "reasoningTokens": 647,
+        "estimatedCost": 0.016710000000000003,
+        "durationSeconds": 16.256975708000013
+      }
+    },
+    {
+      "model": "gemini-4-neon",
+      "series": "gemini-4-neon",
+      "imageId": "img_07",
+      "rep": 1,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "major",
+          "category": "functionality",
+          "description": "A circular loading spinner is stuck in the center of the 'Tokumaru Ramen Bar' card image even though the image has already fully loaded, obstructing the photo.",
+          "suggestion": "Hide or remove the loading indicator once the image finishes loading (e.g., via the image's onLoad handler)."
+        }
+      ],
+      "summary": "Found 1 major issue: a loading spinner remains visible over an already-loaded restaurant image.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "The reported stuck spinner over the already-loaded card image matches the expected spinner shown on top of loaded content.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1605,
+        "outputTokens": 1070,
+        "reasoningTokens": 937,
+        "estimatedCost": 0.020865,
+        "durationSeconds": 19.579965166000008
+      }
+    },
+    {
+      "model": "gemini-4-neon",
+      "series": "gemini-4-neon",
+      "imageId": "img_07",
+      "rep": 2,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "major",
+          "category": "functionality",
+          "description": "A circular loading spinner is displayed in the center of the 'Tokumaru Ramen Bar' card image in the 'Popular right now' section, even though the image is already fully loaded and visible.",
+          "suggestion": "Dismiss and hide the loading spinner once the image finishes loading."
+        }
+      ],
+      "summary": "Found 1 major visual issue: a loading spinner remains stuck over an already-loaded restaurant image.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "The reported circular spinner overlaying an already loaded card image matches the expected spinner shown on top of loaded content.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1605,
+        "outputTokens": 1049,
+        "reasoningTokens": 921,
+        "estimatedCost": 0.02055,
+        "durationSeconds": 35.926416459
+      }
+    },
+    {
+      "model": "gemini-4-neon",
+      "series": "gemini-4-neon",
+      "imageId": "img_07",
+      "rep": 3,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "major",
+          "category": "functionality",
+          "description": "A circular loading spinner is overlaid on the center of the 'Tokumaru Ramen Bar' card image under 'Popular right now', even though the image is already fully loaded.",
+          "suggestion": "Dismiss and hide the loading indicator as soon as the image finishes loading so it does not obstruct the photo or falsely indicate a stuck loading state."
+        }
+      ],
+      "summary": "Found 1 major issue: a loading spinner remains stuck over an already-loaded restaurant card image.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "Reported issue describes a circular loading spinner overlaid on an already fully loaded card image, which is the same defect as spinner shown over loaded content.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1605,
+        "outputTokens": 1136,
+        "reasoningTokens": 997,
+        "estimatedCost": 0.021855,
+        "durationSeconds": 39.577667166000026
+      }
+    },
+    {
+      "model": "gemini-4-neon",
+      "series": "gemini-4-neon",
+      "imageId": "img_07",
+      "rep": 4,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "major",
+          "category": "functionality",
+          "description": "A circular loading spinner overlay is stuck in the center of the 'Tokumaru Ramen Bar' card image under 'Popular right now', even though the image has already loaded.",
+          "suggestion": "Dismiss and hide the loading indicator once the image finishes loading."
+        }
+      ],
+      "summary": "Found 1 major visual issue: a loading spinner remains visible over an already-loaded restaurant image.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "Reported issue describes a circular loading spinner overlaid on an already loaded card image, matching the expected defect.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1605,
+        "outputTokens": 1018,
+        "reasoningTokens": 895,
+        "estimatedCost": 0.020085,
+        "durationSeconds": 146.48876549999997
+      }
+    },
+    {
+      "model": "gemini-4-neon",
+      "series": "gemini-4-neon",
+      "imageId": "img_07",
+      "rep": 5,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "major",
+          "category": "functionality",
+          "description": "A circular loading spinner is overlaid in the center of the 'Tokumaru Ramen Bar' card image under 'Popular right now', even though the image has already fully loaded.",
+          "suggestion": "Ensure the loading state is cleared and the spinner overlay is hidden or removed as soon as the card image finishes loading."
+        }
+      ],
+      "summary": "Found 1 major visual issue: a loading spinner remains stuck over an already-loaded restaurant image.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "Reported issue describes a circular loading spinner overlaid on an already loaded card image, matching the expected defect.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1605,
+        "outputTokens": 995,
+        "reasoningTokens": 861,
+        "estimatedCost": 0.01974,
+        "durationSeconds": 34.55621900000001
+      }
+    },
+    {
+      "model": "gemini-4-neon",
+      "series": "gemini-4-neon",
+      "imageId": "img_08",
+      "rep": 1,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "minor",
+          "category": "content",
+          "description": "The search bar placeholder text contains a typo: 'Restarants, dishes, groceries' is missing the letter 'u' in 'Restaurants'.",
+          "suggestion": "Correct the placeholder text to 'Restaurants, dishes, groceries'."
+        }
+      ],
+      "summary": "Found 1 minor content issue: a spelling error in the search bar placeholder text. The rest of the layout and visual elements appear properly aligned and styled.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "Reported issue 0 identifies the same misspelling 'Restarants' missing the 'u' in Restaurants, in the search bar placeholder.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1605,
+        "outputTokens": 1179,
+        "reasoningTokens": 1050,
+        "estimatedCost": 0.0225,
+        "durationSeconds": 34.87837620900001
+      }
+    },
+    {
+      "model": "gemini-4-neon",
+      "series": "gemini-4-neon",
+      "imageId": "img_08",
+      "rep": 2,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "minor",
+          "category": "content",
+          "description": "The search bar placeholder text contains a typo, reading 'Restarants, dishes, groceries' instead of 'Restaurants, dishes, groceries'.",
+          "suggestion": "Fix the spelling in the search input placeholder text to 'Restaurants, dishes, groceries'."
+        }
+      ],
+      "summary": "Found 1 minor content issue: a spelling error in the search bar placeholder text. The rest of the layout and UI elements appear intact.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "Reported issue 0 identifies the same misspelling 'Restarants' versus 'Restaurants' in the search bar placeholder text.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1605,
+        "outputTokens": 1309,
+        "reasoningTokens": 1179,
+        "estimatedCost": 0.02445,
+        "durationSeconds": 32.211223708000006
+      }
+    },
+    {
+      "model": "gemini-4-neon",
+      "series": "gemini-4-neon",
+      "imageId": "img_08",
+      "rep": 3,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "minor",
+          "category": "content",
+          "description": "The search bar placeholder text contains a typo, reading 'Restarants, dishes, groceries' instead of 'Restaurants, dishes, groceries'.",
+          "suggestion": "Correct the spelling of 'Restarants' to 'Restaurants' in the search input placeholder."
+        }
+      ],
+      "summary": "Found 1 minor content issue: a spelling error in the search bar placeholder text. The rest of the layout, styling, and visual elements appear clean and well-aligned.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "Reported issue 0 identifies the same misspelling of 'Restaurants' as 'Restarants' in the search bar placeholder text.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1605,
+        "outputTokens": 1230,
+        "reasoningTokens": 1091,
+        "estimatedCost": 0.023265,
+        "durationSeconds": 20.032987208000005
+      }
+    },
+    {
+      "model": "gemini-4-neon",
+      "series": "gemini-4-neon",
+      "imageId": "img_08",
+      "rep": 4,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "minor",
+          "category": "content",
+          "description": "The search bar placeholder text contains a typo: 'Restarants, dishes, groceries' is misspelled.",
+          "suggestion": "Correct the spelling to 'Restaurants, dishes, groceries'."
+        }
+      ],
+      "summary": "Found 1 minor content issue: a spelling error in the search bar placeholder text.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "Reported issue 0 identifies the same misspelling 'Restarants' in the search bar placeholder text, matching the expected defect.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1605,
+        "outputTokens": 1179,
+        "reasoningTokens": 1074,
+        "estimatedCost": 0.0225,
+        "durationSeconds": 21.26652129100001
+      }
+    },
+    {
+      "model": "gemini-4-neon",
+      "series": "gemini-4-neon",
+      "imageId": "img_08",
+      "rep": 5,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "minor",
+          "category": "content",
+          "description": "The search bar placeholder text contains a typo, reading 'Restarants, dishes, groceries' instead of 'Restaurants, dishes, groceries'.",
+          "suggestion": "Correct the spelling of 'Restarants' to 'Restaurants' in the search input placeholder."
+        }
+      ],
+      "summary": "Found 1 minor content issue: a spelling error in the search bar placeholder text.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "Reported issue identifies the same misspelling of 'Restaurants' as 'Restarants' in the search bar placeholder text.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1605,
+        "outputTokens": 1271,
+        "reasoningTokens": 1150,
+        "estimatedCost": 0.023880000000000002,
+        "durationSeconds": 19.343260875000006
+      }
+    },
+    {
+      "model": "gemini-4-neon",
+      "series": "gemini-4-neon",
+      "imageId": "img_09",
+      "rep": 1,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "major",
+          "category": "layout",
+          "description": "In the 'Popular right now' section, the restaurant title 'Tokumaru Ramen' is clipped mid-character on the right edge (cutting off the final 'n' without an ellipsis), even though there is plenty of empty horizontal space between the title and the '4.8 (500+)' rating.",
+          "suggestion": "Remove the overly restrictive fixed width on the restaurant title container so it can expand to fill the available space before the rating, and apply proper text truncation with an ellipsis (text-overflow: ellipsis) only when the text genuinely overflows."
+        }
+      ],
+      "summary": "Found 1 visual layout issue where a featured restaurant's title is prematurely clipped mid-character despite ample available space.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "Reported issue 0 describes the same 'Tokumaru Ramen' title being clipped mid-character on the right edge without an ellipsis, which is the same defect as the expected heading cut-off.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1605,
+        "outputTokens": 1320,
+        "reasoningTokens": 1129,
+        "estimatedCost": 0.024615,
+        "durationSeconds": 29.964037458999986
+      }
+    },
+    {
+      "model": "gemini-4-neon",
+      "series": "gemini-4-neon",
+      "imageId": "img_09",
+      "rep": 2,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "major",
+          "category": "layout",
+          "description": "In the 'Popular right now' section, the restaurant title 'Tokumaru Ramen' is abruptly clipped mid-character on the letter 'n' (appearing as 'Tokumaru Rameı'), even though there is plenty of unused horizontal space between the title and the '4.8 (500+)' rating on the right.",
+          "suggestion": "Remove the overly restrictive width constraint on the restaurant title container so it can expand to fill the available space before the rating, and apply graceful text truncation with an ellipsis (e.g., text-overflow: ellipsis) only when the title genuinely runs out of room."
+        }
+      ],
+      "summary": "Found 1 layout issue: a restaurant title in the 'Popular right now' section is unexpectedly clipped despite having ample horizontal space.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "Reported issue 0 describes the same 'Tokumaru Ramen' title being abruptly clipped mid-word on the 'n' with no ellipsis, despite free space beside it.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1605,
+        "outputTokens": 1073,
+        "reasoningTokens": 868,
+        "estimatedCost": 0.02091,
+        "durationSeconds": 26.036292624999973
+      }
+    },
+    {
+      "model": "gemini-4-neon",
+      "series": "gemini-4-neon",
+      "imageId": "img_09",
+      "rep": 3,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "major",
+          "category": "layout",
+          "description": "In the 'Popular right now' section, the restaurant title 'Tokumaru Ramen' is clipped mid-character at the end (cutting off the right side of the letter 'n'), even though there is abundant empty horizontal space between the title and the '4.8 (500+)' rating on the right.",
+          "suggestion": "Remove the overly restrictive fixed width on the title container so it can expand to use the available horizontal space next to the rating, and apply standard ellipsis truncation only when the text actually runs out of space."
+        }
+      ],
+      "summary": "Found 1 visual layout issue: a restaurant title is prematurely clipped mid-character despite ample available space.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "Reported issue 0 describes the same Tokumaru restaurant title being clipped mid-character in the 'Popular right now' section, though it names the title as 'Tokumaru Ramen' and says the clipped letter is 'n'.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1605,
+        "outputTokens": 1247,
+        "reasoningTokens": 1064,
+        "estimatedCost": 0.02352,
+        "durationSeconds": 25.782150208000036
+      }
+    },
+    {
+      "model": "gemini-4-neon",
+      "series": "gemini-4-neon",
+      "imageId": "img_09",
+      "rep": 4,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "major",
+          "category": "layout",
+          "description": "In the 'Popular right now' section, the restaurant title 'Tokumaru Ramen' is abruptly cut off in the middle of the final letter 'n', even though there is ample empty horizontal space between the title and the '4.8 (500+)' rating.",
+          "suggestion": "Increase or remove the overly restrictive width constraint on the title container so it utilizes the available space next to the rating, and apply proper ellipsis truncation (text-overflow: ellipsis) for genuinely long names."
+        }
+      ],
+      "summary": "Found 1 visual layout issue: the restaurant title 'Tokumaru Ramen' in the 'Popular right now' section is unexpectedly clipped mid-character.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "Reported issue 0 describes the same restaurant title being abruptly cut off mid-letter, despite the name being shortened to 'Tokumaru Ramen' and the space available.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1605,
+        "outputTokens": 1331,
+        "reasoningTokens": 1147,
+        "estimatedCost": 0.02478,
+        "durationSeconds": 32.50957924999998
+      }
+    },
+    {
+      "model": "gemini-4-neon",
+      "series": "gemini-4-neon",
+      "imageId": "img_09",
+      "rep": 5,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "major",
+          "category": "layout",
+          "description": "In the 'Popular right now' section, the restaurant title 'Tokumaru Ramen' is abruptly clipped mid-letter at the 'n' without an ellipsis, even though there is ample empty horizontal space between the title and the '4.8 (500+)' rating on the right.",
+          "suggestion": "Increase or remove the fixed width constraint on the title container so it uses the available flex space up to the rating element, and use standard ellipsis truncation (text-overflow: ellipsis) only when the text genuinely overflows."
+        }
+      ],
+      "summary": "Found 1 layout issue: the restaurant title 'Tokumaru Ramen' in the 'Popular right now' section is unexpectedly clipped mid-character despite plenty of available horizontal space.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "Reported issue 0 describes the same restaurant title being abruptly clipped mid-letter without an ellipsis, matching the cut-off 'Tokumaru Ramen Bar' heading.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1605,
+        "outputTokens": 1381,
+        "reasoningTokens": 1185,
+        "estimatedCost": 0.02553,
+        "durationSeconds": 27.124285375000035
+      }
+    },
+    {
+      "model": "gemini-4-neon",
+      "series": "gemini-4-neon",
+      "imageId": "img_10",
+      "rep": 1,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "major",
+          "category": "content",
+          "description": "The restaurant 'Green Bowl Poké' (with identical image, '15-25 min' badge, and '€0.90 delivery' fee) is duplicated as both the first and second cards in the 'Fastest near you' horizontal carousel.",
+          "suggestion": "Deduplicate the list of restaurants returned for the 'Fastest near you' section so each restaurant appears only once."
+        }
+      ],
+      "summary": "Found 1 major content issue: a duplicate restaurant card appears consecutively in the 'Fastest near you' carousel.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "Reported issue describes the same Green Bowl Poké card being duplicated in the 'Fastest near you' carousel, matching the expected defect.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1605,
+        "outputTokens": 972,
+        "reasoningTokens": 816,
+        "estimatedCost": 0.019395000000000003,
+        "durationSeconds": 23.825010916
+      }
+    },
+    {
+      "model": "gemini-4-neon",
+      "series": "gemini-4-neon",
+      "imageId": "img_10",
+      "rep": 2,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "major",
+          "category": "content",
+          "description": "In the 'Fastest near you' carousel, the 'Green Bowl Poké' restaurant card is duplicated back-to-back with the exact same image, delivery time ('15-25 min'), title, and delivery fee ('€0.90 delivery').",
+          "suggestion": "Deduplicate the list of restaurants before rendering the 'Fastest near you' carousel so each restaurant only appears once."
+        }
+      ],
+      "summary": "Found 1 major content issue: a duplicate restaurant card appears consecutively in the 'Fastest near you' carousel.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "Reported issue describes the Green Bowl Poké card being duplicated back-to-back in the carousel, matching the expected defect.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1605,
+        "outputTokens": 1005,
+        "reasoningTokens": 847,
+        "estimatedCost": 0.019889999999999998,
+        "durationSeconds": 27.329873167000013
+      }
+    },
+    {
+      "model": "gemini-4-neon",
+      "series": "gemini-4-neon",
+      "imageId": "img_10",
+      "rep": 3,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "major",
+          "category": "content",
+          "description": "The restaurant 'Green Bowl Poké' (with identical image, '15-25 min' delivery time, and '€0.90 delivery' fee) is listed twice in a row in the 'Fastest near you' horizontal carousel.",
+          "suggestion": "Deduplicate the list of restaurants returned for the 'Fastest near you' section before rendering so each restaurant appears only once."
+        }
+      ],
+      "summary": "Found 1 major content issue: a duplicate restaurant card appears consecutively in the 'Fastest near you' carousel.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "Reported issue describes the same Green Bowl Poké card appearing twice in the 'Fastest near you' carousel with identical details.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1605,
+        "outputTokens": 865,
+        "reasoningTokens": 709,
+        "estimatedCost": 0.01779,
+        "durationSeconds": 30.31064504199999
+      }
+    },
+    {
+      "model": "gemini-4-neon",
+      "series": "gemini-4-neon",
+      "imageId": "img_10",
+      "rep": 4,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "major",
+          "category": "content",
+          "description": "In the 'Fastest near you' carousel, the 'Green Bowl Poké' restaurant card is duplicated back-to-back with the exact same image, delivery time (15–25 min), title, and delivery fee (€0.90 delivery).",
+          "suggestion": "Deduplicate the restaurant list returned for the 'Fastest near you' section so each restaurant only appears once."
+        }
+      ],
+      "summary": "Found 1 major content issue: a duplicate restaurant card is displayed in the 'Fastest near you' carousel.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "Reported issue describes the Green Bowl Poké card duplicated back-to-back in the carousel, matching the expected defect.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1605,
+        "outputTokens": 1020,
+        "reasoningTokens": 865,
+        "estimatedCost": 0.020115,
+        "durationSeconds": 29.935616583999945
+      }
+    },
+    {
+      "model": "gemini-4-neon",
+      "series": "gemini-4-neon",
+      "imageId": "img_10",
+      "rep": 5,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "major",
+          "category": "content",
+          "description": "In the 'Fastest near you' horizontal carousel, 'Green Bowl Poké' (with the same image, '15-25 min' delivery estimate, and '€0.90 delivery' fee) is rendered twice consecutively.",
+          "suggestion": "Deduplicate the restaurant list data before rendering the carousel so each restaurant only appears once."
+        }
+      ],
+      "summary": "Found 1 major issue: a duplicate restaurant card is displayed in the 'Fastest near you' carousel.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "Reported issue describes the same Green Bowl Poké card duplicated consecutively in the carousel, matching the expected defect.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1605,
+        "outputTokens": 1050,
+        "reasoningTokens": 905,
+        "estimatedCost": 0.020565,
+        "durationSeconds": 31.207172708000055
+      }
+    },
+    {
+      "model": "gemini-4-neon",
+      "series": "gemini-4-neon",
+      "imageId": "img_11",
+      "rep": 1,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "major",
+          "category": "content",
+          "description": "The promotional badge on the partially visible pizza card at the bottom of the 'Popular right now' section displays '-100%', which is an unrealistic discount value and likely indicates a data error or broken discount calculation.",
+          "suggestion": "Verify the promotion data and discount calculation logic for this listing, and enforce validation bounds to prevent invalid discount values like '-100%' from rendering in the UI."
+        }
+      ],
+      "summary": "Found 1 major content issue: an implausible '-100%' discount badge on the second card in the 'Popular right now' section. The rest of the layout, typography, and visual hierarchy appear clean.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "The reported issue describes the same promotional/discount badge showing -100%, identifying the same value and problem.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1605,
+        "outputTokens": 1416,
+        "reasoningTokens": 1240,
+        "estimatedCost": 0.026055000000000002,
+        "durationSeconds": 40.414499083
+      }
+    },
+    {
+      "model": "gemini-4-neon",
+      "series": "gemini-4-neon",
+      "imageId": "img_11",
+      "rep": 2,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "major",
+          "category": "content",
+          "description": "The discount badge on the partially visible pizza card at the bottom displays '-100%', which is an implausible promotional value that misleads users into expecting free food and likely indicates a discount calculation or data bug.",
+          "suggestion": "Check the discount calculation and data feed for this restaurant listing, and add front-end or back-end validation to prevent invalid discount values such as -100% from being rendered."
+        }
+      ],
+      "summary": "Found 1 major content issue: an implausible '-100%' discount badge on the restaurant card at the bottom of the screen.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "Reported issue describes the discount badge showing '-100%' on the pizza card, matching the expected defect.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1605,
+        "outputTokens": 1545,
+        "reasoningTokens": 1380,
+        "estimatedCost": 0.02799,
+        "durationSeconds": 42.489578042000005
+      }
+    },
+    {
+      "model": "gemini-4-neon",
+      "series": "gemini-4-neon",
+      "imageId": "img_11",
+      "rep": 3,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "major",
+          "category": "content",
+          "description": "The second restaurant card under 'Popular right now' (pizza image) displays a '−100%' discount badge, which implies completely free items and is likely a miscalculated or erroneous promotional value.",
+          "suggestion": "Verify the promotional data and discount calculation logic for this listing, and enforce validation bounds to prevent invalid discount percentages such as -100% from being rendered."
+        }
+      ],
+      "summary": "Found 1 major content issue: an implausible '-100%' discount badge on a restaurant card under 'Popular right now'.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "Reported issue describes the same −100% discount badge on the restaurant card, flagging it as an erroneous value.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1605,
+        "outputTokens": 1785,
+        "reasoningTokens": 1628,
+        "estimatedCost": 0.03159,
+        "durationSeconds": 39.56361445900001
+      }
+    },
+    {
+      "model": "gemini-4-neon",
+      "series": "gemini-4-neon",
+      "imageId": "img_11",
+      "rep": 4,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "major",
+          "category": "content",
+          "description": "The second restaurant card under 'Popular right now' (showing a pizza) displays a '-100%' discount badge, which is an implausible discount value and likely indicates a data or calculation error.",
+          "suggestion": "Verify the discount data source and calculation logic for promotional badges, and add validation to prevent invalid discount values like -100% from being rendered."
+        }
+      ],
+      "summary": "Found 1 major content issue: an implausible '-100%' discount badge displayed on a restaurant card.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "Reported issue describes the same discount badge showing -100%, flagging it as implausible.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1605,
+        "outputTokens": 1335,
+        "reasoningTokens": 1185,
+        "estimatedCost": 0.02484,
+        "durationSeconds": 31.307058415999986
+      }
+    },
+    {
+      "model": "gemini-4-neon",
+      "series": "gemini-4-neon",
+      "imageId": "img_11",
+      "rep": 5,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "major",
+          "category": "content",
+          "description": "The second restaurant card under 'Popular right now' (showing a pizza image) displays a '-100%' discount badge in the top-left corner, which indicates an erroneous discount value or broken calculation.",
+          "suggestion": "Verify the discount data source and calculation logic, and add client-side validation to prevent invalid or extreme discount percentages like '-100%' from being displayed."
+        }
+      ],
+      "summary": "Found 1 major content issue: an invalid '-100%' discount badge displayed on a restaurant card.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "Reported issue describes the same discount badge showing -100% on a restaurant card, matching the expected defect.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1605,
+        "outputTokens": 1660,
+        "reasoningTokens": 1508,
+        "estimatedCost": 0.029715000000000002,
+        "durationSeconds": 31.84001916700002
+      }
+    },
+    {
+      "model": "gemini-4-neon",
+      "series": "gemini-4-neon",
+      "imageId": "img_12",
+      "rep": 1,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "major",
+          "category": "layout",
+          "description": "Under 'Tokumaru Ramen Bar' in the 'Popular right now' section, the delivery time ('25-35 min') and delivery fee ('€0 delivery') text elements overlap each other, making both illegible.",
+          "suggestion": "Fix the horizontal spacing or flex layout for the restaurant metadata row so that the delivery time, delivery fee, and cuisine type are properly separated without overlapping."
+        }
+      ],
+      "summary": "Found 1 major layout issue where metadata text overlaps beneath the 'Tokumaru Ramen Bar' listing.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "Reported issue describes the delivery time and delivery fee text overlapping under Tokumaru Ramen Bar, matching the expected defect.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1605,
+        "outputTokens": 838,
+        "reasoningTokens": 685,
+        "estimatedCost": 0.017384999999999998,
+        "durationSeconds": 29.28080245900003
+      }
+    },
+    {
+      "model": "gemini-4-neon",
+      "series": "gemini-4-neon",
+      "imageId": "img_12",
+      "rep": 2,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "major",
+          "category": "layout",
+          "description": "In the 'Popular right now' section under 'Tokumaru Ramen Bar', the delivery time text (e.g., '25–35 min') and the delivery fee text (e.g., '€0 delivery') overlap each other on the same horizontal space before '· Ramen', making the text illegible.",
+          "suggestion": "Use proper flex or inline layout spacing with a separator (such as a bullet or gap) between the delivery time and delivery fee elements so they flow sequentially without colliding."
+        }
+      ],
+      "summary": "Found 1 major layout issue where metadata text overlaps beneath the 'Tokumaru Ramen Bar' listing.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "Reported issue describes the delivery time and delivery fee text overlapping for Tokumaru Ramen Bar, matching the expected defect.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1605,
+        "outputTokens": 926,
+        "reasoningTokens": 750,
+        "estimatedCost": 0.018705,
+        "durationSeconds": 29.805105958
+      }
+    },
+    {
+      "model": "gemini-4-neon",
+      "series": "gemini-4-neon",
+      "imageId": "img_12",
+      "rep": 3,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "major",
+          "category": "layout",
+          "description": "Under 'Tokumaru Ramen Bar' in the 'Popular right now' section, the delivery time ('25-35 min') and delivery fee ('€0 delivery') text strings overlap each other, making the text illegible.",
+          "suggestion": "Fix the horizontal layout or spacing (e.g., use a flex container with proper gap and separator dot) so that the delivery time, delivery fee, and cuisine type are displayed sequentially without overlapping."
+        }
+      ],
+      "summary": "Found 1 major layout issue where metadata text elements overlap in the 'Popular right now' section.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "Reported issue describes the same Tokumaru Ramen Bar card where the delivery time and delivery fee text overlap.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1605,
+        "outputTokens": 996,
+        "reasoningTokens": 833,
+        "estimatedCost": 0.019755,
+        "durationSeconds": 43.67039704199997
+      }
+    },
+    {
+      "model": "gemini-4-neon",
+      "series": "gemini-4-neon",
+      "imageId": "img_12",
+      "rep": 4,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "major",
+          "category": "layout",
+          "description": "Under 'Tokumaru Ramen Bar' in the 'Popular right now' section, the delivery time ('25-35 min') and delivery fee ('€0 delivery') text overlap each other on the left side of the metadata line, making both unreadable.",
+          "suggestion": "Fix the flex or horizontal layout container for the restaurant metadata row so that the delivery time, delivery fee, and category items are properly spaced with a separator and do not collide."
+        }
+      ],
+      "summary": "Found 1 major layout issue where delivery time and delivery fee text overlap under the 'Tokumaru Ramen Bar' listing.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "Reported issue describes the delivery time and delivery fee text overlapping under Tokumaru Ramen Bar, matching the expected defect.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1605,
+        "outputTokens": 810,
+        "reasoningTokens": 641,
+        "estimatedCost": 0.016965,
+        "durationSeconds": 32.22972979200003
+      }
+    },
+    {
+      "model": "gemini-4-neon",
+      "series": "gemini-4-neon",
+      "imageId": "img_12",
+      "rep": 5,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "major",
+          "category": "layout",
+          "description": "Under 'Tokumaru Ramen Bar' in the 'Popular right now' section, the delivery time ('25–35 min') and delivery fee ('€0 delivery') text elements overlap each other, making both pieces of information illegible.",
+          "suggestion": "Fix the horizontal spacing or flex/row layout container for the restaurant metadata line so the delivery time, delivery fee, and cuisine type ('Ramen') are separated cleanly without overlapping."
+        }
+      ],
+      "summary": "Found 1 major layout issue where metadata text overlaps and becomes unreadable on the 'Tokumaru Ramen Bar' restaurant card.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "Reported issue 0 describes the same overlap between the delivery time and delivery fee text for Tokumaru Ramen Bar.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1605,
+        "outputTokens": 1099,
+        "reasoningTokens": 933,
+        "estimatedCost": 0.0213,
+        "durationSeconds": 33.471152917
+      }
+    },
+    {
+      "model": "gemini-4-neon",
+      "series": "gemini-4-neon",
+      "imageId": "img_13",
+      "rep": 1,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "major",
+          "category": "missing-element",
+          "description": "The circular button in the top-right corner of the header displays a red notification badge dot, but the icon inside the circle (e.g., a bell or notification icon) is missing, leaving an empty grey circle.",
+          "suggestion": "Verify that the icon asset or icon font for the header notification button is properly loaded and rendered with sufficient contrast against the light grey circular background."
+        }
+      ],
+      "summary": "Found 1 major visual issue: the circular button in the top-right header is missing its icon, showing only a blank circle with a red notification dot.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "Reported issue describes the top-right header button missing its inner icon with only the red dot badge visible, matching the expected defect.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1605,
+        "outputTokens": 1176,
+        "reasoningTokens": 1013,
+        "estimatedCost": 0.022455,
+        "durationSeconds": 35.48820525
+      }
+    },
+    {
+      "model": "gemini-4-neon",
+      "series": "gemini-4-neon",
+      "imageId": "img_13",
+      "rep": 2,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "major",
+          "category": "missing-element",
+          "description": "The circular button in the top-right corner of the header (next to the delivery address) displays a red notification dot but is completely blank inside, missing its icon (such as a notification bell).",
+          "suggestion": "Render the intended icon (e.g., a bell icon for notifications) centered inside the circular button and verify that the icon asset or font loads properly."
+        }
+      ],
+      "summary": "Found 1 major visual issue: the circular button in the top-right header is missing its icon.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "Reported issue 0 describes the top-right header button being blank with only a red dot, missing its icon, which is the same defect.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1605,
+        "outputTokens": 1028,
+        "reasoningTokens": 878,
+        "estimatedCost": 0.020235,
+        "durationSeconds": 32.29190683300001
+      }
+    },
+    {
+      "model": "gemini-4-neon",
+      "series": "gemini-4-neon",
+      "imageId": "img_13",
+      "rep": 3,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "major",
+          "category": "missing-element",
+          "description": "The circular button in the top-right header next to the delivery address is empty and missing its icon, displaying only a blank grey circle with a red notification dot.",
+          "suggestion": "Render the intended icon (such as a notification bell) inside the circular button so users can clearly identify its function."
+        }
+      ],
+      "summary": "Found 1 major issue: a circular button in the top-right header is missing its icon.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "Reported issue describes the top-right header button missing its icon with only a red notification dot visible, matching the expected defect.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1605,
+        "outputTokens": 1135,
+        "reasoningTokens": 1001,
+        "estimatedCost": 0.021840000000000002,
+        "durationSeconds": 29.036047416999995
+      }
+    },
+    {
+      "model": "gemini-4-neon",
+      "series": "gemini-4-neon",
+      "imageId": "img_13",
+      "rep": 4,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "major",
+          "category": "missing-element",
+          "description": "The circular button in the top-right corner of the header displays a red notification dot, but the icon inside the circle is completely missing, leaving an empty gray circle.",
+          "suggestion": "Add or fix the missing icon asset (such as a notification bell) inside the circular button so users can identify its purpose."
+        }
+      ],
+      "summary": "Found 1 major visual issue: the notification button in the top-right header is missing its icon.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "Reported issue describes the top-right header button with a missing icon while only the red dot appears, matching the expected defect.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1605,
+        "outputTokens": 1027,
+        "reasoningTokens": 889,
+        "estimatedCost": 0.020220000000000002,
+        "durationSeconds": 23.77771229200001
+      }
+    },
+    {
+      "model": "gemini-4-neon",
+      "series": "gemini-4-neon",
+      "imageId": "img_13",
+      "rep": 5,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "major",
+          "category": "missing-element",
+          "description": "The circular button in the top-right corner of the header displays a red notification indicator dot, but the icon inside the button is missing, leaving an empty gray circle.",
+          "suggestion": "Ensure the appropriate icon (such as a notification bell) is rendered and centered inside the circular button, and verify that the icon asset loads correctly."
+        }
+      ],
+      "summary": "Found 1 major visual issue: the top-right header button is missing its icon.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "Reported issue describes the top-right header button with a missing icon leaving only the red dot indicator, matching the expected defect.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1605,
+        "outputTokens": 1113,
+        "reasoningTokens": 974,
+        "estimatedCost": 0.02151,
+        "durationSeconds": 22.984641000000003
+      }
+    },
+    {
+      "model": "gemini-4-neon",
+      "series": "gemini-4-neon",
+      "imageId": "img_14",
+      "rep": 1,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "major",
+          "category": "layout",
+          "description": "In the 'Fastest near you' horizontal carousel, the 'Smash Bros Burgers' card is shifted downward compared to the adjacent 'Green Bowl Poké' and 'Trattoria Piccol...' cards, causing its image, title, and delivery fee to be vertically misaligned with the rest of the row.",
+          "suggestion": "Ensure all cards in the 'Fastest near you' carousel share the same top alignment and vertical margins (e.g., using top alignment on the flex/scroll container and removing any extra top margin or offset on the middle card)."
+        }
+      ],
+      "summary": "Found 1 visual layout issue in the 'Fastest near you' carousel where the middle restaurant card is vertically misaligned.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "Reported issue describes the Fastest near you carousel cards being vertically misaligned, matching the expected card height/alignment defect.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1605,
+        "outputTokens": 1109,
+        "reasoningTokens": 921,
+        "estimatedCost": 0.02145,
+        "durationSeconds": 14.895694750000024
+      }
+    },
+    {
+      "model": "gemini-4-neon",
+      "series": "gemini-4-neon",
+      "imageId": "img_14",
+      "rep": 2,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "major",
+          "category": "layout",
+          "description": "In the 'Fastest near you' horizontal carousel, the 'Smash Bros Burgers' card is shifted downward compared to the adjacent 'Green Bowl Poké' and 'Trattoria Piccol...' cards, causing its image, title, and delivery fee to be misaligned with the rest of the row.",
+          "suggestion": "Ensure all cards in the 'Fastest near you' carousel share the same top alignment (e.g., align-items: flex-start) and consistent top margins/padding so they sit evenly on the same horizontal baseline."
+        }
+      ],
+      "summary": "Found 1 major layout issue: the second restaurant card in the 'Fastest near you' carousel is vertically misaligned.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "Reported issue describes the Fastest near you carousel cards being vertically misaligned, which matches the expected card height/alignment defect.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1605,
+        "outputTokens": 953,
+        "reasoningTokens": 767,
+        "estimatedCost": 0.019110000000000002,
+        "durationSeconds": 18.21104708300001
+      }
+    },
+    {
+      "model": "gemini-4-neon",
+      "series": "gemini-4-neon",
+      "imageId": "img_14",
+      "rep": 3,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "major",
+          "category": "layout",
+          "description": "In the 'Fastest near you' horizontal carousel, the second card ('Smash Bros Burgers') is shifted downward relative to the neighboring cards ('Green Bowl Poké' and 'Trattoria Piccol...'), causing its image, title, and delivery fee text to be vertically misaligned with the rest of the row.",
+          "suggestion": "Ensure all cards in the 'Fastest near you' carousel share the same top alignment (e.g., align-items: flex-start) and remove any inconsistent top margin or vertical offset on the second card."
+        }
+      ],
+      "summary": "Found 1 layout issue: the 'Smash Bros Burgers' card in the 'Fastest near you' carousel is vertically misaligned compared to the adjacent cards.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "Reported issue describes the 'Fastest near you' carousel cards being vertically misaligned, which matches the expected card height/alignment defect.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1605,
+        "outputTokens": 1022,
+        "reasoningTokens": 828,
+        "estimatedCost": 0.020145,
+        "durationSeconds": 17.715085083000012
+      }
+    },
+    {
+      "model": "gemini-4-neon",
+      "series": "gemini-4-neon",
+      "imageId": "img_14",
+      "rep": 4,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "major",
+          "category": "layout",
+          "description": "In the 'Fastest near you' horizontal carousel, the second card ('Smash Bros Burgers') is vertically shifted downward compared to the adjacent cards ('Green Bowl Poké' and 'Trattoria Piccol...'), causing its image, title, and delivery fee to be misaligned with the rest of the row.",
+          "suggestion": "Ensure all cards in the 'Fastest near you' carousel share the same top alignment and vertical margin/padding (e.g., align-items: flex-start with consistent top spacing)."
+        }
+      ],
+      "summary": "Found 1 major layout issue: the middle restaurant card in the 'Fastest near you' carousel is vertically misaligned.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "Reported issue describes the 'Fastest near you' carousel cards being vertically misaligned, matching the expected card height/alignment defect.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1605,
+        "outputTokens": 924,
+        "reasoningTokens": 743,
+        "estimatedCost": 0.018675,
+        "durationSeconds": 25.387862708
+      }
+    },
+    {
+      "model": "gemini-4-neon",
+      "series": "gemini-4-neon",
+      "imageId": "img_14",
+      "rep": 5,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "major",
+          "category": "layout",
+          "description": "In the 'Fastest near you' horizontal carousel, the 'Smash Bros Burgers' card is vertically misaligned and shifted downward relative to the adjacent 'Green Bowl Poké' and 'Trattoria Piccol...' cards.",
+          "suggestion": "Align all cards in the 'Fastest near you' row to the top of the container and ensure consistent top margins and padding across all carousel items."
+        }
+      ],
+      "summary": "Found 1 major layout issue: a restaurant card in the 'Fastest near you' carousel is vertically misaligned with its neighboring cards.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "Reported issue describes the Fastest near you carousel cards being vertically misaligned, matching the expected card height/alignment defect in the same element.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1605,
+        "outputTokens": 1083,
+        "reasoningTokens": 926,
+        "estimatedCost": 0.02106,
+        "durationSeconds": 29.163270541000006
+      }
+    },
+    {
+      "model": "gemini-4-neon",
+      "series": "gemini-4-neon",
+      "imageId": "img_15",
+      "rep": 1,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "major",
+          "category": "layout",
+          "description": "The bottom navigation bar lacks sufficient bottom padding (safe-area inset), causing the system home indicator bar to overlap directly across the Search and Orders icons and leaving the navigation icons crowded against and slightly clipped by the bottom edge of the screen.",
+          "suggestion": "Add bottom safe-area inset padding (e.g., env(safe-area-inset-bottom)) and increase the vertical height of the bottom navigation bar so the icons sit cleanly above the system home indicator with adequate breathing room."
+        }
+      ],
+      "summary": "Found 1 major layout issue where the system home indicator overlaps the bottom navigation bar icons due to missing bottom safe-area padding.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "Both describe the bottom navigation bar running into the bottom screen edge, with a system bar overlapping the icons and content being clipped there.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1605,
+        "outputTokens": 1947,
+        "reasoningTokens": 1771,
+        "estimatedCost": 0.03402,
+        "durationSeconds": 28.65025795899995
+      }
+    },
+    {
+      "model": "gemini-4-neon",
+      "series": "gemini-4-neon",
+      "imageId": "img_15",
+      "rep": 2,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "major",
+          "category": "layout",
+          "description": "The bottom system home indicator bar overlaps directly across the bottom navigation icons (specifically cutting over the Search and Orders icons), indicating missing bottom safe-area inset padding.",
+          "suggestion": "Add bottom safe-area inset padding to the bottom navigation bar so the navigation icons sit cleanly above the system home indicator without overlap."
+        }
+      ],
+      "summary": "Found 1 major layout issue where the system home indicator overlaps the bottom navigation bar icons.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "Reported issue describes the black home indicator bar overlapping the bottom nav icons, matching the overlap part of the expected defect, though it does not mention the cut-off labels.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1605,
+        "outputTokens": 1039,
+        "reasoningTokens": 907,
+        "estimatedCost": 0.0204,
+        "durationSeconds": 25.714530416999942
+      }
+    },
+    {
+      "model": "gemini-4-neon",
+      "series": "gemini-4-neon",
+      "imageId": "img_15",
+      "rep": 3,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "major",
+          "category": "layout",
+          "description": "The bottom navigation bar lacks bottom safe-area padding, causing the system home indicator bar to overlap directly across the Search and Orders icons and leaving the navigation icons crowded against the bottom edge of the screen.",
+          "suggestion": "Add bottom safe-area inset padding to the bottom navigation bar so the tab icons sit cleanly above the system home indicator without overlapping or being pushed against the screen edge."
+        }
+      ],
+      "summary": "Found 1 major layout issue in the bottom navigation bar where the system home indicator overlaps the tab icons.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "Both describe the bottom navigation bar being overlapped by a system bar at the screen's bottom edge, though the report does not mention the cut-off labels.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1605,
+        "outputTokens": 1489,
+        "reasoningTokens": 1339,
+        "estimatedCost": 0.02715,
+        "durationSeconds": 29.431030749999977
+      }
+    },
+    {
+      "model": "gemini-4-neon",
+      "series": "gemini-4-neon",
+      "imageId": "img_15",
+      "rep": 4,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "major",
+          "category": "layout",
+          "description": "The bottom navigation bar lacks bottom safe-area padding, causing the system home indicator bar to overlap directly across the Search and Orders icons.",
+          "suggestion": "Apply bottom safe-area inset padding to the bottom navigation bar so all navigation icons are positioned cleanly above the system home indicator."
+        }
+      ],
+      "summary": "Found 1 major layout issue: the system home indicator overlaps the bottom navigation bar icons due to missing bottom safe-area padding.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "The reported issue describes the same bottom nav bar with a horizontal system bar overlapping its icons, though it does not mention the cut-off labels.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1605,
+        "outputTokens": 1267,
+        "reasoningTokens": 1133,
+        "estimatedCost": 0.02382,
+        "durationSeconds": 28.580480708000017
+      }
+    },
+    {
+      "model": "gemini-4-neon",
+      "series": "gemini-4-neon",
+      "imageId": "img_15",
+      "rep": 5,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "major",
+          "category": "layout",
+          "description": "The bottom navigation bar is missing safe-area bottom padding, causing the system home indicator bar to overlap directly across the Search and Orders icons and pushing all tab icons too close to the bottom edge of the screen.",
+          "suggestion": "Apply bottom safe-area inset padding to the bottom navigation bar so the tab icons sit cleanly above the system home indicator with no overlap."
+        }
+      ],
+      "summary": "Found 1 major layout issue in the bottom navigation bar where the system home indicator overlaps the navigation icons.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "Both describe the bottom navigation bar at the screen's bottom edge with a bar overlapping the icons, though the reported issue omits the cut-off labels and attributes it to missing safe-area padding.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1605,
+        "outputTokens": 999,
+        "reasoningTokens": 853,
+        "estimatedCost": 0.019799999999999998,
+        "durationSeconds": 20.338239084
+      }
+    },
+    {
+      "model": "gemini-4-neon",
+      "series": "gemini-4-neon",
+      "imageId": "img_16",
+      "rep": 1,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "major",
+          "category": "functionality",
+          "description": "The 'Pizza' filter chip is highlighted as active, but the displayed restaurant lists ('Fastest near you' and 'Popular right now') show non-pizza restaurants such as Green Bowl Poké, Smash Bros Burgers, Trattoria Piccol (pasta), and Tokumaru Ramen Bar.",
+          "suggestion": "Ensure that selecting the 'Pizza' category filters the displayed restaurants to pizza venues, or set 'All' as the active chip when showing unfiltered mixed-cuisine results."
+        }
+      ],
+      "summary": "The page layout and visual styling are clean overall, with 1 major functionality/content mismatch: the 'Pizza' category filter is selected, yet non-pizza restaurants are displayed.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "Reported issue says the Pizza chip is active while the feed still shows non-pizza restaurants, matching the expected defect exactly.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1605,
+        "outputTokens": 2118,
+        "reasoningTokens": 1934,
+        "estimatedCost": 0.036585,
+        "durationSeconds": 28.885691041000012
+      }
+    },
+    {
+      "model": "gemini-4-neon",
+      "series": "gemini-4-neon",
+      "imageId": "img_16",
+      "rep": 2,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "major",
+          "category": "functionality",
+          "description": "The 'Pizza' category filter chip is highlighted as selected, yet the restaurant lists below display non-pizza restaurants such as 'Green Bowl Poké', 'Smash Bros Burgers', and 'Tokumaru Ramen Bar' (Ramen).",
+          "suggestion": "Update the restaurant sections to filter results by the selected 'Pizza' category, or set the 'All' chip as the active selection when displaying unfiltered recommendations."
+        }
+      ],
+      "summary": "Found 1 major issue: the 'Pizza' category filter chip is active, but the displayed restaurants are not filtered to pizza.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "Reported issue describes the Pizza category chip being selected while the feed still shows non-pizza restaurants, which is the same defect.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1605,
+        "outputTokens": 1877,
+        "reasoningTokens": 1717,
+        "estimatedCost": 0.03297,
+        "durationSeconds": 26.131803875000042
+      }
+    },
+    {
+      "model": "gemini-4-neon",
+      "series": "gemini-4-neon",
+      "imageId": "img_16",
+      "rep": 3,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "major",
+          "category": "functionality",
+          "description": "The 'Pizza' category filter chip is highlighted as active, yet the sections below display non-pizza restaurants, including 'Green Bowl Poké', 'Smash Bros Burgers', and 'Tokumaru Ramen Bar' (Ramen).",
+          "suggestion": "Filter the displayed restaurants to only show pizza options when the 'Pizza' chip is selected, or highlight the 'All' chip as active when showing mixed cuisines."
+        }
+      ],
+      "summary": "Found 1 major issue: the 'Pizza' category filter chip is visually selected, but the displayed restaurant listings show unrelated cuisines.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "Reported issue describes the Pizza category chip being active while the feed shows non-pizza restaurants, matching the expected defect.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1605,
+        "outputTokens": 2071,
+        "reasoningTokens": 1911,
+        "estimatedCost": 0.03588,
+        "durationSeconds": 27.392311082999978
+      }
+    },
+    {
+      "model": "gemini-4-neon",
+      "series": "gemini-4-neon",
+      "imageId": "img_16",
+      "rep": 4,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "major",
+          "category": "functionality",
+          "description": "The 'Pizza' category filter chip is actively selected (highlighted with a dark background), yet the restaurants shown in 'Fastest near you' (Green Bowl Poké, Smash Bros Burgers, Trattoria Piccolo with pasta) and 'Popular right now' (Tokumaru Ramen Bar) are not pizza restaurants.",
+          "suggestion": "Ensure that selecting a category filter chip filters the displayed restaurant sections to only show matching cuisine, or set the 'All' chip as selected by default when showing unfiltered results."
+        }
+      ],
+      "summary": "Found 1 major issue: the 'Pizza' category filter is selected, but the displayed restaurant listings do not match the selected filter.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "Reported issue describes the Pizza category chip being selected while the feed shows non-pizza restaurants, matching the expected filter-not-applied defect.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1605,
+        "outputTokens": 1986,
+        "reasoningTokens": 1806,
+        "estimatedCost": 0.034605,
+        "durationSeconds": 32.27149829100003
+      }
+    },
+    {
+      "model": "gemini-4-neon",
+      "series": "gemini-4-neon",
+      "imageId": "img_16",
+      "rep": 5,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "major",
+          "category": "functionality",
+          "description": "The 'Pizza' category chip is highlighted as active, yet the 'Fastest near you' and 'Popular right now' sections display non-pizza restaurants such as 'Green Bowl Poké', 'Smash Bros Burgers', and 'Tokumaru Ramen Bar' (labeled 'Ramen').",
+          "suggestion": "Ensure selecting a category filter chip filters the displayed restaurant sections to match that category, or default the active state to the 'All' chip when showing unfiltered results."
+        }
+      ],
+      "summary": "Found 1 major issue: the 'Pizza' category filter chip is visually selected, but the restaurant listings below are not filtered to pizza.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "Reported issue describes the Pizza chip being active while the feed still shows non-pizza restaurants, matching the expected filter defect.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1605,
+        "outputTokens": 1795,
+        "reasoningTokens": 1620,
+        "estimatedCost": 0.031740000000000004,
+        "durationSeconds": 24.99722999999998
+      }
+    },
+    {
+      "model": "gemini-4-neon",
+      "series": "gemini-4-neon",
+      "imageId": "img_17",
+      "rep": 1,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "major",
+          "category": "functionality",
+          "description": "In the bottom navigation bar, the 'Profile' tab is highlighted in green as the active tab even though the user is currently viewing the 'Home' screen (showing the delivery address, search bar, promo banner, and restaurant listings).",
+          "suggestion": "Update the bottom navigation bar state so that the 'Home' tab is highlighted as active when the Home screen is displayed, and the 'Profile' tab is shown in its inactive state."
+        }
+      ],
+      "summary": "Found 1 major issue: the bottom navigation bar highlights the wrong active tab for the current screen.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "Reported issue describes the Profile tab in the bottom nav being highlighted as active while the Home screen is displayed, matching the expected defect.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1605,
+        "outputTokens": 1233,
+        "reasoningTokens": 1073,
+        "estimatedCost": 0.02331,
+        "durationSeconds": 23.98201908399997
+      }
+    },
+    {
+      "model": "gemini-4-neon",
+      "series": "gemini-4-neon",
+      "imageId": "img_17",
+      "rep": 2,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "major",
+          "category": "functionality",
+          "description": "The 'Profile' tab in the bottom navigation bar is highlighted in green as the active tab, even though the screen is displaying the 'Home' feed (delivery address, search bar, categories, promotions, and restaurant listings).",
+          "suggestion": "Update the bottom navigation bar state so that the 'Home' tab is highlighted as active when viewing the home screen and the 'Profile' tab appears inactive."
+        }
+      ],
+      "summary": "Found 1 major issue: the bottom navigation bar highlights the wrong active tab for the current screen.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "Reported issue describes the Profile tab being highlighted as active while the Home feed is displayed, matching the expected defect exactly.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1605,
+        "outputTokens": 1402,
+        "reasoningTokens": 1250,
+        "estimatedCost": 0.025845,
+        "durationSeconds": 21.36399779200001
+      }
+    },
+    {
+      "model": "gemini-4-neon",
+      "series": "gemini-4-neon",
+      "imageId": "img_17",
+      "rep": 3,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "major",
+          "category": "functionality",
+          "description": "The bottom navigation bar displays the 'Profile' tab as active (highlighted in green) even though the screen is showing the 'Home' feed.",
+          "suggestion": "Update the navigation state so that the 'Home' tab is highlighted as active when viewing the home screen and the 'Profile' tab is shown in its inactive state."
+        }
+      ],
+      "summary": "Found 1 major issue: the bottom navigation bar highlights the wrong active tab for the current screen.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "Reported issue describes the same bottom nav bar problem: Profile tab highlighted while the Home feed is displayed.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1605,
+        "outputTokens": 1241,
+        "reasoningTokens": 1103,
+        "estimatedCost": 0.02343,
+        "durationSeconds": 38.336954749999975
+      }
+    },
+    {
+      "model": "gemini-4-neon",
+      "series": "gemini-4-neon",
+      "imageId": "img_17",
+      "rep": 4,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "major",
+          "category": "functionality",
+          "description": "The 'Profile' tab in the bottom navigation bar is highlighted as active (green icon and bold green label), even though the page is clearly displaying the Home screen with the delivery address, search bar, promotional banner, and restaurant listings.",
+          "suggestion": "Update the navigation state so the 'Home' tab is highlighted as active when viewing the Home screen, and ensure 'Profile' is styled as inactive."
+        }
+      ],
+      "summary": "Found 1 major issue: the bottom navigation bar highlights the wrong active tab for the current screen.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "Reported issue states the Profile tab in the bottom nav is highlighted as active while the Home screen is displayed, matching the expected defect.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1605,
+        "outputTokens": 1097,
+        "reasoningTokens": 944,
+        "estimatedCost": 0.02127,
+        "durationSeconds": 24.949601957999985
+      }
+    },
+    {
+      "model": "gemini-4-neon",
+      "series": "gemini-4-neon",
+      "imageId": "img_17",
+      "rep": 5,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "major",
+          "category": "functionality",
+          "description": "The bottom navigation bar displays the 'Profile' tab as active (highlighted in green and bold) even though the user is viewing the 'Home' screen.",
+          "suggestion": "Correct the navigation state so that the 'Home' tab is highlighted as active on the Home screen and the 'Profile' tab is shown in its inactive state."
+        }
+      ],
+      "summary": "Found 1 major issue: the bottom navigation bar highlights the wrong active tab for the current screen.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "Reported issue describes the bottom nav 'Profile' tab wrongly shown as active while the Home screen is displayed, matching the expected defect.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1605,
+        "outputTokens": 1242,
+        "reasoningTokens": 1103,
+        "estimatedCost": 0.023445,
+        "durationSeconds": 26.377204874999997
+      }
+    },
+    {
+      "model": "gemini-4-neon",
+      "series": "gemini-4-neon",
+      "imageId": "img_18",
+      "rep": 1,
+      "status": "ok",
+      "reportedIssues": [],
+      "summary": "No visual defects were found on this page. Layout, alignment, typography, imagery, and spacing all appear clean and consistent.",
+      "expected": [],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1605,
+        "outputTokens": 1462,
+        "reasoningTokens": 1418,
+        "estimatedCost": 0.026745,
+        "durationSeconds": 25.03314375
+      }
+    },
+    {
+      "model": "gemini-4-neon",
+      "series": "gemini-4-neon",
+      "imageId": "img_18",
+      "rep": 2,
+      "status": "ok",
+      "reportedIssues": [],
+      "summary": "No visual defects were found. The layout, typography, alignment, spacing, and visual hierarchy appear clean and consistent across the entire screen.",
+      "expected": [],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1605,
+        "outputTokens": 1184,
+        "reasoningTokens": 1138,
+        "estimatedCost": 0.022575,
+        "durationSeconds": 22.660224209
+      }
+    },
+    {
+      "model": "gemini-4-neon",
+      "series": "gemini-4-neon",
+      "imageId": "img_18",
+      "rep": 3,
+      "status": "ok",
+      "reportedIssues": [],
+      "summary": "No visual defects were found on this page. The layout, typography, alignment, spacing, and visual hierarchy appear clean and properly rendered.",
+      "expected": [],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1605,
+        "outputTokens": 1332,
+        "reasoningTokens": 1286,
+        "estimatedCost": 0.024795,
+        "durationSeconds": 23.602640708
+      }
+    },
+    {
+      "model": "gemini-4-neon",
+      "series": "gemini-4-neon",
+      "imageId": "img_18",
+      "rep": 4,
+      "status": "ok",
+      "reportedIssues": [],
+      "summary": "No visual defects were found. The layout, typography, alignment, spacing, and visual hierarchy appear clean and consistent across the entire screen.",
+      "expected": [],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1605,
+        "outputTokens": 1272,
+        "reasoningTokens": 1226,
+        "estimatedCost": 0.023895,
+        "durationSeconds": 33.14067145800001
+      }
+    },
+    {
+      "model": "gemini-4-neon",
+      "series": "gemini-4-neon",
+      "imageId": "img_18",
+      "rep": 5,
+      "status": "ok",
+      "reportedIssues": [],
+      "summary": "No visual defects found. The layout, typography, spacing, alignment, and contrast across all sections appear clean and properly rendered.",
+      "expected": [],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1605,
+        "outputTokens": 1262,
+        "reasoningTokens": 1218,
+        "estimatedCost": 0.023745,
+        "durationSeconds": 24.55131825
+      }
+    },
+    {
       "model": "gpt-5.4-mini",
       "series": "gpt-5.4-mini",
       "imageId": "img_01",
@@ -78754,7 +81930,7 @@
           "matchedReportedIndexes": [
             0
           ],
-          "reasoning": "Reported issue describes the same misspelling of 'Restaurants' as 'Restarants' in the search placeholder text.",
+          "reasoning": "Reported issue 0 identifies the same misspelling of 'Restaurants' as 'Restarants' in the search placeholder text.",
           "overridden": false
         }
       ],
@@ -78826,7 +82002,7 @@
           "matchedReportedIndexes": [
             0
           ],
-          "reasoning": "Reported issue 0 identifies the same misspelling of 'Restaurants' as 'Restarants' in the search bar placeholder.",
+          "reasoning": "Reported issue identifies the same misspelling of 'Restaurants' as 'Restarants' in the search bar placeholder.",
           "overridden": false
         }
       ],
@@ -86253,7 +89429,7 @@
           "matchedReportedIndexes": [
             0
           ],
-          "reasoning": "Reported issue describes the same delivery fee displaying as an invalid numeric value (€NaN) on the same card, matching the expected defect.",
+          "reasoning": "The reported issue describes the same delivery fee display showing an invalid NaN value (€NaN) on the restaurant card.",
           "overridden": false
         }
       ],
@@ -86361,7 +89537,7 @@
           "matchedReportedIndexes": [
             0
           ],
-          "reasoning": "The reported broken-image placeholder on the restaurant card matches the expected failure to load the restaurant cover image.",
+          "reasoning": "The reported broken-image placeholder on the restaurant card matches the expected failed restaurant cover image load.",
           "overridden": false
         }
       ],
@@ -87216,7 +90392,7 @@
           "matchedReportedIndexes": [
             0
           ],
-          "reasoning": "Reported issue identifies the same typo 'Restarants' in the search placeholder text, matching the misspelled word Restaurants.",
+          "reasoning": "Reported issue identifies the same misspelling of 'Restaurants' as 'Restarants' in the search placeholder text.",
           "overridden": false
         }
       ],
@@ -87252,7 +90428,7 @@
           "matchedReportedIndexes": [
             0
           ],
-          "reasoning": "Reported issue identifies the same misspelling of 'Restaurants' as 'Restarants' in the search placeholder.",
+          "reasoning": "Reported issue describes the same misspelling of 'Restaurants' as 'Restarants' in the same search placeholder element.",
           "overridden": false
         }
       ],
@@ -89057,7 +92233,7 @@
           "matchedReportedIndexes": [
             0
           ],
-          "reasoning": "Reported issue describes the delivery fee displaying as €NaN, the same defect on the same element.",
+          "reasoning": "Reported issue describes the delivery fee displaying as €NaN, the same invalid value problem on the same element.",
           "overridden": false
         }
       ],
@@ -92666,7 +95842,7 @@
           "matchedReportedIndexes": [
             0
           ],
-          "reasoning": "Reported issue describes the same promo banner with white text on pale mint background having low contrast and poor readability.",
+          "reasoning": "Reported issue describes the white headline and offer text on the pale mint promo banner having low contrast and being hard to read, matching the expected defect.",
           "overridden": false
         }
       ],
@@ -92851,7 +96027,7 @@
           "matchedReportedIndexes": [
             0
           ],
-          "reasoning": "Reported issue describes a blank space where the Orders icon should be in the bottom nav bar, matching the missing Orders icon defect.",
+          "reasoning": "The reported blank space where the Orders icon should be in the bottom navigation describes the same missing Orders icon defect.",
           "overridden": false
         }
       ],
@@ -93934,7 +97110,7 @@
           "matchedReportedIndexes": [
             0
           ],
-          "reasoning": "Reported issue describes the delivery time and delivery fee under Tokumaru Ramen Bar overlapping, which is the same defect.",
+          "reasoning": "Reported issue describes the delivery time and delivery fee under Tokumaru Ramen Bar overlapping, which is the same element and problem.",
           "overridden": false
         }
       ],
@@ -94156,7 +97332,7 @@
           "matchedReportedIndexes": [
             0
           ],
-          "reasoning": "The reported issue describes the same top-right control with only a red dot and no visible icon, matching the expected defect.",
+          "reasoning": "The reported top-right control showing a red dot with no visible icon describes the same missing icon defect in the same corner area.",
           "overridden": false
         }
       ],
@@ -98207,7 +101383,7 @@
           "matchedReportedIndexes": [
             0
           ],
-          "reasoning": "Reported issue describes the same delivery fee displaying as €NaN on the restaurant card.",
+          "reasoning": "Reported issue describes the delivery fee on the Smash Bros Burgers card displaying €NaN, which is the same defect as the expected delivery fee showing €NaN.",
           "overridden": false
         }
       ],
@@ -98318,7 +101494,7 @@
           "matchedReportedIndexes": [
             0
           ],
-          "reasoning": "Reported issue describes a broken/blank restaurant photo area on a restaurant card, matching the failed cover image load.",
+          "reasoning": "The reported broken/blank restaurant photo on the Tokumaru Ramen Bar card matches the expected failed cover image load.",
           "overridden": false
         }
       ],
@@ -100914,7 +104090,7 @@
           "matchedReportedIndexes": [
             0
           ],
-          "reasoning": "The reported heading showing 'home_feed.popular_title' instead of a title is the same section title displaying the raw translation key.",
+          "reasoning": "Reported issue describes the same section heading showing the raw key 'home_feed.popular_title' instead of translated text.",
           "overridden": false
         }
       ],
@@ -101321,7 +104497,7 @@
           "matchedReportedIndexes": [
             0
           ],
-          "reasoning": "The reported broken-image placeholder on the Tokumaru Ramen Bar card describes the same failed restaurant cover image problem.",
+          "reasoning": "The reported broken-image placeholder on the Tokumaru Ramen Bar card describes the same restaurant cover image failing to load.",
           "overridden": false
         }
       ],
@@ -102172,7 +105348,7 @@
           "matchedReportedIndexes": [
             0
           ],
-          "reasoning": "Reported issue 0 identifies the same misspelling of 'Restaurants' as 'Restarants' in the search placeholder text.",
+          "reasoning": "Reported issue identifies the same misspelling of 'Restaurants' as 'Restarants' in the search placeholder text.",
           "overridden": false
         }
       ],
@@ -104049,7 +107225,7 @@
           "matchedReportedIndexes": [
             0
           ],
-          "reasoning": "Reported issue describes the section heading showing the untranslated key home_feed.popular_title, which is the same defect as the expected raw translation key title.",
+          "reasoning": "Reported issue describes the same section heading showing the untranslated key home_feed.popular_title instead of readable text.",
           "overridden": false
         }
       ],
@@ -104086,7 +107262,7 @@
           "matchedReportedIndexes": [
             0
           ],
-          "reasoning": "Reported issue describes the section heading showing the untranslated key home_feed.popular_title, matching the expected raw translation key defect.",
+          "reasoning": "Reported issue describes the same section heading showing the untranslated key home_feed.popular_title instead of readable text.",
           "overridden": false
         }
       ],
@@ -104361,7 +107537,7 @@
           "matchedReportedIndexes": [
             0
           ],
-          "reasoning": "Reported issue describes the same delivery fee displaying as €NaN instead of a valid value.",
+          "reasoning": "Reported issue describes the same delivery fee element showing €NaN instead of a valid value.",
           "overridden": false
         }
       ],
@@ -104509,7 +107685,7 @@
           "matchedReportedIndexes": [
             0
           ],
-          "reasoning": "The reported broken-image placeholder on the Tokumaru Ramen Bar card describes the same restaurant cover image failing to load.",
+          "reasoning": "The reported broken-image placeholder on the Tokumaru Ramen Bar card is the same restaurant cover image failing to load.",
           "overridden": false
         }
       ],
@@ -104546,7 +107722,7 @@
           "matchedReportedIndexes": [
             0
           ],
-          "reasoning": "The reported broken-image placeholder on the Tokumaru Ramen Bar card matches the expected failed restaurant cover image load.",
+          "reasoning": "The reported broken-image placeholder on the Tokumaru Ramen Bar card is the same restaurant cover image failing to load.",
           "overridden": false
         }
       ],
@@ -105059,7 +108235,7 @@
           "matchedReportedIndexes": [
             0
           ],
-          "reasoning": "Reported issue describes the Orders nav item missing its icon, which is the same element and problem as the expected defect.",
+          "reasoning": "Reported issue describes the Orders navigation item missing its icon, matching the expected missing Orders icon in the bottom nav bar.",
           "overridden": false
         }
       ],
@@ -106554,7 +109730,7 @@
           "matchedReportedIndexes": [
             0
           ],
-          "reasoning": "The reported issue describes the same top-right element being blank except for the red dot, matching the missing icon defect.",
+          "reasoning": "The reported issue describes the same top-right element being blank apart from the red dot, which matches the expected missing icon defect.",
           "overridden": false
         }
       ],
@@ -106628,7 +109804,7 @@
           "matchedReportedIndexes": [
             0
           ],
-          "reasoning": "The reported vertical offset of one card in the 'Fastest near you' row matches the expected misalignment of card heights/positions in that carousel.",
+          "reasoning": "The reported vertical offset of one card in the 'Fastest near you' row describes the same misalignment of carousel cards as the expected height/alignment defect.",
           "overridden": false
         }
       ],
@@ -106747,7 +109923,7 @@
           "matchedReportedIndexes": [
             0
           ],
-          "reasoning": "The reported vertical offset of one card in the 'Fastest near you' row describes the same misalignment problem between carousel cards as the expected height/alignment defect.",
+          "reasoning": "The reported vertical offset of one card in the 'Fastest near you' row describes the same misalignment of carousel cards as the expected height/alignment defect.",
           "overridden": false
         }
       ],
@@ -107268,7 +110444,7 @@
           "matchedReportedIndexes": [
             0
           ],
-          "reasoning": "Reported issue describes the Profile tab being highlighted while the Home feed is displayed, which is the same defect.",
+          "reasoning": "Reported issue says the Profile tab is highlighted while the Home feed is displayed, which is the same defect as expected.",
           "overridden": false
         }
       ],
@@ -107691,7 +110867,7 @@
           "matchedReportedIndexes": [
             0
           ],
-          "reasoning": "Reported issue describes the same section heading displaying the raw key home_feed.popular_title instead of translated text.",
+          "reasoning": "Reported issue describes the same section heading showing the raw localization key home_feed.popular_title instead of translated text.",
           "overridden": false
         }
       ],
@@ -108375,7 +111551,7 @@
           "matchedReportedIndexes": [
             0
           ],
-          "reasoning": "Reported issue describes the promo banner text being white on a very light mint background with poor readability, matching the expected defect.",
+          "reasoning": "Reported issue describes the same promo banner with white text on a very light mint background being barely readable due to low contrast.",
           "overridden": false
         }
       ],
@@ -112165,7 +115341,7 @@
           "matchedReportedIndexes": [
             0
           ],
-          "reasoning": "Reported issue identifies the same misspelling of 'Restaurants' as 'Restarants' in the search bar placeholder.",
+          "reasoning": "Reported issue 0 identifies the same misspelling of 'Restaurants' as 'Restarants' in the search bar placeholder.",
           "overridden": false
         }
       ],
@@ -122499,7 +125675,7 @@
           "matchedReportedIndexes": [
             0
           ],
-          "reasoning": "Reported issue identifies the same misspelling 'Restarants' for 'Restaurants' in the search bar placeholder, which is the same defect.",
+          "reasoning": "Reported issue identifies the same misspelling 'Restarants' in the search bar placeholder, which is the same defect as the expected misspelled word Restaurants.",
           "overridden": false
         }
       ],
@@ -130597,7 +133773,7 @@
           "matchedReportedIndexes": [
             0
           ],
-          "reasoning": "Reported issue describes the delivery price displaying as '€NaN delivery', the same defect as the expected delivery fee showing €NaN.",
+          "reasoning": "Reported issue describes the delivery price displaying as '€NaN delivery' instead of a valid amount, the same defect as expected.",
           "overridden": false
         }
       ],
@@ -135848,7 +139024,7 @@
           "matchedReportedIndexes": [
             0
           ],
-          "reasoning": "Reported issue describes the delivery-time and delivery-fee text overlapping under the Tokumaru Ramen Bar title, matching the expected defect.",
+          "reasoning": "Reported issue describes the delivery-fee text overlapping the delivery-time text under the Tokumaru Ramen Bar title, which is the same defect.",
           "overridden": false
         }
       ],
@@ -151609,7 +154785,7 @@
           "matchedReportedIndexes": [
             0
           ],
-          "reasoning": "Reported issue identifies the same misspelling 'Restarants' missing the 'u' in 'Restaurants', in the search bar placeholder text.",
+          "reasoning": "The reported issue identifies the same misspelling 'Restarants' missing the 'u' in 'Restaurants', in the search bar placeholder text.",
           "overridden": false
         }
       ],

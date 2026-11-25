@@ -133,6 +133,12 @@ const PRICING_TABLE: Record<string, ModelPricing> = {
     inputPricePerToken: 0.25 / PER_MILLION,
     outputPricePerToken: 2 / PER_MILLION,
   },
+  // Flat across the 1M context, with no introductory window. Thinking tokens
+  // bill as output; cached input ($0.15/MTok) is not modelled.
+  [`${Provider.GOOGLE}:${Model.Google.GEMINI_4_NEON}`]: {
+    inputPricePerToken: 3 / PER_MILLION,
+    outputPricePerToken: 15 / PER_MILLION,
+  },
   // Introductory pricing through 2026-11-30; reverts to $4/$20 per MTok
   // on 2026-12-01, like Argon.
   [`${Provider.GOOGLE}:${Model.Google.GEMINI_4_CARBON}`]: {

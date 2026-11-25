@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "model": "gemini-4-neon",
+  "provider": "google",
+  "imageId": "img_02",
+  "rep": 3,
+  "promptHash": "eb5cd65bcbb75ec155d3cf4ddaa2190b4e967d27e85b3d948f8bc90812282571",
+  "reasoningEffort": "medium",
+  "imageFidelity": "auto",
+  "maxTokens": 8192,
+  "timestamp": "2026-11-20T11:37:17.624Z",
+  "status": "ok",
+  "result": {
+    "summary": "Found 1 major content issue where an invalid numeric value ('€NaN delivery') is displayed as a restaurant's delivery fee.",
+    "issues": [
+      {
+        "priority": "major",
+        "category": "content",
+        "description": "Under the 'Fastest near you' section, the delivery fee for 'Smash Bros Burgers' displays '€NaN delivery' instead of a valid currency amount.",
+        "suggestion": "Validate that the delivery fee is a valid number before formatting it for display, and handle missing or malformed fee data with an appropriate fallback."
+      }
+    ]
+  },
+  "usage": {
+    "inputTokens": 1605,
+    "outputTokens": 995,
+    "reasoningTokens": 852,
+    "estimatedCost": 0.01974,
+    "durationSeconds": 45.886326375
+  }
+}

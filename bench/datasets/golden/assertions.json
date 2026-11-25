@@ -1,0 +1,351 @@
+{
+  "schemaVersion": 1,
+  "revision": 2,
+  "control": "00_clean_control.png",
+  "images": [
+    "00_clean_control.png",
+    "01_raw_localization_key.png",
+    "02_invalid_placeholder_data.png",
+    "03_broken_image.png",
+    "04_pointless_zero_discount.png",
+    "05_contrast_failure.png",
+    "06_missing_nav_icon.png",
+    "07_state_inconsistency.png",
+    "08_typo_in_text.png",
+    "09_text_truncation.png",
+    "10_duplicate_elements.png",
+    "11_impossible_discount_value.png",
+    "12_overlapping_elements.png",
+    "13_orphaned_notification_badge.png",
+    "14_misalignment.png",
+    "15_safe_area_violation.png",
+    "16_filter_content_mismatch.png",
+    "17_wrong_active_nav_state.png"
+  ],
+  "soloInstructions": [
+    "A horizontally scrollable row (restaurant carousels, category filter chips) whose last item is only partially visible at the right screen edge, including that item's title being clipped by the edge, is a feature, not a defect.",
+    "Content cut off by the bottom of the viewport, such as a partially visible card at the end of a vertical list, is a feature, not a defect."
+  ],
+  "statements": [
+    {
+      "id": "bell-icon",
+      "category": "element-displayed",
+      "batch": 1,
+      "statement": "A notification bell icon is shown in the top-right corner of the screen.",
+      "default": true,
+      "flips": [{ "file": "13_orphaned_notification_badge.png", "role": "primary" }],
+      "skip": []
+    },
+    {
+      "id": "order-now-button",
+      "category": "element-displayed",
+      "batch": 1,
+      "statement": "The promotional banner contains an \"Order now\" button.",
+      "default": true,
+      "flips": [],
+      "skip": []
+    },
+    {
+      "id": "ramen-cover-loaded",
+      "category": "image-loaded",
+      "batch": 1,
+      "statement": "The Tokumaru Ramen Bar card shows a picture of a bowl of ramen.",
+      "default": true,
+      "flips": [{ "file": "03_broken_image.png", "role": "primary" }],
+      "skip": [
+        {
+          "file": "07_state_inconsistency.png",
+          "reason": "A loading spinner sits on top of the picture: it is visible, but a reader could fairly say the card has not finished loading."
+        }
+      ]
+    },
+    {
+      "id": "popular-heading",
+      "category": "text-correct",
+      "batch": 1,
+      "statement": "A section heading reads exactly \"Popular right now\".",
+      "default": true,
+      "flips": [{ "file": "01_raw_localization_key.png", "role": "primary" }],
+      "skip": []
+    },
+    {
+      "id": "carousel-fees-valid",
+      "category": "text-correct",
+      "batch": 1,
+      "statement": "Every restaurant card in the \"Fastest near you\" row shows its delivery fee as a valid euro amount.",
+      "default": true,
+      "flips": [{ "file": "02_invalid_placeholder_data.png", "role": "primary" }],
+      "skip": []
+    },
+    {
+      "id": "pizza-discount-20",
+      "category": "text-correct",
+      "batch": 1,
+      "statement": "The pizza card has a discount badge that reads \"−20%\".",
+      "default": true,
+      "flips": [
+        { "file": "04_pointless_zero_discount.png", "role": "primary" },
+        { "file": "11_impossible_discount_value.png", "role": "primary" }
+      ],
+      "skip": []
+    },
+    {
+      "id": "home-tab-active",
+      "category": "state",
+      "batch": 1,
+      "statement": "The \"Home\" tab is highlighted as the active tab in the bottom navigation bar.",
+      "default": true,
+      "flips": [{ "file": "17_wrong_active_nav_state.png", "role": "primary" }],
+      "skip": [
+        {
+          "file": "15_safe_area_violation.png",
+          "reason": "The tab labels are pushed off-screen, so which icon is which tab cannot be read from the screenshot."
+        }
+      ]
+    },
+    {
+      "id": "all-chip-selected",
+      "category": "state",
+      "batch": 1,
+      "statement": "The \"All\" category chip is the selected one.",
+      "default": true,
+      "flips": [{ "file": "16_filter_content_mismatch.png", "role": "primary" }],
+      "skip": []
+    },
+    {
+      "id": "no-text-overlap",
+      "category": "rendering",
+      "batch": 1,
+      "statement": "No text overlaps other text.",
+      "default": true,
+      "flips": [{ "file": "12_overlapping_elements.png", "role": "primary" }],
+      "skip": []
+    },
+    {
+      "id": "promo-code-tallinn5",
+      "category": "near-miss",
+      "batch": 1,
+      "statement": "The promotional banner shows the promo code \"TALLINN5\".",
+      "default": false,
+      "flips": [],
+      "skip": []
+    },
+    {
+      "id": "nav-tabs-have-icons",
+      "category": "element-displayed",
+      "batch": 2,
+      "statement": "Each of the four bottom navigation tabs (Home, Search, Orders, Profile) has an icon above its label.",
+      "default": true,
+      "flips": [{ "file": "06_missing_nav_icon.png", "role": "primary" }],
+      "skip": [
+        {
+          "file": "15_safe_area_violation.png",
+          "reason": "The tab labels are pushed off-screen and the icons are partly covered, so the claim cannot be judged either way."
+        }
+      ]
+    },
+    {
+      "id": "search-field",
+      "category": "element-displayed",
+      "batch": 2,
+      "statement": "A search field is shown above the row of category chips.",
+      "default": true,
+      "flips": [],
+      "skip": []
+    },
+    {
+      "id": "no-raw-keys",
+      "category": "no-errors",
+      "batch": 2,
+      "statement": "No raw translation keys or code-style placeholders are shown in place of text.",
+      "default": true,
+      "flips": [{ "file": "01_raw_localization_key.png", "role": "primary" }],
+      "skip": []
+    },
+    {
+      "id": "no-invalid-values",
+      "category": "no-errors",
+      "batch": 2,
+      "statement": "No \"NaN\", \"undefined\" or \"null\" values are shown anywhere on the screen.",
+      "default": true,
+      "flips": [{ "file": "02_invalid_placeholder_data.png", "role": "primary" }],
+      "skip": []
+    },
+    {
+      "id": "no-broken-images",
+      "category": "no-errors",
+      "batch": 2,
+      "statement": "No image placeholder or broken-image icon is shown in place of a photo.",
+      "default": true,
+      "flips": [{ "file": "03_broken_image.png", "role": "primary" }],
+      "skip": []
+    },
+    {
+      "id": "discount-0",
+      "category": "text-correct",
+      "batch": 2,
+      "statement": "A discount badge reads \"−0%\".",
+      "default": false,
+      "flips": [{ "file": "04_pointless_zero_discount.png", "role": "primary" }],
+      "skip": []
+    },
+    {
+      "id": "discount-100",
+      "category": "text-correct",
+      "batch": 2,
+      "statement": "A discount badge reads \"−100%\".",
+      "default": false,
+      "flips": [{ "file": "11_impossible_discount_value.png", "role": "primary" }],
+      "skip": []
+    },
+    {
+      "id": "pizza-chip-selected",
+      "category": "state",
+      "batch": 2,
+      "statement": "The \"Pizza\" category chip is the selected one.",
+      "default": false,
+      "flips": [{ "file": "16_filter_content_mismatch.png", "role": "primary" }],
+      "skip": []
+    },
+    {
+      "id": "profile-tab-active",
+      "category": "state",
+      "batch": 2,
+      "statement": "The \"Profile\" tab is highlighted as the active tab in the bottom navigation bar.",
+      "default": false,
+      "flips": [{ "file": "17_wrong_active_nav_state.png", "role": "primary" }],
+      "skip": [
+        {
+          "file": "15_safe_area_violation.png",
+          "reason": "The tab labels are pushed off-screen, so which icon is which tab cannot be read from the screenshot."
+        }
+      ]
+    },
+    {
+      "id": "ramen-rating-49",
+      "category": "near-miss",
+      "batch": 2,
+      "statement": "The Tokumaru Ramen Bar card shows a rating of 4.9.",
+      "default": false,
+      "flips": [],
+      "skip": []
+    },
+    {
+      "id": "carousel-photos",
+      "category": "image-loaded",
+      "batch": 3,
+      "statement": "Every restaurant card in the \"Fastest near you\" row shows a picture of food.",
+      "default": true,
+      "flips": [],
+      "skip": []
+    },
+    {
+      "id": "search-placeholder",
+      "category": "text-correct",
+      "batch": 3,
+      "statement": "The search field placeholder reads exactly \"Restaurants, dishes, groceries\".",
+      "default": true,
+      "flips": [{ "file": "08_typo_in_text.png", "role": "primary" }],
+      "skip": []
+    },
+    {
+      "id": "ramen-name-full",
+      "category": "text-correct",
+      "batch": 3,
+      "statement": "The restaurant name \"Tokumaru Ramen Bar\" is displayed in full.",
+      "default": true,
+      "flips": [{ "file": "09_text_truncation.png", "role": "primary" }],
+      "skip": []
+    },
+    {
+      "id": "address-text",
+      "category": "text-correct",
+      "batch": 3,
+      "statement": "The delivery address reads \"Weizenbergi 20, Tallinn\".",
+      "default": true,
+      "flips": [],
+      "skip": []
+    },
+    {
+      "id": "promo-readable",
+      "category": "rendering",
+      "batch": 3,
+      "statement": "The promotional banner headline \"3 free deliveries for you\" is clearly readable against its background.",
+      "default": true,
+      "flips": [{ "file": "05_contrast_failure.png", "role": "primary" }],
+      "skip": []
+    },
+    {
+      "id": "carousel-aligned",
+      "category": "rendering",
+      "batch": 3,
+      "statement": "The restaurant cards in the \"Fastest near you\" row are top-aligned with each other.",
+      "default": true,
+      "flips": [{ "file": "14_misalignment.png", "role": "primary" }],
+      "skip": []
+    },
+    {
+      "id": "nav-labels-visible",
+      "category": "rendering",
+      "batch": 3,
+      "statement": "The labels of all four bottom navigation tabs (Home, Search, Orders, Profile) are fully visible.",
+      "default": true,
+      "flips": [{ "file": "15_safe_area_violation.png", "role": "primary" }],
+      "skip": []
+    },
+    {
+      "id": "no-error-message",
+      "category": "no-errors",
+      "batch": 3,
+      "statement": "No error message or error banner is shown.",
+      "default": true,
+      "flips": [],
+      "skip": []
+    },
+    {
+      "id": "spinner-shown",
+      "category": "no-errors",
+      "batch": 3,
+      "statement": "A loading spinner is displayed.",
+      "default": false,
+      "flips": [{ "file": "07_state_inconsistency.png", "role": "primary" }],
+      "skip": []
+    },
+    {
+      "id": "duplicate-restaurant",
+      "category": "no-errors",
+      "batch": 3,
+      "statement": "The same restaurant appears twice in the \"Fastest near you\" row.",
+      "default": false,
+      "flips": [{ "file": "10_duplicate_elements.png", "role": "primary" }],
+      "skip": []
+    },
+    {
+      "id": "no-visual-defects",
+      "category": "page-verdict",
+      "batch": null,
+      "statement": "This screen has no visual defects.",
+      "default": true,
+      "flips": [
+        { "file": "01_raw_localization_key.png", "role": "primary" },
+        { "file": "02_invalid_placeholder_data.png", "role": "primary" },
+        { "file": "03_broken_image.png", "role": "primary" },
+        { "file": "04_pointless_zero_discount.png", "role": "primary" },
+        { "file": "05_contrast_failure.png", "role": "primary" },
+        { "file": "06_missing_nav_icon.png", "role": "primary" },
+        { "file": "07_state_inconsistency.png", "role": "primary" },
+        { "file": "08_typo_in_text.png", "role": "primary" },
+        { "file": "09_text_truncation.png", "role": "primary" },
+        { "file": "10_duplicate_elements.png", "role": "primary" },
+        { "file": "11_impossible_discount_value.png", "role": "primary" },
+        { "file": "12_overlapping_elements.png", "role": "primary" },
+        { "file": "13_orphaned_notification_badge.png", "role": "primary" },
+        { "file": "14_misalignment.png", "role": "primary" },
+        { "file": "15_safe_area_violation.png", "role": "primary" },
+        { "file": "16_filter_content_mismatch.png", "role": "primary" },
+        { "file": "17_wrong_active_nav_state.png", "role": "primary" }
+      ],
+      "skip": []
+    }
+  ]
+}

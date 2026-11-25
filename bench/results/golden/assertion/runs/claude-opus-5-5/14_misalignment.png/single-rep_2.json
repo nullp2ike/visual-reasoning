@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 1,
+  "model": "claude-opus-5-5",
+  "provider": "anthropic",
+  "filename": "14_misalignment.png",
+  "imageSha256": "040e6100180cae19b1758ce0b3b425173a5211a22bd6a19897718669b52b4f76",
+  "track": "single",
+  "rep": 2,
+  "reasoningEffort": "medium",
+  "imageFidelity": "auto",
+  "maxTokens": 8192,
+  "calls": [
+    {
+      "unit": "carousel-aligned",
+      "statementIds": [
+        "carousel-aligned"
+      ],
+      "statements": [
+        "The restaurant cards in the \"Fastest near you\" row are top-aligned with each other."
+      ],
+      "instructions": [],
+      "statementsHash": "03e429d8e09d96bec6e07bea3c353cd65aa87821327d4209f112fc0609fa8c51",
+      "libraryVersion": "0.30.0",
+      "libraryPromptHash": "3970b9a10f269e21026ca310c8004bd2058fd3ebd09a0d788d286bf385798a53",
+      "timestamp": "2026-11-20T12:08:54.103Z",
+      "status": "ok",
+      "answers": [
+        {
+          "statement": "The restaurant cards in the \"Fastest near you\" row are top-aligned with each other.",
+          "pass": false,
+          "reasoning": "The Green Bowl Poké and Trattoria Piccola image tops sit at about y=631. The Smash Bros Burgers image top sits lower, at about y=659. Its time badge, name, and delivery fee are shifted down by the same ~28px, so the cards are not top-aligned.",
+          "confidence": "high"
+        }
+      ],
+      "usage": {
+        "inputTokens": 2333,
+        "outputTokens": 407,
+        "cachedInputTokens": 0,
+        "estimatedCost": 0.017472,
+        "durationSeconds": 35.5502336670002
+      }
+    },
+    {
+      "unit": "duplicate-restaurant",
+      "statementIds": [
+        "duplicate-restaurant"
+      ],
+      "statements": [
+        "The same restaurant appears twice in the \"Fastest near you\" row."
+      ],
+      "instructions": [],
+      "statementsHash": "e50844cb120e794096c73b52faa8f19dc43b13abace3b8a5ce6a433128157792",
+      "libraryVersion": "0.30.0",
+      "libraryPromptHash": "3970b9a10f269e21026ca310c8004bd2058fd3ebd09a0d788d286bf385798a53",
+      "timestamp": "2026-11-20T12:09:29.695Z",
+      "status": "ok",
+      "answers": [
+        {
+          "statement": "The same restaurant appears twice in the \"Fastest near you\" row.",
+          "pass": false,
+          "reasoning": "The row contains three different restaurants, each with its own name, image, delivery time and fee: Green Bowl Poké (15–25 min, €0.90), Smash Bros Burgers (20–30 min, €2.40) and Trattoria Piccol... (20–30 min, €1.90). None are repeated in the visible area.",
+          "confidence": "high"
+        }
+      ],
+      "usage": {
+        "inputTokens": 2327,
+        "outputTokens": 402,
+        "cachedInputTokens": 0,
+        "estimatedCost": 0.017348000000000002,
+        "durationSeconds": 10.32091891700006
+      }
+    },
+    {
+      "unit": "home-tab-active",
+      "statementIds": [
+        "home-tab-active"
+      ],
+      "statements": [
+        "The \"Home\" tab is highlighted as the active tab in the bottom navigation bar."
+      ],
+      "instructions": [],
+      "statementsHash": "23523fda965d9b5ad098107ee2272ae327967ec460e1e325bb9a76ebf5412477",
+      "libraryVersion": "0.30.0",
+      "libraryPromptHash": "3970b9a10f269e21026ca310c8004bd2058fd3ebd09a0d788d286bf385798a53",
+      "timestamp": "2026-11-20T12:09:40.059Z",
+      "status": "ok",
+      "answers": [
+        {
+          "statement": "The \"Home\" tab is highlighted as the active tab in the bottom navigation bar.",
+          "pass": true,
+          "reasoning": "The Home icon and label are colored green, distinct from the gray Search, Orders, and Profile tabs, clearly marking it as active.",
+          "confidence": "high"
+        }
+      ],
+      "usage": {
+        "inputTokens": 2333,
+        "outputTokens": 187,
+        "cachedInputTokens": 0,
+        "estimatedCost": 0.013072,
+        "durationSeconds": 38.08353591700015
+      }
+    },
+    {
+      "unit": "pizza-discount-20",
+      "statementIds": [
+        "pizza-discount-20"
+      ],
+      "statements": [
+        "The pizza card has a discount badge that reads \"−20%\"."
+      ],
+      "instructions": [],
+      "statementsHash": "9139ffa21b13a75379385cf7bafd4cb5fd7ead0a69ed39f7f2971319afd8d153",
+      "libraryVersion": "0.30.0",
+      "libraryPromptHash": "3970b9a10f269e21026ca310c8004bd2058fd3ebd09a0d788d286bf385798a53",
+      "timestamp": "2026-11-20T12:10:18.180Z",
+      "status": "ok",
+      "answers": [
+        {
+          "statement": "The pizza card has a discount badge that reads \"−20%\".",
+          "pass": true,
+          "reasoning": "The second card in 'Popular right now' shows a pizza image with a white pill badge in the top-left corner reading '−20%' in green text. The card is partially cut off at the bottom, but the badge is fully visible.",
+          "confidence": "high"
+        }
+      ],
+      "usage": {
+        "inputTokens": 2325,
+        "outputTokens": 187,
+        "cachedInputTokens": 0,
+        "estimatedCost": 0.01304,
+        "durationSeconds": 44.1568922499998
+      }
+    }
+  ]
+}

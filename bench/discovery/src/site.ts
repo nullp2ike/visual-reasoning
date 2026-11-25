@@ -60,8 +60,14 @@ async function prepareOutDir(outDir: string): Promise<void> {
  * judge, `index.html` for the default judge, the judge comparison as a page,
  * and the screenshots the reports link to. Only files the pages reference are
  * copied — no run records, judge cache, or scores JSON beyond what is inlined.
+ *
+ * This clears `outDir` first, so anything else published beside it must be
+ * written afterwards: `bench/pages.ts` adds the assertion report that way.
  */
-export async function buildSite(outDir: string): Promise<SiteSummary> {
+export async function buildSite(
+  outDir: string,
+  options: { benchLinks?: readonly { label: string; href: string }[] } = {},
+): Promise<SiteSummary> {
   assertPublishable(activeDataset().id);
   const manifest = await ensureManifest();
   const scoresList = await discoverScores();
@@ -91,6 +97,7 @@ export async function buildSite(outDir: string): Promise<SiteSummary> {
       comparisonHref: "comparison.html",
       readOnly: true,
       defaultSeries,
+      benchLinks: options.benchLinks,
     });
     await writeFile(join(outDir, `report.${modelDirName(scores.judgeModel)}.html`), html, "utf8");
     if (scores.judgeModel === defaultJudge) {

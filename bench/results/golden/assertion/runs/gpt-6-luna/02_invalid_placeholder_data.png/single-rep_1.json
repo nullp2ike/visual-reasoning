@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 1,
+  "model": "gpt-6-luna",
+  "provider": "openai",
+  "filename": "02_invalid_placeholder_data.png",
+  "imageSha256": "81cd8429e1976d1eb506c45b83e452ececb4e0be2d3b4ce968094671a1399d11",
+  "track": "single",
+  "rep": 1,
+  "reasoningEffort": "medium",
+  "imageFidelity": "auto",
+  "maxTokens": 8192,
+  "calls": [
+    {
+      "unit": "carousel-fees-valid",
+      "statementIds": [
+        "carousel-fees-valid"
+      ],
+      "statements": [
+        "Every restaurant card in the \"Fastest near you\" row shows its delivery fee as a valid euro amount."
+      ],
+      "instructions": [],
+      "statementsHash": "ef6a13e3e7014fbf0c843a821fedb5146b166821fb5980ed685c2a560420bb0e",
+      "libraryVersion": "0.30.0",
+      "libraryPromptHash": "3970b9a10f269e21026ca310c8004bd2058fd3ebd09a0d788d286bf385798a53",
+      "timestamp": "2026-11-20T11:42:22.802Z",
+      "status": "ok",
+      "answers": [
+        {
+          "statement": "Every restaurant card in the \"Fastest near you\" row shows its delivery fee as a valid euro amount.",
+          "pass": false,
+          "reasoning": "Green Bowl Poké shows €0.90 and Trattoria Piccol… shows €1.90, but Smash Bros Burgers shows “€NaN delivery,” which is not a valid euro amount.",
+          "confidence": "high"
+        }
+      ],
+      "usage": {
+        "inputTokens": 2129,
+        "outputTokens": 248,
+        "reasoningTokens": 64,
+        "cachedInputTokens": 0,
+        "estimatedCost": 0.0003369,
+        "durationSeconds": 22.903012958000065
+      }
+    },
+    {
+      "unit": "no-invalid-values",
+      "statementIds": [
+        "no-invalid-values"
+      ],
+      "statements": [
+        "No \"NaN\", \"undefined\" or \"null\" values are shown anywhere on the screen."
+      ],
+      "instructions": [],
+      "statementsHash": "ab62cfca1029d751f0e8d0674d870d67d95e0aed16a2c5e17cfa31610ce27544",
+      "libraryVersion": "0.30.0",
+      "libraryPromptHash": "3970b9a10f269e21026ca310c8004bd2058fd3ebd09a0d788d286bf385798a53",
+      "timestamp": "2026-11-20T11:42:45.739Z",
+      "status": "ok",
+      "answers": [
+        {
+          "statement": "No \"NaN\", \"undefined\" or \"null\" values are shown anywhere on the screen.",
+          "pass": false,
+          "reasoning": "“€NaN delivery” is visible beneath Smash Bros Burgers.",
+          "confidence": "high"
+        }
+      ],
+      "usage": {
+        "inputTokens": 2127,
+        "outputTokens": 221,
+        "reasoningTokens": 39,
+        "cachedInputTokens": 2124,
+        "estimatedCost": 0.0003232,
+        "durationSeconds": 19.369294999999926
+      }
+    },
+    {
+      "unit": "ramen-cover-loaded",
+      "statementIds": [
+        "ramen-cover-loaded"
+      ],
+      "statements": [
+        "The Tokumaru Ramen Bar card shows a picture of a bowl of ramen."
+      ],
+      "instructions": [],
+      "statementsHash": "3177a336e9ad7cbb01b8173f29ec64731c9a01f5cfa40b47060d5fe3180c8ea2",
+      "libraryVersion": "0.30.0",
+      "libraryPromptHash": "3970b9a10f269e21026ca310c8004bd2058fd3ebd09a0d788d286bf385798a53",
+      "timestamp": "2026-11-20T15:06:51.883Z",
+      "status": "ok",
+      "answers": [
+        {
+          "statement": "The Tokumaru Ramen Bar card shows a picture of a bowl of ramen.",
+          "pass": true,
+          "reasoning": "The card image depicts a bowl containing noodles, broth, and toppings.",
+          "confidence": "high"
+        }
+      ],
+      "usage": {
+        "inputTokens": 2124,
+        "outputTokens": 118,
+        "reasoningTokens": 31,
+        "cachedInputTokens": 0,
+        "estimatedCost": 0.0002714,
+        "durationSeconds": 4.230573708999961
+      }
+    },
+    {
+      "unit": "ramen-name-full",
+      "statementIds": [
+        "ramen-name-full"
+      ],
+      "statements": [
+        "The restaurant name \"Tokumaru Ramen Bar\" is displayed in full."
+      ],
+      "instructions": [],
+      "statementsHash": "11ac78f5b2837a3bed0f0ba4a0603f3f70e7b6fb391686f49c0bfe52ee54e22f",
+      "libraryVersion": "0.30.0",
+      "libraryPromptHash": "3970b9a10f269e21026ca310c8004bd2058fd3ebd09a0d788d286bf385798a53",
+      "timestamp": "2026-11-20T11:43:23.771Z",
+      "status": "ok",
+      "answers": [
+        {
+          "statement": "The restaurant name \"Tokumaru Ramen Bar\" is displayed in full.",
+          "pass": true,
+          "reasoning": "“Tokumaru Ramen Bar” is clearly displayed in full beneath the restaurant image.",
+          "confidence": "high"
+        }
+      ],
+      "usage": {
+        "inputTokens": 2123,
+        "outputTokens": 154,
+        "reasoningTokens": 35,
+        "cachedInputTokens": 2120,
+        "estimatedCost": 0.00028930000000000004,
+        "durationSeconds": 11.855219500000123
+      }
+    }
+  ]
+}

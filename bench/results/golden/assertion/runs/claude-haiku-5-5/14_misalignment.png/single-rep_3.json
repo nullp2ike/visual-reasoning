@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 1,
+  "model": "claude-haiku-5-5",
+  "provider": "anthropic",
+  "filename": "14_misalignment.png",
+  "imageSha256": "040e6100180cae19b1758ce0b3b425173a5211a22bd6a19897718669b52b4f76",
+  "track": "single",
+  "rep": 3,
+  "reasoningEffort": "medium",
+  "imageFidelity": "auto",
+  "maxTokens": 8192,
+  "calls": [
+    {
+      "unit": "carousel-aligned",
+      "statementIds": [
+        "carousel-aligned"
+      ],
+      "statements": [
+        "The restaurant cards in the \"Fastest near you\" row are top-aligned with each other."
+      ],
+      "instructions": [],
+      "statementsHash": "03e429d8e09d96bec6e07bea3c353cd65aa87821327d4209f112fc0609fa8c51",
+      "libraryVersion": "0.30.0",
+      "libraryPromptHash": "3970b9a10f269e21026ca310c8004bd2058fd3ebd09a0d788d286bf385798a53",
+      "timestamp": "2026-11-20T14:56:41.335Z",
+      "status": "ok",
+      "answers": [
+        {
+          "statement": "The restaurant cards in the \"Fastest near you\" row are top-aligned with each other.",
+          "pass": false,
+          "reasoning": "The Green Bowl Poké and Trattoria cards begin at about y=631, but the Smash Bros Burgers card begins at about y=659. The image tops and card edges are clearly not aligned.",
+          "confidence": "high"
+        }
+      ],
+      "usage": {
+        "inputTokens": 2333,
+        "outputTokens": 565,
+        "cachedInputTokens": 0,
+        "estimatedCost": 0.0005158000000000001,
+        "durationSeconds": 3.402697375001386
+      }
+    },
+    {
+      "unit": "duplicate-restaurant",
+      "statementIds": [
+        "duplicate-restaurant"
+      ],
+      "statements": [
+        "The same restaurant appears twice in the \"Fastest near you\" row."
+      ],
+      "instructions": [],
+      "statementsHash": "e50844cb120e794096c73b52faa8f19dc43b13abace3b8a5ce6a433128157792",
+      "libraryVersion": "0.30.0",
+      "libraryPromptHash": "3970b9a10f269e21026ca310c8004bd2058fd3ebd09a0d788d286bf385798a53",
+      "timestamp": "2026-11-20T14:56:44.779Z",
+      "status": "ok",
+      "answers": [
+        {
+          "statement": "The same restaurant appears twice in the \"Fastest near you\" row.",
+          "pass": false,
+          "reasoning": "The row contains Green Bowl Poké, Smash Bros Burgers, and Trattoria Piccol(a), which are different restaurants. The third card is cut off at the screen edge, but its visible name and food image do not match the other two, so no restaurant appears twice.",
+          "confidence": "high"
+        }
+      ],
+      "usage": {
+        "inputTokens": 2327,
+        "outputTokens": 555,
+        "cachedInputTokens": 0,
+        "estimatedCost": 0.0005101999999999999,
+        "durationSeconds": 3.1452645840011537
+      }
+    },
+    {
+      "unit": "home-tab-active",
+      "statementIds": [
+        "home-tab-active"
+      ],
+      "statements": [
+        "The \"Home\" tab is highlighted as the active tab in the bottom navigation bar."
+      ],
+      "instructions": [],
+      "statementsHash": "23523fda965d9b5ad098107ee2272ae327967ec460e1e325bb9a76ebf5412477",
+      "libraryVersion": "0.30.0",
+      "libraryPromptHash": "3970b9a10f269e21026ca310c8004bd2058fd3ebd09a0d788d286bf385798a53",
+      "timestamp": "2026-11-20T14:56:47.967Z",
+      "status": "ok",
+      "answers": [
+        {
+          "statement": "The \"Home\" tab is highlighted as the active tab in the bottom navigation bar.",
+          "pass": true,
+          "reasoning": "The Home icon and label are rendered in green, while the other three tabs are gray, indicating Home is the active tab.",
+          "confidence": "high"
+        }
+      ],
+      "usage": {
+        "inputTokens": 2333,
+        "outputTokens": 213,
+        "cachedInputTokens": 0,
+        "estimatedCost": 0.0003398,
+        "durationSeconds": 1.8158397909998893
+      }
+    },
+    {
+      "unit": "pizza-discount-20",
+      "statementIds": [
+        "pizza-discount-20"
+      ],
+      "statements": [
+        "The pizza card has a discount badge that reads \"−20%\"."
+      ],
+      "instructions": [],
+      "statementsHash": "9139ffa21b13a75379385cf7bafd4cb5fd7ead0a69ed39f7f2971319afd8d153",
+      "libraryVersion": "0.30.0",
+      "libraryPromptHash": "3970b9a10f269e21026ca310c8004bd2058fd3ebd09a0d788d286bf385798a53",
+      "timestamp": "2026-11-20T14:56:49.826Z",
+      "status": "ok",
+      "answers": [
+        {
+          "statement": "The pizza card has a discount badge that reads \"−20%\".",
+          "pass": true,
+          "reasoning": "A white rounded badge with green text reading '−20%' is visible in the top-left corner of the partially cut-off pizza card at the bottom of the 'Popular right now' section.",
+          "confidence": "high"
+        }
+      ],
+      "usage": {
+        "inputTokens": 2325,
+        "outputTokens": 269,
+        "cachedInputTokens": 0,
+        "estimatedCost": 0.00036700000000000003,
+        "durationSeconds": 1.865109292000532
+      }
+    }
+  ]
+}

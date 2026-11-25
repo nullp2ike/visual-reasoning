@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "model": "gemini-4-hydrogen",
+  "provider": "google",
+  "filename": "12_overlapping_elements.png",
+  "imageSha256": "4b1a061b19b2bd5e90a88866cd54132ec944c63b7f75add095111309ca6703ae",
+  "track": "single",
+  "rep": 1,
+  "reasoningEffort": "medium",
+  "imageFidelity": "auto",
+  "maxTokens": 8192,
+  "calls": [
+    {
+      "unit": "no-invalid-values",
+      "statementIds": [
+        "no-invalid-values"
+      ],
+      "statements": [
+        "No \"NaN\", \"undefined\" or \"null\" values are shown anywhere on the screen."
+      ],
+      "instructions": [],
+      "statementsHash": "ab62cfca1029d751f0e8d0674d870d67d95e0aed16a2c5e17cfa31610ce27544",
+      "libraryVersion": "0.30.0",
+      "libraryPromptHash": "3970b9a10f269e21026ca310c8004bd2058fd3ebd09a0d788d286bf385798a53",
+      "timestamp": "2026-11-20T11:56:57.682Z",
+      "status": "ok",
+      "answers": [
+        {
+          "statement": "No \"NaN\", \"undefined\" or \"null\" values are shown anywhere on the screen.",
+          "pass": true,
+          "reasoning": "All labels, prices, delivery times, ratings, and promotional texts display valid content without any \"NaN\", \"undefined\", or \"null\" strings.",
+          "confidence": "high"
+        }
+      ],
+      "usage": {
+        "inputTokens": 1793,
+        "outputTokens": 635,
+        "reasoningTokens": 491,
+        "estimatedCost": 0.007452,
+        "durationSeconds": 11.861048875000096
+      }
+    },
+    {
+      "unit": "no-text-overlap",
+      "statementIds": [
+        "no-text-overlap"
+      ],
+      "statements": [
+        "No text overlaps other text."
+      ],
+      "instructions": [],
+      "statementsHash": "423adcdcccca0813e9287fa6a6da14e3eddb11a14b6143854819a9d484cc0f32",
+      "libraryVersion": "0.30.0",
+      "libraryPromptHash": "3970b9a10f269e21026ca310c8004bd2058fd3ebd09a0d788d286bf385798a53",
+      "timestamp": "2026-11-20T11:57:09.585Z",
+      "status": "ok",
+      "answers": [
+        {
+          "statement": "No text overlaps other text.",
+          "pass": false,
+          "reasoning": "Under the 'Tokumaru Ramen Bar' card in the 'Popular right now' section, the delivery time text overlaps directly with the '€0 delivery' text.",
+          "confidence": "high"
+        }
+      ],
+      "usage": {
+        "inputTokens": 1779,
+        "outputTokens": 722,
+        "reasoningTokens": 505,
+        "estimatedCost": 0.0080835,
+        "durationSeconds": 8.94568645899999
+      }
+    }
+  ]
+}

@@ -1,9 +1,12 @@
 import { describe, it, expect } from "vitest";
+import { mkdtemp, readFile, readdir, rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { activeDataset } from "../../../bench/shared/dataset.js";
 import {
   PRIMARY_EFFORT,
   PRIMARY_FIDELITY,
+  atomicWriteJson,
   discoveryResultsDir,
   modelDirName,
   runModelDir,
@@ -69,5 +72,25 @@ describe("discoveryResultsDir", () => {
     expect(dir).toBe(join(activeDataset().resultsDir, "discovery"));
     expect(runsDir()).toBe(join(dir, "runs"));
     expect(scoresPathForJudge("gpt-5.6-luna")).toBe(join(dir, "scores.gpt-5.6-luna.json"));
+  });
+});
+
+describe("atomicWriteJson", () => {
+  it("writes indented JSON by default and one line when compact", async () => {
+    const dir = await mkdtemp(join(tmpdir(), "bench-util-"));
+    try {
+      const value = { a: [1, 2], b: { c: "d" } };
+      await atomicWriteJson(join(dir, "nested", "pretty.json"), value);
+      await atomicWriteJson(join(dir, "nested", "compact.json"), value, { compact: true });
+
+      const pretty = await readFile(join(dir, "nested", "pretty.json"), "utf8");
+      const compact = await readFile(join(dir, "nested", "compact.json"), "utf8");
+      expect(pretty).toBe(JSON.stringify(value, null, 2) + "\n");
+      expect(compact).toBe('{"a":[1,2],"b":{"c":"d"}}\n');
+      // No temp file is left behind.
+      expect((await readdir(join(dir, "nested"))).sort()).toEqual(["compact.json", "pretty.json"]);
+    } finally {
+      await rm(dir, { recursive: true, force: true });
+    }
   });
 });

@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "model": "gpt-6-luna",
+  "provider": "openai",
+  "filename": "02_invalid_placeholder_data.png",
+  "imageSha256": "81cd8429e1976d1eb506c45b83e452ececb4e0be2d3b4ce968094671a1399d11",
+  "track": "verdict",
+  "rep": 3,
+  "reasoningEffort": "medium",
+  "imageFidelity": "auto",
+  "maxTokens": 8192,
+  "calls": [
+    {
+      "unit": "no-visual-defects",
+      "statementIds": [
+        "no-visual-defects"
+      ],
+      "statements": [
+        "This screen has no visual defects."
+      ],
+      "instructions": [
+        "A horizontally scrollable row (restaurant carousels, category filter chips) whose last item is only partially visible at the right screen edge, including that item's title being clipped by the edge, is a feature, not a defect.",
+        "Content cut off by the bottom of the viewport, such as a partially visible card at the end of a vertical list, is a feature, not a defect."
+      ],
+      "statementsHash": "4397983adaf9b950e7b2104b2a3c2b019bcbd2aa87ac81e1168152a6b83a84f0",
+      "libraryVersion": "0.30.0",
+      "libraryPromptHash": "3970b9a10f269e21026ca310c8004bd2058fd3ebd09a0d788d286bf385798a53",
+      "timestamp": "2026-11-20T11:36:02.876Z",
+      "status": "ok",
+      "answers": [
+        {
+          "statement": "This screen has no visual defects.",
+          "pass": false,
+          "reasoning": "The Smash Bros Burgers card visibly displays “€NaN delivery,” indicating an invalid price. Other clipping shown is consistent with the horizontally scrollable row and viewport behavior.",
+          "confidence": "high"
+        }
+      ],
+      "usage": {
+        "inputTokens": 2197,
+        "outputTokens": 309,
+        "reasoningTokens": 133,
+        "cachedInputTokens": 2194,
+        "estimatedCost": 0.0003742,
+        "durationSeconds": 8.242900250000064
+      }
+    }
+  ]
+}

@@ -29,8 +29,12 @@ export interface BenchConfig {
   readonly maxTokens: number;
   /**
    * Text-only LLM judge that matches reported issues against expected issues.
-   * A model name with the provider inferred (e.g. "gpt-5.6-luna",
-   * "gemini-3.8-flash"). Select per run with `discovery:score --judge <id>`.
+   * A model name with the provider inferred (e.g. "claude-haiku-5-5",
+   * "gpt-6-luna"). Select per run with `discovery:score --judge <id>`.
+   *
+   * This is the only judge a newly added model is scored with by default. The
+   * other judges with tracked scores are run on request, with `--judge`, so
+   * their reports may lack the newest models.
    *
    * Whichever judge is named here also owns the canonical `RESULTS.md` and
    * `report.html`; every judge's reports are also written under its own
@@ -83,7 +87,8 @@ export const benchConfig: BenchConfig = {
     "gpt-5.6-sol",
     "gpt-5.6-terra",
     "gpt-5.6-luna",
-    // Google: carbon / hydrogen / argon / pro / flash / flash-lite
+    // Google: neon / carbon / hydrogen / argon / pro / flash / flash-lite
+    "gemini-4-neon",
     "gemini-4-carbon",
     "gemini-4-hydrogen",
     "gemini-4-argon",
@@ -157,8 +162,8 @@ export const benchConfig: BenchConfig = {
   reasoningEffort: "medium",
   imageFidelity: "auto",
   maxTokens: 8192,
-  judgeModel: "gpt-6-luna",
-  reportRankJudge: "gpt-6-luna",
+  judgeModel: "claude-haiku-5-5",
+  reportRankJudge: "claude-haiku-5-5",
   reportDefaultModels: 10,
   // Rate-limit errors retry with backoff and failed cells resume on the next
   // run, so this can be raised safely; override per-run with --concurrency.

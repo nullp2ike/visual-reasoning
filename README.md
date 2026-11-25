@@ -662,6 +662,7 @@ Astra uses the same output budget as other OpenAI models: the 4096 default, rais
 
 | Model                 | Model ID                 | Input $/MTok | Output $/MTok | Notes                              |
 | --------------------- | ------------------------ | ------------ | ------------- | ---------------------------------- |
+| Gemini 4 Neon         | `gemini-4-neon`          | $3           | $15           | Newest Gemini 4 tier; no free tier |
 | Gemini 4 Carbon       | `gemini-4-carbon`        | $2           | $10           | Top Gemini for deep reasoning²     |
 | Gemini 4 Hydrogen     | `gemini-4-hydrogen`      | $1.50        | $7.50         | Efficient agentic Gemini 4 tier    |
 | Gemini 4 Argon        | `gemini-4-argon`         | $2           | $10           | Strongest Gemini of its release²   |
@@ -723,47 +724,101 @@ Meta also publishes `meta/muse-spark-1.3-contributor`, the same model at $0.10 /
 
 ## Benchmarks
 
-Which model should you actually pick? This repo benchmarks every supported model
+Which model should you actually pick? This repo benchmarks supported models
 against hand-labelled screenshots and publishes the results:
 
 **📊 [Live results — nullp2ike.github.io/visual-reasoning](https://nullp2ike.github.io/visual-reasoning/)**
 
-The site carries the defect-discovery leaderboard, a screenshot × model matrix you
-can drill into for any individual answer, and the same runs graded independently by
-six different judges so you can see where the grading itself is contested.
+Two benchmarks run over the same screenshots and ask opposite questions:
 
-The benchmark asks each model one open question — "What looks visually broken on
-this page?" — with no hints, and an LLM judge matches what it reports against the
-defects seeded into each screenshot. The headline is recall of those defects,
-weighed against the extras a model invents per run: a missed defect is a bug that
-ships, and an invented one is noise someone has to triage.
+- **[Defect discovery](https://nullp2ike.github.io/visual-reasoning/)** — given
+  no hints, does the model find the defect? This is `ask()`.
+- **[Assertion accuracy](https://nullp2ike.github.io/visual-reasoning/assertion/)** —
+  given an explicit claim, does the model confirm or reject it correctly? This is
+  `check()`.
 
-### The `golden` dataset
+Both use the `golden` dataset: 18 screenshots of one screen, 17 with exactly one
+deliberately seeded defect, plus a clean control.
 
-18 screenshots — 17 with exactly one deliberately seeded defect, plus a clean
-control where anything reported counts as a false positive. The prompt names a
-short list of out-of-scope non-defects (edge-clipped carousel items, content cut
-off by the viewport bottom) so models are not penalised for reporting framing as
-breakage.
+### Defect discovery
 
-Current coverage, at `medium` effort with 5 repeats per cell:
+Each model gets one open question — "What looks visually broken on this page?" —
+and an LLM judge matches what it reports against the defect seeded into each
+screenshot. The headline is recall of those defects, weighed against the extras
+a model invents per run: a missed defect is a bug that ships, and an invented one
+is noise someone has to triage. The prompt names two out-of-scope non-defects
+(edge-clipped carousel items, content cut off by the viewport bottom) so models
+are not penalised for reporting framing as breakage.
 
-- 44 model/effort/fidelity series over 3,960 graded runs
+Current coverage, at `medium` effort with 5 repeats per cell: 49 models over
+4,410 graded runs, judged by `claude-haiku-5-5`. Six other judges have graded
+most of the same runs, so you can see where the grading itself is contested; a
+newly added model is scored by the default judge only.
 
 A few results worth knowing before you choose a default:
 
 | Model                                     | Discovery recall | Extras / run | Cost / run |
 | ----------------------------------------- | ---------------- | ------------ | ---------- |
+| `claude-fable-5-2`                        | 100%             | 0.00         | $0.028     |
+| `gemini-4-neon`                           | 100%             | 0.00         | $0.022     |
 | `claude-opus-5-5`                         | 100%             | 0.53         | $0.023     |
 | `claude-sonnet-5-5` _(Anthropic default)_ | 94%              | 2.81         | $0.011     |
-| `gpt-6.1-terra` _(OpenAI default)_        | 94%              | 0.44         | $0.0034    |
-| `gpt-6.1-sol`                             | 93%              | 0.02         | $0.0055    |
-| `gemini-3.8-flash` _(Google default)_     | 87%              | 0.34         | $0.0050    |
 | `gemini-4-argon`                          | 94%              | 0.00         | $0.0058    |
+| `gpt-6.1-terra` _(OpenAI default)_        | 93%              | 0.46         | $0.0034    |
+| `gpt-6.1-sol`                             | 91%              | 0.04         | $0.0055    |
+| `gemini-3.8-flash` _(Google default)_     | 86%              | 0.36         | $0.0050    |
 
-Recall is not the whole picture. `claude-sonnet-5-5` matches the Fable tier on
-recall but reports 2.81 extras per run against `gpt-6.1-sol`'s 0.02 — for
-open-ended discovery that is a lot of noise to triage.
+Recall is not the whole picture. `claude-sonnet-5-5` reaches 94% recall but
+reports 2.81 extras per run against `gpt-6.1-sol`'s 0.04 — for open-ended
+discovery that is a lot of noise to triage. Speed differs
+too: `gemini-4-neon` matches `claude-fable-5-2` on recall and noise but takes a
+median 31 seconds per call against 4.5.
+
+### Assertion accuracy
+
+Each model gets the same 30 statements about every screenshot — "The promotional
+banner contains an Order now button", "No raw translation keys are shown in
+place of text" — and answers pass or fail to each. The answer is compared with
+the ground truth, so there is no judge. Only the truth differs between images:
+each seeded defect changes the answer to one or two statements, and **defect
+detection** is the share of those the model gets right.
+
+Five models so far, at `medium` effort with 5 repeats:
+
+| Model               | Tier | Defect detection | False pass on defects | Page verdict | Cost / call |
+| ------------------- | ---- | ---------------- | --------------------- | ------------ | ----------- |
+| `gemini-4-hydrogen` | 1    | 100%             | 0%                    | 88%          | $0.013      |
+| `gpt-6.1-sol`       | 1    | 100%             | 0%                    | 82%          | $0.0095     |
+| `claude-haiku-5-5`  | 2    | 99%              | 1%                    | 85%          | $0.0008     |
+| `claude-opus-5-5`   | 3    | 96%              | 3%                    | 96%          | $0.025      |
+| `gpt-6-luna`        | 3    | 85%              | 14%                   | 47%          | $0.0005     |
+
+Read the tiers rather than the order: with one defect per image the ranking
+rests on 17 observations, and models in one tier cannot be told apart by them.
+"False pass on defects" is the number that matters in a test suite: a statement
+the defect made false, answered pass. "Page verdict" is the share of defect
+images where the model rejected "This screen has no visual defects".
+
+What the two benchmarks say together:
+
+- **Asking beats hoping.** `gpt-6-luna` finds 44% of these defects unprompted
+  and confirms 85% when asked about them; `claude-haiku-5-5` goes from 81% to
+  99%. A cheap model with specific assertions outperforms itself with an open
+  question by a wide margin.
+- **Specific claims beat "is anything wrong?".** On the screenshot whose
+  discount badge reads −100%, every model fails "The pizza card has a discount
+  badge that reads −20%" in every repeat. Yet all five pass "This screen has no
+  visual defects" on that same screenshot in most repeats.
+- **Phrase a claim as what should be true of a healthy screen.** In a batch of
+  statements, `claude-opus-5-5` sometimes passes a false claim on purpose. Asked
+  "A loading spinner is displayed" on screens with no spinner, it answered pass
+  in 20 of 85 calls, across 12 of the 17 screenshots, with reasoning such as
+  "No loading spinner is visible, so this statement holds in the sense that the
+  screen is free of a stuck or unexpected loading state". Where the same
+  statement was sent on its own, it answered correctly every time. "No loading
+  spinner is displayed" avoids the ambiguity.
+- **`confidence` is not a warning light.** Models mark 94–100% of their answers
+  `high`, including most of the wrong ones.
 
 Full methodology, how to run a sweep, and how to add your own dataset:
 [`bench/README.md`](bench/README.md).

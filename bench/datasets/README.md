@@ -2,7 +2,9 @@
 
 A **dataset** is a directory of screenshots plus ground truth about them. [Defect
 discovery](../discovery/README.md) needs `issues_per_file.md` (what is wrong with
-each screenshot) and `prompt.md` (the question put to the models).
+each screenshot) and `prompt.md` (the question put to the models). [Assertion
+accuracy](../assertion/README.md) needs `assertions.json` (statements about the
+screenshots and where each is true). A dataset may carry either or both.
 
 Datasets are tracked, so the ground truth and the runs graded against it are not
 one laptop away from being lost. The exception is a `private/` dataset:
@@ -13,8 +15,9 @@ machine that produced them, so it and its results are gitignored.
 
 ```
 bench/datasets/<your-dataset>/
-  issues_per_file.md      # required — the ground truth
+  issues_per_file.md      # required by discovery — what is wrong with each image
   prompt.md               # required by discovery — the question every model is asked
+  assertions.json         # required by assertion — statements and their truth per image
   login_broken.png        # any number of images
   cart_empty.png
 ```
@@ -47,6 +50,10 @@ Filenames never reach a model. Each image is assigned an anonymous `img_NN` id
 in the manifest, and only the bytes are sent — a model can't infer the answer
 from a name like `login_broken.png`.
 
+`assertions.json` is documented in the [assertion
+README](../assertion/README.md#ground-truth). It lists its own images, so it
+does not depend on `issues_per_file.md`.
+
 ## The prompt
 
 `prompt.md` is sent to every model verbatim (trailing whitespace aside), so it
@@ -72,7 +79,7 @@ clipping, overlap and alignment are real ground truth there.
 
 ## Selecting a dataset
 
-Precedence, highest first:
+For the discovery benchmark, precedence is, highest first:
 
 1. `--dataset <id-or-path>` on any bench command
 2. `BENCH_DATASET=<id-or-path>` in your environment or `.env`
@@ -84,6 +91,11 @@ value containing one is a path, so a dataset can live entirely outside the repo:
 ```bash
 pnpm discovery:run --dataset ~/private/checkout-screens
 ```
+
+The assertion benchmark takes `--dataset` and otherwise uses the default in
+[`bench/assertion/assertion.config.ts`](../assertion/assertion.config.ts). It
+ignores `BENCH_DATASET` on purpose: that variable often names a discovery-only
+dataset, which has no `assertions.json`.
 
 ## Results are namespaced per dataset
 
@@ -110,7 +122,7 @@ invalidates prior runs and requires `--force`. So does editing `prompt.md`.
 
 | Dataset             | Ground truth             | What it is                                                                                     |
 | ------------------- | ------------------------ | ---------------------------------------------------------------------------------------------- |
-| `golden` | `issues_per_file.md` + `prompt.md` | 18 screenshots, one seeded defect each plus a clean control. The default. |
+| `golden` | `issues_per_file.md` + `prompt.md`, `assertions.json` | 18 screenshots, one seeded defect each plus a clean control. The default for both benchmarks. |
 
 Adding your own needs no more than a directory, a handful of screenshots, one
 `## <filename>` heading each, and at least one clean control for the screenshot

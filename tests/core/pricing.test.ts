@@ -140,6 +140,12 @@ describe("calculateCost", () => {
     expect(cost).toBeCloseTo(0.000825, 10);
   });
 
+  it("calculates cost for google gemini-4-neon", () => {
+    const cost = calculateCost("google", "gemini-4-neon", 1000, 500);
+    // 1000 * (3/1M) + 500 * (15/1M) = 0.003 + 0.0075 = 0.0105
+    expect(cost).toBeCloseTo(0.0105, 10);
+  });
+
   it("calculates cost for google gemini-4-carbon", () => {
     const cost = calculateCost("google", "gemini-4-carbon", 1000, 500);
     // 1000 * (2/1M) + 500 * (10/1M) = 0.002 + 0.005 = 0.007
