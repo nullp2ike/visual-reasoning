@@ -502,3 +502,134 @@ describe("parseCompareResponse", () => {
     expect(result.pass).toBe(true);
   });
 });
+
+describe("near-valid JSON recovery", () => {
+  const checkJson = JSON.stringify(
+    {
+      pass: false,
+      reasoning: "Every statement holds.",
+      issues: [],
+      statements: [{ statement: "Toast visible", pass: true, reasoning: "Seen at 0.20s" }],
+    },
+    null,
+    2,
+  );
+  const askJson = JSON.stringify({
+    summary: "One issue",
+    issues: [{ priority: "minor", category: "content", description: "Typo", suggestion: "Fix" }],
+  });
+  const compareJson = JSON.stringify({
+    pass: true,
+    reasoning: "No changes",
+    changes: [],
+  });
+  const correction =
+    '\n\nCorrection: since every statement passed, the overall "pass" value should be true. The JSON above mistakenly shows false.';
+
+  describe("trailing prose after a complete object", () => {
+    it("parses a check response followed by a correction note", () => {
+      const result = parseCheckResponse(checkJson + correction);
+      expect(result.pass).toBe(true);
+      expect(result.reasoning).toBe("1 of 1 checks passed. Every statement holds.");
+      expect(result.statements[0]?.reasoning).toBe("Seen at 0.20s");
+    });
+
+    it("parses an ask response followed by prose", () => {
+      const result = parseAskResponse(askJson + correction);
+      expect(result.summary).toBe("One issue");
+      expect(result.issues).toHaveLength(1);
+    });
+
+    it("parses a compare response followed by prose", () => {
+      const result = parseCompareResponse(compareJson + correction);
+      expect(result.pass).toBe(true);
+      expect(result.changes).toHaveLength(0);
+    });
+
+    it("parses an object preceded by prose", () => {
+      const result = parseCompareResponse("Here is the result:\n" + compareJson);
+      expect(result.reasoning).toBe("No changes");
+    });
+
+    it("is not fooled by braces and quotes inside string values", () => {
+      const json = JSON.stringify({
+        pass: true,
+        reasoning: 'Text reads "} {" and a \\ backslash',
+        changes: [],
+      });
+      const result = parseCompareResponse(json + "\n\nNote: the {braces} above are literal.");
+      expect(result.reasoning).toBe('Text reads "} {" and a \\ backslash');
+    });
+
+    it("parses trailing prose inside code fences", () => {
+      const result = parseCompareResponse("```json\n" + compareJson + correction + "\n```");
+      expect(result.pass).toBe(true);
+    });
+  });
+
+  describe("unescaped double quotes inside string values", () => {
+    it("parses the observed check response", () => {
+      const raw =
+        '{"pass": true, "reasoning": "Toast shown.", "issues": [], "statements": [' +
+        '{"statement": "A toast appears", "pass": true, "reasoning": "By 0.20s a green toast ' +
+        'reading \'Added "Speckled mug" to your cart\' is visible near the top."}]}';
+      const result = parseCheckResponse(raw);
+      expect(result.statements[0]?.reasoning).toBe(
+        "By 0.20s a green toast reading 'Added \"Speckled mug\" to your cart' is visible near the top.",
+      );
+    });
+
+    it("parses an ask response with quoted on-screen text", () => {
+      const raw =
+        '{"summary": "The "Buy now" button is clipped", "issues": [{"priority": "major", ' +
+        '"category": "layout", "description": "Label "Buy now" overflows", "suggestion": "Widen it"}]}';
+      const result = parseAskResponse(raw);
+      expect(result.summary).toBe('The "Buy now" button is clipped');
+      expect(result.issues[0]?.description).toBe('Label "Buy now" overflows');
+    });
+
+    it("parses a compare response whose quote is followed by a comma mid-sentence", () => {
+      const raw =
+        '{"pass": false, "reasoning": "The heading changed from "Cart", then moved.", ' +
+        '"changes": [{"description": "Heading "Cart" became "Basket"", "severity": "minor"}]}';
+      const result = parseCompareResponse(raw);
+      expect(result.reasoning).toBe('The heading changed from "Cart", then moved.');
+      expect(result.changes[0]?.description).toBe('Heading "Cart" became "Basket"');
+    });
+
+    it("handles unescaped quotes and trailing prose together", () => {
+      const raw = '{"pass": true, "reasoning": "Says "hi" here", "changes": []}' + correction;
+      expect(parseCompareResponse(raw).reasoning).toBe('Says "hi" here');
+    });
+
+    it("refuses to guess when a quoted phrase looks like the start of the next key", () => {
+      // `"Save", "Cancel"` is indistinguishable from a string ending followed by a
+      // new key, so no repair is attempted and the call fails loudly.
+      const raw = '{"pass": true, "reasoning": "Buttons "Save", "Cancel" and more", "changes": []}';
+      expect(() => parseCompareResponse(raw)).toThrow(VisualAIResponseParseError);
+    });
+  });
+
+  describe("still rejects genuinely malformed output", () => {
+    const malformed = [
+      "Sorry, I cannot evaluate this screenshot.",
+      '{"pass": true, "reasoning": ',
+      '{"pass": true, "reasoning": "unterminated} and then prose',
+      '{"pass": true "reasoning": "missing comma", "changes": []}',
+    ];
+
+    for (const raw of malformed) {
+      it(`throws with rawResponse for ${JSON.stringify(raw.slice(0, 30))}`, () => {
+        for (const parse of [parseCheckResponse, parseAskResponse, parseCompareResponse]) {
+          try {
+            parse(raw);
+            expect.unreachable("expected a parse error");
+          } catch (error) {
+            expect(error).toBeInstanceOf(VisualAIResponseParseError);
+            expect((error as VisualAIResponseParseError).rawResponse).toBe(raw);
+          }
+        }
+      });
+    }
+  });
+});

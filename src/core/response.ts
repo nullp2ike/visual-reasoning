@@ -100,6 +100,158 @@ function parseJson(text: string): unknown {
   }
 }
 
+/**
+ * Return the first balanced top-level `{...}` in `text`, or undefined if there
+ * is none. The scan is string-aware, so braces and escaped quotes inside string
+ * values do not affect the depth. Used when a model appends (or prepends) prose
+ * to an otherwise complete object, such as a "Correction: ..." note after it.
+ */
+function extractFirstObject(text: string): string | undefined {
+  const start = text.indexOf("{");
+  if (start === -1) return undefined;
+  let depth = 0;
+  let inString = false;
+  for (let i = start; i < text.length; i++) {
+    const ch = text[i];
+    if (inString) {
+      if (ch === "\\") i++;
+      else if (ch === '"') inString = false;
+    } else if (ch === '"') {
+      inString = true;
+    } else if (ch === "{") {
+      depth++;
+    } else if (ch === "}") {
+      depth--;
+      if (depth === 0) return text.slice(start, i + 1);
+    }
+  }
+  return undefined;
+}
+
+const WHITESPACE = new Set([" ", "\t", "\n", "\r"]);
+const VALUE_START = /^[-0-9"{[tfn]$/;
+
+function nextSignificant(text: string, from: number): number {
+  let i = from;
+  while (i < text.length && WHITESPACE.has(text[i] ?? "")) i++;
+  return i;
+}
+
+/**
+ * Escape double quotes that a model left unescaped inside string values, as in
+ * `"reasoning": "a toast reading "Added" is visible"`. A quote inside a string
+ * is taken as its terminator only when what follows is structurally the only
+ * thing that can follow a string there:
+ *
+ * - in a key: `:`
+ * - in an object value: `}`, or `,` and then the `"` of the next key
+ * - in an array element: `]`, or `,` and then the start of another value
+ *
+ * Every other quote is escaped. Scanning stops when the top-level value closes,
+ * so trailing prose is dropped too. This cannot tell `"Save", "Cancel"` inside
+ * a sentence from a string ending followed by a new key, so the result is only
+ * trusted if every key in it looks like an identifier (see `hasIdentifierKeys`);
+ * a misread quote turns the rest of the sentence into a key with spaces in it.
+ */
+function repairUnescapedQuotes(text: string): string {
+  const start = text.indexOf("{");
+  if (start === -1) return text;
+  const containers: ("{" | "[")[] = [];
+  let out = "";
+  let prev = "";
+  for (let i = start; i < text.length; i++) {
+    const ch = text[i] ?? "";
+    if (ch !== '"') {
+      out += ch;
+      if (ch === "{" || ch === "[") containers.push(ch);
+      else if (ch === "}" || ch === "]") {
+        containers.pop();
+        if (containers.length === 0) return out;
+      }
+      if (!WHITESPACE.has(ch)) prev = ch;
+      continue;
+    }
+
+    const container = containers[containers.length - 1];
+    const isKey = container === "{" && (prev === "{" || prev === ",");
+    out += '"';
+    let j = i + 1;
+    for (; j < text.length; j++) {
+      const c = text[j] ?? "";
+      if (c === "\\") {
+        out += c + (text[j + 1] ?? "");
+        j++;
+      } else if (c === '"') {
+        if (closesString(text, j, isKey, container)) break;
+        out += '\\"';
+      } else {
+        out += c;
+      }
+    }
+    if (j < text.length) out += '"';
+    i = j;
+    prev = '"';
+  }
+  return out;
+}
+
+function closesString(
+  text: string,
+  quote: number,
+  isKey: boolean,
+  container: "{" | "[" | undefined,
+): boolean {
+  const next = text[nextSignificant(text, quote + 1)];
+  if (next === undefined) return true;
+  if (isKey) return next === ":";
+  const after = text[nextSignificant(text, nextSignificant(text, quote + 1) + 1)] ?? "";
+  if (container === "{") return next === "}" || (next === "," && after === '"');
+  if (container === "[") return next === "]" || (next === "," && VALUE_START.test(after));
+  return false;
+}
+
+const IDENTIFIER = /^[A-Za-z_$][\w$]*$/;
+
+/** True if every object key anywhere in `value` is identifier-shaped. */
+function hasIdentifierKeys(value: unknown): boolean {
+  if (Array.isArray(value)) return value.every((item: unknown) => hasIdentifierKeys(item));
+  if (value !== null && typeof value === "object") {
+    return Object.entries(value as Record<string, unknown>).every(
+      ([key, item]) => IDENTIFIER.test(key) && hasIdentifierKeys(item),
+    );
+  }
+  return true;
+}
+
+/**
+ * Parse a model response that should be one JSON object. Strict parsing (with
+ * the control-character retry) runs first, so well-formed responses are never
+ * touched. Only if it fails are two observed near-misses recovered: prose
+ * around a complete object, and unescaped quotes inside string values. Throws
+ * the strict parse error if neither recovery yields a parse.
+ */
+function parseModelJson(text: string): unknown {
+  try {
+    return parseJson(text);
+  } catch (strictError) {
+    const extracted = extractFirstObject(text);
+    if (extracted !== undefined && extracted !== text) {
+      try {
+        return parseJson(extracted);
+      } catch {
+        // Fall through to the quote repair.
+      }
+    }
+    try {
+      const repaired = parseJson(repairUnescapedQuotes(text));
+      if (hasIdentifierKeys(repaired)) return repaired;
+    } catch {
+      // Report the strict error below; it describes the original text.
+    }
+    throw strictError;
+  }
+}
+
 /** Drop stray control characters from every string in a parsed JSON value. */
 export function stripControlCharacters<T>(value: T): T {
   if (typeof value === "string") return value.replace(STRAY_CONTROL_CHARS, "") as T;
@@ -117,7 +269,7 @@ export function stripControlCharacters<T>(value: T): T {
 function parseResponse<T>(raw: string, schema: z.ZodType<T>): T {
   let parsed: unknown;
   try {
-    parsed = stripControlCharacters(parseJson(stripCodeFences(raw)));
+    parsed = stripControlCharacters(parseModelJson(stripCodeFences(raw)));
   } catch {
     throw new VisualAIResponseParseError(
       `Failed to parse AI response as JSON: ${raw.slice(0, 200)}`,
