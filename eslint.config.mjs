@@ -38,7 +38,11 @@ export default tseslint.config(
     // are checkouts of this same repo, so linting them both duplicates the work
     // and fails outright: their paths are not in any tsconfig `project`, which
     // the type-aware parser treats as an error.
+    //
+    // examples/ are standalone projects with their own package.json and
+    // tsconfig; they type-check themselves (`pnpm typecheck` inside each).
     ignores: [
+      "examples/",
       "dist/",
       "coverage/",
       ".history/",
