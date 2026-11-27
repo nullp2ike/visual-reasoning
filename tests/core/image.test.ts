@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, afterEach } from "vitest";
 import { readFile } from "node:fs/promises";
-import { join } from "node:path";
+import { basename, join } from "node:path";
 import { normalizeImage } from "../../src/core/image.js";
 import { VisualAIImageError } from "../../src/errors.js";
 
@@ -79,7 +79,10 @@ describe("normalizeImage", () => {
     });
 
     it("loads from a ../ relative file path", async () => {
-      const result = await normalizeImage("../visual-reasoning/tests/fixtures/small.png");
+      // Step out of the checkout and back in by its own folder name, whatever that is
+      // (worktrees are not named visual-reasoning).
+      const repoDir = basename(process.cwd());
+      const result = await normalizeImage(`../${repoDir}/tests/fixtures/small.png`);
       expect(result.mimeType).toBe("image/png");
     });
   });
