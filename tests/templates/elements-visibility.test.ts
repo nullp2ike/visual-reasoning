@@ -114,6 +114,34 @@ describe("buildElementsVisibilityPrompt", () => {
       expect(implicit).not.toContain("correctly rendered");
     });
 
+    it("tells the model rendering quality does not decide the default check", () => {
+      // Without this, models read "properly visible" plus the clipping and
+      // finished-state rules as covering low contrast, a faded look, a clipped
+      // label or a sibling overlap, and the default becomes as strict as
+      // requireCorrectRendering.
+      const prompt = buildElementsVisibilityPrompt(["X"], true);
+      expect(prompt).toContain("How well a present element is rendered does not decide this check");
+      expect(prompt).toContain("low contrast");
+      expect(prompt).toContain("faded, muted or disabled-looking");
+      expect(prompt).toContain("cut off inside the element's own container");
+      expect(prompt).toContain("not fixed chrome or a blocking overlay");
+      expect(prompt).toContain("You may mention such a defect in your reasoning");
+      // The dimmed-style allowance must not swallow a modal's backdrop.
+      expect(prompt).toContain("dimmed backdrop or scrim behind an open modal");
+    });
+
+    it("drops the presence-only rule when correct rendering is required", () => {
+      const prompt = buildElementsVisibilityPrompt(["X"], true, {
+        requireCorrectRendering: true,
+      });
+      expect(prompt).not.toContain("does not decide this check");
+    });
+
+    it("keeps the presence-only rule when the screen is mid-load", () => {
+      const prompt = buildElementsVisibilityPrompt(["X"], true, { finalState: false });
+      expect(prompt).toContain("does not decide this check");
+    });
+
     it("judges presentation as well when asked", () => {
       const prompt = buildElementsVisibilityPrompt(["X"], true, {
         requireCorrectRendering: true,

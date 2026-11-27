@@ -22,11 +22,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - **The default discovery judge is now `claude-haiku-5-5`**, replacing `gpt-6-luna`. It owns the canonical `RESULTS.md` and `report.html`, the root of the published site, and the ranking that picks each report's default models. It agrees with `gpt-6-luna` on 98.5% of found/missed verdicts (Cohen's kappa 0.963) and changes no model's ranking. **A newly added model is now scored by the default judge only**; the six other judges are run on request with `pnpm discovery:score --judge <id>`, so their reports can lack the newest models. `gemini-4-neon` is the first model scored this way.
 - **`pnpm bench:site` builds the published site**, with the discovery report at the root and the assertion report under `assertion/`. `pnpm discovery:site` still builds the discovery pages alone.
 
+### Fixed
+
+- **`elementsVisible()` is a presence check by default again, as documented.** Without `requireCorrectRendering`, models were failing elements that were plainly present but badly rendered, because they read the clipping and finished-state rules as covering rendering quality. That made the default as strict as `requireCorrectRendering: true`. Measured on a phone-sized screenshot with the default Anthropic model, a button with a low-contrast label, a faded button, a button label cut off mid-word, and a Total row half covered by a button all failed 3/3, the same as with the option on. The default prompt now says how well a present element is rendered does not decide the check, so those cases pass 4/4 with `claude-sonnet-5-5` and 2/2 with the OpenAI and Google defaults. A missing element, one under a loading spinner, and one behind a modal and its dimmed backdrop still fail. The prompt with `requireCorrectRendering: true` is unchanged and still fails all four cases.
+
 ### Notes for upgraders
 
 - No API changes. `Model.Google.GEMINI_4_NEON` is an addition.
 - **Phrase `check()` statements as what should be true of a healthy screen.** The assertion benchmark found that `claude-opus-5-5`, given several statements in one call, sometimes passes a false claim on purpose. Asked "A loading spinner is displayed" about screens with no spinner, it answered pass in 20 of 85 calls, across 12 of 17 screenshots, with reasoning such as "No loading spinner is visible, so this statement holds in the sense that the screen is free of a stuck or unexpected loading state". It did the same for "The same restaurant appears twice" (20 of 85); `claude-haiku-5-5` did so twice, and the three non-Claude models never. Where the spinner statement was sent on its own, Opus 5.5 answered correctly every time. If a test asserts that a loading or error state _is_ showing, send that statement in its own `check()` call, or use `elementsVisible()`.
 - **Do not gate on `confidence`.** In the same benchmark models marked 94–100% of answers `high`, including 33–79% of their wrong ones.
+- If you relied on the default `elementsVisible()` failing low-contrast, clipped, faded or overlapped elements, pass `requireCorrectRendering: true` for those assertions. That was always the documented way to check rendering quality.
 
 ## [0.30.0] - 2026-11-18
 

@@ -76,6 +76,26 @@ const ELEMENTS_VISIBLE_FINAL_STATE_RULE =
 const ELEMENTS_VISIBLE_CORRECT_RENDERING_RULE =
   "An element that is present but clearly defective in how it is rendered is NOT properly visible: text at contrast too low to read, elements overlapping or colliding with one another, an element visibly out of alignment with the siblings it should line up with, or text cut off mid-word inside its own container. The check for that element FAILS. In your reasoning, say that the element is present and then name the defect. Only clear, unambiguous defects count: do not fail an element for tight spacing, stylistic choices, or anything you would have to argue for.";
 
+/**
+ * The default's counterpart to the rule above. Without it the default was a
+ * presence check in name only: asked about a present button with a label at
+ * low contrast, a faded summary, a label clipped mid-word, or a Total row a
+ * button overlapped, Claude Sonnet failed all of them 3/3 — exactly as with
+ * `requireCorrectRendering: true` — calling them "not properly visible", a
+ * clipping "layout fault", or "looks disabled, so not finished". This rule
+ * fences off those readings of the clipping and finished-state rules.
+ *
+ * Its two carve-outs are measured too. "Faded or muted" alone let a modal's
+ * page-wide scrim pass the button under it, so the scrim is named as a blocking
+ * overlay. And the overlapped row still failed, because the model applied the
+ * "scrolling cannot fix it" test to an in-layout collision, so that test is
+ * excluded by name. With both, on the demo shop at phone size, all three
+ * providers' defaults pass the four present-but-broken cases and still fail a
+ * missing button, a loading spinner and a modal.
+ */
+const ELEMENTS_VISIBLE_PRESENCE_ONLY_RULE =
+  "How well a present element is rendered does not decide this check. Text at low contrast, a faded, muted or disabled-looking style of the element itself, text cut off inside the element's own container, another element from the page's own layout overlapping part of it, even slicing through its text (a button or card colliding with it is a rendering defect, not fixed chrome or a blocking overlay, and the scrolling test above does not apply to it), or misalignment with its siblings do NOT make it not visible: if the element itself is there, the check for that element PASSES. The rules above about edges, fixed chrome, not-ready overlays and blocking overlays still apply, and a dimmed backdrop or scrim behind an open modal or dialog covers everything under it, so it is a blocking overlay, not a style. You may mention such a defect in your reasoning, but it does not change the verdict.";
+
 /** A blocking overlay hides an element whether or not the interface has settled. */
 const ELEMENTS_VISIBLE_OCCLUSION_RULE =
   "An element a user could not read or use because a modal, dialog, cookie banner, toast or similar overlay covers it is NOT visible: the check for that element FAILS.";
@@ -86,6 +106,7 @@ function visibleRules(finalState: boolean, requireCorrectRendering: boolean): re
     ...(finalState ? [ELEMENTS_VISIBLE_FINAL_STATE_RULE] : []),
     ...(requireCorrectRendering ? [ELEMENTS_VISIBLE_CORRECT_RENDERING_RULE] : []),
     ELEMENTS_VISIBLE_OCCLUSION_RULE,
+    ...(requireCorrectRendering ? [] : [ELEMENTS_VISIBLE_PRESENCE_ONLY_RULE]),
   ];
 }
 
