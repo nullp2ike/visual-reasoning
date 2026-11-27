@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kiln &amp; Co. — Checkout</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="error-banner" class="error-banner" role="alert" hidden>
+      Error 500: Failed to fetch recommendations (req-id 7f3a91c)
+    </div>
+
+    <header class="site-header">
+      <a class="logo" href="#">
+        <span class="logo-mark" aria-hidden="true">K</span>
+        <span class="logo-text">Kiln &amp; Co.</span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="#">Shop</a>
+        <a href="#">Journal</a>
+        <a href="#">Workshops</a>
+        <a href="#">About</a>
+      </nav>
+      <a class="cart" href="#" aria-label="Cart">
+        Cart <span id="cart-count" class="cart-count">2</span>
+      </a>
+    </header>
+
+    <main class="layout">
+      <section class="products" aria-labelledby="products-title">
+        <h1 id="products-title">Handmade for slow mornings</h1>
+        <p id="products-intro" class="intro">
+          Small-batch stoneware, thrown and glazed in our Tallinn studio.
+        </p>
+
+        <div id="product-grid" class="grid">
+          <article class="card" data-product="mug">
+            <img src="img/mug.svg" alt="Speckled mug" width="320" height="240" />
+            <div class="card-body">
+              <h2 class="card-title">Speckled mug</h2>
+              <p class="card-desc">A 350&nbsp;ml mug with an oatmeal glaze.</p>
+              <div class="card-foot">
+                <span class="price">€18.00</span>
+                <button class="btn btn-ghost add" type="button">Add to cart</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card" data-product="bowl">
+            <img id="bowl-img" src="img/bowl.svg" alt="Stoneware bowl" width="320" height="240" />
+            <div class="card-body">
+              <h2 id="bowl-title" class="card-title">Stoneware bowl</h2>
+              <p id="bowl-desc" class="card-desc">
+                Deep enough for ramen, pretty enough for fruit.
+              </p>
+              <div class="card-foot">
+                <span id="bowl-price" class="price">€24.00</span>
+                <button class="btn btn-ghost add" type="button">Add to cart</button>
+              </div>
+            </div>
+          </article>
+
+          <article id="pourover-card" class="card" data-product="pour-over">
+            <img src="img/pourover.svg" alt="Pour-over set" width="320" height="240" />
+            <div class="card-body">
+              <h2 class="card-title">Pour-over set</h2>
+              <p class="card-desc">Dripper and carafe in a matte charcoal glaze.</p>
+              <div class="card-foot">
+                <span class="price">€42.00</span>
+                <button class="btn btn-ghost add" type="button">Add to cart</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <aside class="summary" aria-labelledby="summary-title">
+        <h2 id="summary-title">Order summary</h2>
+        <ul class="lines">
+          <li>
+            <span class="line-name">Speckled mug × 2</span>
+            <span class="stock in"
+              ><span class="dot" aria-hidden="true"></span
+              ><span class="stock-label">In stock</span></span
+            >
+            <span class="line-price">€36.00</span>
+          </li>
+          <li>
+            <span class="line-name">Pour-over set × 1</span>
+            <span class="stock out"
+              ><span class="dot" aria-hidden="true"></span
+              ><span class="stock-label">Backordered</span></span
+            >
+            <span class="line-price">€42.00</span>
+          </li>
+        </ul>
+        <dl class="totals">
+          <div>
+            <dt>Subtotal</dt>
+            <dd>€78.00</dd>
+          </div>
+          <div>
+            <dt>Shipping</dt>
+            <dd>€6.00</dd>
+          </div>
+          <div class="grand">
+            <dt>Total</dt>
+            <dd id="total">€84.00</dd>
+          </div>
+        </dl>
+        <button id="place-order" class="btn btn-primary" type="button">Place order</button>
+        <p class="fineprint">Free returns within 30 days.</p>
+      </aside>
+    </main>
+
+    <footer class="site-footer">© 2026 Kiln &amp; Co. · Demo shop for visual-ai-assertions</footer>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+    <div id="spinner-overlay" class="overlay" hidden>
+      <div class="spinner" aria-label="Loading"></div>
+    </div>
+
+    <div id="newsletter-modal" class="overlay" hidden>
+      <div class="modal" role="dialog" aria-labelledby="modal-title">
+        <h2 id="modal-title">Get 10% off your first order</h2>
+        <p>Join our newsletter for studio news and kiln-day drops.</p>
+        <input type="email" placeholder="you@example.com" aria-label="Email" />
+        <button class="btn btn-primary" type="button">Subscribe</button>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>

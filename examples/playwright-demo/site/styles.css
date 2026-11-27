@@ -1,0 +1,422 @@
+:root {
+  --bg: #f7f3ee;
+  --surface: #ffffff;
+  --ink: #2b2420;
+  --muted: #6d625a;
+  --line: #e6ddd3;
+  --accent: #b4532a;
+  --accent-ink: #ffffff;
+  --ok: #2f7d4f;
+  --warn: #b3261e;
+  --radius: 14px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  position: relative;
+  min-height: 100vh;
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    16px/1.5 "Helvetica Neue",
+    Arial,
+    sans-serif;
+}
+
+/* ---------- header ---------- */
+.site-header {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  padding: 18px 40px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 20px;
+}
+.logo-mark {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+.nav {
+  display: flex;
+  gap: 24px;
+  flex: 1;
+}
+.nav a {
+  color: var(--muted);
+  text-decoration: none;
+}
+.cart {
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 600;
+}
+.cart-count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 24px;
+  height: 24px;
+  margin-left: 6px;
+  padding: 0 6px;
+  border-radius: 12px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 13px;
+}
+
+/* ---------- layout ---------- */
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px;
+}
+h1 {
+  margin: 0 0 6px;
+  font-size: 32px;
+}
+.intro {
+  margin: 0 0 24px;
+  color: var(--muted);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+.card {
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.card img {
+  display: block;
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  background: #efe7dd;
+}
+.card-body {
+  padding: 16px;
+}
+.card-title {
+  margin: 0 0 4px;
+  font-size: 18px;
+}
+.card-desc {
+  margin: 0 0 14px;
+  min-height: 48px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.price {
+  font-weight: 700;
+}
+
+/* ---------- buttons ---------- */
+.btn {
+  border: 0;
+  border-radius: 10px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn-ghost {
+  padding: 8px 12px;
+  background: #f1e7dc;
+  color: var(--ink);
+  font-size: 14px;
+}
+.btn-primary {
+  width: 100%;
+  padding: 14px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 17px;
+}
+
+/* ---------- summary ---------- */
+.summary {
+  align-self: start;
+  padding: 24px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.summary h2 {
+  margin: 0 0 16px;
+  font-size: 20px;
+}
+.lines {
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+}
+.lines li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+.line-price {
+  grid-row: 1;
+  grid-column: 2;
+  font-weight: 600;
+}
+.stock {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+}
+.stock .dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+.stock.in {
+  color: var(--ok);
+}
+.stock.in .dot {
+  background: var(--ok);
+}
+.stock.out {
+  color: var(--warn);
+}
+.stock.out .dot {
+  background: var(--warn);
+}
+.totals {
+  margin: 0 0 20px;
+}
+.totals div {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 0;
+}
+.totals dt {
+  color: var(--muted);
+}
+.totals dd {
+  margin: 0;
+}
+.totals .grand {
+  margin-top: 6px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  font-size: 20px;
+  font-weight: 700;
+}
+.totals .grand dt {
+  color: var(--ink);
+}
+.fineprint {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  text-align: center;
+}
+
+.site-footer {
+  padding: 24px 40px 40px;
+  color: var(--muted);
+  font-size: 13px;
+  text-align: center;
+}
+
+/* ---------- banner, toast, overlays ---------- */
+.error-banner {
+  padding: 12px 40px;
+  background: #fde8e6;
+  color: var(--warn);
+  border-bottom: 1px solid #f3b8b2;
+  font-weight: 600;
+}
+.toast {
+  position: fixed;
+  right: 32px;
+  bottom: 32px;
+  padding: 14px 20px;
+  border-radius: 12px;
+  background: var(--ok);
+  color: #fff;
+  font-weight: 600;
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.18);
+}
+.toast.error {
+  background: var(--warn);
+}
+.overlay {
+  /* absolute, not fixed, so a full-page screenshot shows it over the whole page */
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: start center;
+  padding-top: 180px;
+  background: rgb(43 36 32 / 0.55);
+}
+.overlay[hidden],
+.toast[hidden],
+.error-banner[hidden] {
+  display: none;
+}
+.spinner {
+  width: 96px;
+  height: 96px;
+  border: 10px solid rgb(255 255 255 / 0.35);
+  border-top-color: #fff;
+  border-radius: 50%;
+}
+.modal {
+  width: min(420px, calc(100vw - 32px));
+  padding: 32px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  text-align: center;
+}
+.modal input {
+  width: 100%;
+  margin: 8px 0 12px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font: inherit;
+}
+
+/* ---------- phones ---------- */
+@media (max-width: 720px) {
+  .site-header {
+    gap: 16px;
+    padding: 14px 16px;
+  }
+  .nav {
+    display: none;
+  }
+  .logo {
+    flex: 1;
+  }
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+    padding: 24px 16px;
+  }
+  h1 {
+    font-size: 26px;
+    line-height: 1.2;
+  }
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .card img {
+    /* the illustrations are 4:3; keep them whole instead of cropping */
+    height: auto;
+    aspect-ratio: 4 / 3;
+  }
+  .card-desc {
+    min-height: 0;
+  }
+  .error-banner {
+    padding: 12px 16px;
+  }
+  .toast {
+    right: 16px;
+    bottom: 16px;
+    left: 16px;
+    text-align: center;
+  }
+  .site-footer {
+    padding: 8px 16px 32px;
+  }
+}
+
+/* =====================================================================
+   Seeded visual bugs. app.js adds `bug-<name>` classes to <html> from
+   the ?bugs= query parameter; each rule below is one deliberate defect.
+   ===================================================================== */
+
+/* layout: the Place order button rides up over the totals */
+.bug-overlap #place-order {
+  position: relative;
+  transform: translateY(-34px);
+  opacity: 0.94;
+}
+
+/* layout: a long product title spills out of its card */
+.bug-overflow .card {
+  overflow: visible;
+}
+.bug-overflow #bowl-title {
+  white-space: nowrap;
+}
+
+/* layout: the third card sits lower and further right than its siblings */
+.bug-misalign #pourover-card {
+  position: relative;
+  left: 24px;
+}
+
+/* elementsVisible + requireCorrectRendering: the button is there and looks
+   finished, but its label is rust on rust and can barely be read */
+.bug-unreadable-label #place-order {
+  color: #c4673f;
+}
+
+/* accessibility: pale grey text and a washed-out primary button */
+.bug-low-contrast .summary,
+.bug-low-contrast .summary .totals dt,
+.bug-low-contrast .summary .totals .grand dt,
+.bug-low-contrast .card-desc,
+.bug-low-contrast .intro {
+  color: #d9d4cf;
+}
+.bug-low-contrast .btn-primary {
+  background: #f2c9b5;
+  color: #fff;
+}
+
+/* accessibility: stock status shown by a red/green dot alone */
+.bug-color-only .stock-label {
+  display: none;
+}
+
+/* page load: skeleton placeholders never resolve (markup built in app.js) */
+.skel {
+  border-radius: 8px;
+  background: linear-gradient(90deg, #ece5dc 25%, #f6f1ea 50%, #ece5dc 75%);
+}
+.skel-img {
+  height: 180px;
+  border-radius: 0;
+}
+.skel-line {
+  height: 14px;
+  margin: 0 0 10px;
+}
