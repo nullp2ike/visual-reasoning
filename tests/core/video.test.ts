@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { readFile, rm, writeFile } from "node:fs/promises";
+import sharp from "sharp";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import {
@@ -18,6 +19,18 @@ const FIXTURES_DIR = join(import.meta.dirname, "../fixtures");
 const SMALL_MP4 = join(FIXTURES_DIR, "small.mp4");
 const SMALL_WEBM = join(FIXTURES_DIR, "small.webm");
 const OVERSIZED_MP4 = join(FIXTURES_DIR, "oversized.mp4");
+/**
+ * 10 s, 30 fps, 64×64 grey clip whose brightness encodes time: every pixel is
+ * round(20 × t), so a decoded frame shows moment `mean luma / 20`. Generated with
+ *   ffmpeg -f lavfi -i "nullsrc=s=64x64:r=30:d=10,format=gray,geq=lum='round(T*20)'" \
+ *     -pix_fmt yuv420p -c:v libx264 -qp 0 time-encoded.mp4
+ */
+const TIME_ENCODED_MP4 = join(FIXTURES_DIR, "time-encoded.mp4");
+
+async function shownSeconds(jpeg: Buffer): Promise<number> {
+  const { channels } = await sharp(jpeg).greyscale().stats();
+  return channels[0]!.mean / 20;
+}
 
 describe("detectVideoMimeType", () => {
   it("detects MP4 from ftyp signature", async () => {
@@ -173,6 +186,51 @@ describe("extractFrames", () => {
     });
     expect(durationSeconds).toBeGreaterThan(10);
     expect(frames).toHaveLength(4);
+  });
+
+  it("spreads frames across the whole clip when fps × duration exceeds maxFrames", async () => {
+    // 12 s at 1 fps would be 12 frames; maxFrames 4 lowers the rate to 1/3 fps
+    // instead of keeping only the first 4 s.
+    const { frames } = await extractFrames(OVERSIZED_MP4, {
+      maxDurationSeconds: 30,
+      maxFrames: 4,
+      fps: 1,
+    });
+    expect(frames.map((f) => f.timestampSeconds)).toEqual([1.5, 4.5, 7.5, 10.5]);
+  });
+
+  it("covers the end of the clip when a high fps would overflow maxFrames", async () => {
+    // 2 s at 3 fps would be 6 frames; with maxFrames 3 they must reach past 1.5 s.
+    const { frames } = await extractFrames(SMALL_MP4, { fps: 3, maxFrames: 3 });
+    expect(frames).toHaveLength(3);
+    expect(frames[2]!.timestampSeconds).toBeGreaterThan(1.5);
+  });
+
+  describe("on a clip whose frames encode their own time", () => {
+    it.each([
+      { fps: 1, maxFrames: 10, expected: [0.5, 1.5, 2.5, 3.5, 4.5, 5.5, 6.5, 7.5, 8.5, 9.5] },
+      // 10 s at 3 fps would be 30 frames: spread to 1 fps rather than stop at 3.3 s.
+      { fps: 3, maxFrames: 10, expected: [0.5, 1.5, 2.5, 3.5, 4.5, 5.5, 6.5, 7.5, 8.5, 9.5] },
+      { fps: 1, maxFrames: 4, expected: [1.25, 3.75, 6.25, 8.75] },
+    ])(
+      "labels each frame with the moment it shows (fps $fps, maxFrames $maxFrames)",
+      async ({ fps, maxFrames, expected }) => {
+        const { frames } = await extractFrames(TIME_ENCODED_MP4, { fps, maxFrames });
+        expect(frames.map((f) => f.timestampSeconds)).toEqual(expected);
+        for (const frame of frames) {
+          // One source frame at 30 fps is 0.033 s; allow two plus JPEG rounding.
+          expect(Math.abs((await shownSeconds(frame.data)) - frame.timestampSeconds)).toBeLessThan(
+            0.1,
+          );
+        }
+      },
+    );
+  });
+
+  it("keeps the requested fps when the clip fits within maxFrames", async () => {
+    const { frames } = await extractFrames(SMALL_MP4, { fps: 3, maxFrames: 6 });
+    expect(frames).toHaveLength(6);
+    expect(frames[1]!.timestampSeconds - frames[0]!.timestampSeconds).toBeCloseTo(1 / 3, 5);
   });
 
   it("rejects non-positive option values", async () => {

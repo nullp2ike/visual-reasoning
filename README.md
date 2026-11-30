@@ -384,7 +384,7 @@ await ai.check("./long-clip.mp4", ["Loader disappears"], {
 });
 ```
 
-`fps` applies to both paths: it is the ffmpeg sampling rate, and for native delivery it is passed to the provider as its sampling rate. `maxFrames` and `dedupe` apply to frame sampling only; `maxFrames` is hard-capped at 60 to keep memory bounded, and frames are downscaled so the longer edge fits within 1568 px before being sent.
+`fps` applies to both paths: it is the ffmpeg sampling rate, and for native delivery it is passed to the provider as its sampling rate. `maxFrames` and `dedupe` apply to frame sampling only. When `fps × duration` exceeds `maxFrames`, the sampling rate is lowered to `maxFrames / duration` so the frames cover the whole clip rather than just its start (a 10 s clip at `fps: 3` with the default `maxFrames: 10` gets one frame per second). `maxFrames` is hard-capped at 60 to keep memory bounded, and frames are downscaled so the longer edge fits within 1568 px before being sent.
 
 **Choosing the delivery.** `video.mode` is `"auto"` by default: native where the provider supports it, frames elsewhere. Set `"frames"` to sample frames on a Google model too, or `"native"` to insist on native delivery — that throws `VisualAIConfigError` on providers without it.
 
