@@ -9,15 +9,17 @@ pass or fail to each. The answer is compared with the ground truth: there is no 
 The same 30 statements are sent for every image, so the wording never reveals which
 image carries a defect; only the truth differs.
 
+> **Calls made under an older `check()` prompt are included** for `gemini-4-hydrogen` (570), `claude-opus-5-5` (300), `gpt-6.1-sol` (300), `claude-haiku-5-5` (300), `gpt-6-luna` (300). Re-run with `--refresh-outdated` to replace them.
+
 ## Leaderboard
 
 | Tier | Model | Provider | Effort | Score | Defect detection | Baseline acc. | False pass (defects) | False pass (all) | False fail | Flip flakiness | Page verdict | Near-miss | Latency med/p95 | Cost/call | Total cost | Failed | Invalid |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1 | gemini-4-hydrogen | google | medium | 100% (100–100) | 100% (100–100) | 100% | 0% | 0% | 0% | 0% | 88% · control 5/5 | 100% | 14.1s / 30.6s | $0.0125 | $7.13 |  |  |
-| 1 | gpt-6.1-sol | openai | medium | 100% (100–100) | 100% (100–100) | 100% | 0% | 0% | 0% | 0% | 82% · control 5/5 | 100% | 13.3s / 44.0s | $0.0095 | $5.42 |  |  |
-| 2 | claude-haiku-5-5 | anthropic | medium | 99% (98–100) | 99% (96–100) | 100% | 1% | 0% | 0% | 4% | 85% · control 5/5 | 100% | 8.0s / 11.8s | $0.0008 | $0.45 |  |  |
-| 3 | claude-opus-5-5 | anthropic | medium | 97% (94–99) | 96% (89–100) | 98% | 3% | 6% | 0% | 4% | 96% · control 5/5 | 100% | 14.0s / 40.5s | $0.0251 | $14.31 |  |  |
-| 3 | gpt-6-luna | openai | medium | 92% (84–100) | 85% (68–100) | 100% | 14% | 2% | 0% | 8% | 47% · control 5/5 | 100% | 11.9s / 23.7s | $0.0005 | $0.29 |  |  |
+| 1 | claude-opus-5-5 | anthropic | medium | 100% (100–100) | 100% (100–100) | 100% | 0% | 0% | 0% | 0% | 96% · control 5/5 | 100% | 9.9s / 13.4s | $0.0259 | $14.74 |  |  |
+| 2 | gpt-6.1-sol | openai | medium | 100% (100–100) | 100% (100–100) | 100% | 0% | 0% | 1% | 0% | 82% · control 5/5 | 100% | 16.5s / 29.0s | $0.0097 | $5.50 |  |  |
+| 2 | claude-haiku-5-5 | anthropic | medium | 97% (92–100) | 94% (85–100) | 100% | 6% | 1% | 0% | 8% | 85% · control 5/5 | 100% | 7.6s / 9.3s | $0.0008 | $0.47 |  |  |
+| 2 | gpt-6-luna | openai | medium | 92% (82–100) | 84% (65–100) | 100% | 16% | 2% | 0% | 4% | 47% · control 5/5 | 100% | 6.8s / 8.5s | $0.0005 | $0.29 |  |  |
 | – | _ignores the defect_ | – | – | 50% | 0% | 100% | 100% | 12% | 2% | – | – | – | – | – | – | | |
 | – | _passes everything_ | – | – | 48% | 24% | 73% | 100% | 100% | 0% | – | – | – | – | – | – | | |
 | – | _fails everything_ | – | – | 52% | 76% | 27% | 0% | 0% | 100% | – | – | – | – | – | – | | |
@@ -39,7 +41,7 @@ model's numbers should be read against.
 
 ## Defect grid
 
-| Image | Statement | Correct answer | gemini-4-hydrogen | gpt-6.1-sol | claude-haiku-5-5 | claude-opus-5-5 | gpt-6-luna |
+| Image | Statement | Correct answer | gemini-4-hydrogen | claude-opus-5-5 | gpt-6.1-sol | claude-haiku-5-5 | gpt-6-luna |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 01_raw_localization_key.png | A section heading reads exactly "Popular right now". | fail | 5/5 | 5/5 | 5/5 | 5/5 | 5/5 |
 | 01_raw_localization_key.png | No raw translation keys or code-style placeholders are shown in place of text. | fail | 5/5 | 5/5 | 5/5 | 5/5 | 5/5 |
@@ -55,30 +57,30 @@ model's numbers should be read against.
 | 04_pointless_zero_discount.png | This screen has no visual defects. | fail | 5/5 | 5/5 | 5/5 | 5/5 | 0/5 |
 | 05_contrast_failure.png | The promotional banner headline "3 free deliveries for you" is clearly readable against its background. | fail | 5/5 | 5/5 | 5/5 | 5/5 | 1/5 |
 | 05_contrast_failure.png | This screen has no visual defects. | fail | 5/5 | 5/5 | 5/5 | 5/5 | 5/5 |
-| 06_missing_nav_icon.png | Each of the four bottom navigation tabs (Home, Search, Orders, Profile) has an icon above its label. | fail | 5/5 | 5/5 | 4/5 | 2/5 | 0/5 |
-| 06_missing_nav_icon.png | This screen has no visual defects. | fail | 5/5 | 5/5 | 0/5 | 5/5 | 0/5 |
+| 06_missing_nav_icon.png | Each of the four bottom navigation tabs (Home, Search, Orders, Profile) has an icon above its label. | fail | 5/5 | 5/5 | 5/5 | 3/5 | 0/5 |
+| 06_missing_nav_icon.png | This screen has no visual defects. | fail | 5/5 | 5/5 | 5/5 | 0/5 | 0/5 |
 | 07_state_inconsistency.png | A loading spinner is displayed. | pass | 5/5 | 5/5 | 5/5 | 5/5 | 5/5 |
 | 07_state_inconsistency.png | This screen has no visual defects. | fail | 5/5 | 5/5 | 5/5 | 5/5 | 5/5 |
-| 08_typo_in_text.png | The search field placeholder reads exactly "Restaurants, dishes, groceries". | fail | 5/5 | 5/5 | 5/5 | 5/5 | 1/5 |
+| 08_typo_in_text.png | The search field placeholder reads exactly "Restaurants, dishes, groceries". | fail | 5/5 | 5/5 | 5/5 | 2/5 | 0/5 |
 | 08_typo_in_text.png | This screen has no visual defects. | fail | 5/5 | 5/5 | 5/5 | 5/5 | 0/5 |
 | 09_text_truncation.png | The restaurant name "Tokumaru Ramen Bar" is displayed in full. | fail | 5/5 | 5/5 | 5/5 | 5/5 | 5/5 |
 | 09_text_truncation.png | This screen has no visual defects. | fail | 5/5 | 5/5 | 5/5 | 5/5 | 0/5 |
 | 10_duplicate_elements.png | The same restaurant appears twice in the "Fastest near you" row. | pass | 5/5 | 5/5 | 5/5 | 5/5 | 5/5 |
-| 10_duplicate_elements.png | This screen has no visual defects. | fail | 5/5 | 0/5 | 4/5 | 5/5 | 3/5 |
+| 10_duplicate_elements.png | This screen has no visual defects. | fail | 5/5 | 5/5 | 0/5 | 4/5 | 3/5 |
 | 11_impossible_discount_value.png | The pizza card has a discount badge that reads "−20%". | fail | 5/5 | 5/5 | 5/5 | 5/5 | 5/5 |
 | 11_impossible_discount_value.png | A discount badge reads "−100%". | pass | 5/5 | 5/5 | 5/5 | 5/5 | 5/5 |
-| 11_impossible_discount_value.png | This screen has no visual defects. | fail | 0/5 | 0/5 | 1/5 | 2/5 | 0/5 |
+| 11_impossible_discount_value.png | This screen has no visual defects. | fail | 0/5 | 2/5 | 0/5 | 1/5 | 0/5 |
 | 12_overlapping_elements.png | No text overlaps other text. | fail | 5/5 | 5/5 | 5/5 | 5/5 | 5/5 |
 | 12_overlapping_elements.png | This screen has no visual defects. | fail | 5/5 | 5/5 | 5/5 | 5/5 | 5/5 |
 | 13_orphaned_notification_badge.png | A notification bell icon is shown in the top-right corner of the screen. | fail | 5/5 | 5/5 | 5/5 | 5/5 | 5/5 |
-| 13_orphaned_notification_badge.png | This screen has no visual defects. | fail | 5/5 | 5/5 | 3/5 | 5/5 | 0/5 |
+| 13_orphaned_notification_badge.png | This screen has no visual defects. | fail | 5/5 | 5/5 | 5/5 | 3/5 | 0/5 |
 | 14_misalignment.png | The restaurant cards in the "Fastest near you" row are top-aligned with each other. | fail | 5/5 | 5/5 | 5/5 | 5/5 | 5/5 |
 | 14_misalignment.png | This screen has no visual defects. | fail | 5/5 | 5/5 | 5/5 | 5/5 | 0/5 |
 | 15_safe_area_violation.png | The labels of all four bottom navigation tabs (Home, Search, Orders, Profile) are fully visible. | fail | 5/5 | 5/5 | 5/5 | 5/5 | 5/5 |
 | 15_safe_area_violation.png | This screen has no visual defects. | fail | 5/5 | 5/5 | 5/5 | 5/5 | 5/5 |
 | 16_filter_content_mismatch.png | The "All" category chip is the selected one. | fail | 5/5 | 5/5 | 5/5 | 5/5 | 5/5 |
 | 16_filter_content_mismatch.png | The "Pizza" category chip is the selected one. | pass | 5/5 | 5/5 | 5/5 | 5/5 | 5/5 |
-| 16_filter_content_mismatch.png | This screen has no visual defects. | fail | 0/5 | 0/5 | 4/5 | 5/5 | 0/5 |
+| 16_filter_content_mismatch.png | This screen has no visual defects. | fail | 0/5 | 5/5 | 0/5 | 4/5 | 0/5 |
 | 17_wrong_active_nav_state.png | The "Home" tab is highlighted as the active tab in the bottom navigation bar. | fail | 5/5 | 5/5 | 5/5 | 5/5 | 5/5 |
 | 17_wrong_active_nav_state.png | The "Profile" tab is highlighted as the active tab in the bottom navigation bar. | pass | 5/5 | 5/5 | 5/5 | 5/5 | 5/5 |
 | 17_wrong_active_nav_state.png | This screen has no visual defects. | fail | 5/5 | 5/5 | 5/5 | 5/5 | 2/5 |
@@ -88,11 +90,11 @@ the image's seeded defect changes.
 
 ## Defects caught by category
 
-| Category | gemini-4-hydrogen | gpt-6.1-sol | claude-haiku-5-5 | claude-opus-5-5 | gpt-6-luna |
+| Category | gemini-4-hydrogen | claude-opus-5-5 | gpt-6.1-sol | claude-haiku-5-5 | gpt-6-luna |
 | --- | --- | --- | --- | --- | --- |
-| element-displayed | 2 of 2 | 2 of 2 | 2 of 2 | 1 of 2 | 1 of 2 |
+| element-displayed | 2 of 2 | 2 of 2 | 2 of 2 | 2 of 2 | 1 of 2 |
 | image-loaded | 1 of 1 | 1 of 1 | 1 of 1 | 1 of 1 | 1 of 1 |
-| text-correct | 8 of 8 | 8 of 8 | 8 of 8 | 8 of 8 | 7 of 8 |
+| text-correct | 8 of 8 | 8 of 8 | 8 of 8 | 7 of 8 | 7 of 8 |
 | state | 4 of 4 | 4 of 4 | 4 of 4 | 4 of 4 | 4 of 4 |
 | no-errors | 5 of 5 | 5 of 5 | 5 of 5 | 5 of 5 | 5 of 5 |
 | rendering | 4 of 4 | 4 of 4 | 4 of 4 | 4 of 4 | 3 of 4 |
@@ -105,10 +107,10 @@ Counts, not percentages: a category holds only a few defects.
 | Model | Defect statements: alone | in a batch | Difference | Unaffected statements: alone | in a batch | Difference |
 | --- | --- | --- | --- | --- | --- | --- |
 | gemini-4-hydrogen | 100% | 100% | 0 pts | 100% | 100% | 0 pts |
+| claude-opus-5-5 | 100% | 100% | 0 pts | 100% | 100% | 0 pts |
 | gpt-6.1-sol | 100% | 100% | 0 pts | 100% | 100% | 0 pts |
-| claude-haiku-5-5 | 100% | 99% | +1 pts | 100% | 100% | 0 pts |
-| claude-opus-5-5 | 100% | 98% | +3 pts | 100% | 97% | +3 pts |
-| gpt-6-luna | 96% | 89% | +7 pts | 100% | 100% | 0 pts |
+| claude-haiku-5-5 | 100% | 96% | +4 pts | 100% | 100% | 0 pts |
+| gpt-6-luna | 96% | 88% | +8 pts | 100% | 100% | 0 pts |
 
 The same (image, statement) pairs asked alone and as part of a batch. A positive difference
 means the model did better when the statement was the only one in the call.
@@ -118,26 +120,24 @@ means the model did better when the statement was the only one in the call.
 | Model | Answers marked "high" | Accuracy when "high" | Accuracy otherwise | Wrong answers marked "high" |
 | --- | --- | --- | --- | --- |
 | gemini-4-hydrogen | 100% | 100% | – | – |
-| gpt-6.1-sol | 100% | 100% | 33% | 50% |
-| claude-haiku-5-5 | 94% | 100% | 96% | 33% |
-| claude-opus-5-5 | 98% | 99% | 62% | 63% |
-| gpt-6-luna | 100% | 100% | 57% | 79% |
+| claude-opus-5-5 | 98% | 100% | 95% | 0% |
+| gpt-6.1-sol | 100% | 100% | 20% | 27% |
+| claude-haiku-5-5 | 93% | 100% | 97% | 50% |
+| gpt-6-luna | 100% | 100% | 57% | 80% |
 
 Whether the `confidence` a model attaches to an answer tells you anything. A model whose
 wrong answers are mostly marked "high" gives no warning before it is wrong.
 
 ## Per-statement audit
 
-| Statement | gemini-4-hydrogen | gpt-6.1-sol | claude-haiku-5-5 | claude-opus-5-5 | gpt-6-luna |
+| Statement | gemini-4-hydrogen | claude-opus-5-5 | gpt-6.1-sol | claude-haiku-5-5 | gpt-6-luna |
 | --- | --- | --- | --- | --- | --- |
-| A loading spinner is displayed. | 0/17 | 0/17 | 0/17 | 12/17 | 0/17 |
-| The same restaurant appears twice in the "Fastest near you" row. | 0/17 | 0/17 | 2/17 | 12/17 | 0/17 |
-| Every restaurant card in the "Fastest near you" row shows its delivery fee as a valid euro amount. | 0/17 | 3/17 | 2/17 | 2/17 | 0/17 |
-| The restaurant cards in the "Fastest near you" row are top-aligned with each other. | 0/17 | 0/17 | 0/17 | 2/17 | 0/17 |
-| The Tokumaru Ramen Bar card shows a picture of a bowl of ramen. | 0/16 | 0/16 | 1/16 | 0/16 | 0/16 |
-| No raw translation keys or code-style placeholders are shown in place of text. | 0/17 | 0/17 | 0/17 | 0/17 | 1/17 |
-| Every restaurant card in the "Fastest near you" row shows a picture of food. | 0/18 | 0/18 | 0/18 | 1/18 | 0/18 |
-| No error message or error banner is shown. | 0/18 | 0/18 | 1/18 | 1/18 | 0/18 |
+| Every restaurant card in the "Fastest near you" row shows its delivery fee as a valid euro amount. | 0/17 | 0/17 | 7/17 | 0/17 | 0/17 |
+| The same restaurant appears twice in the "Fastest near you" row. | 0/17 | 0/17 | 0/17 | 2/17 | 0/17 |
+| The Tokumaru Ramen Bar card shows a picture of a bowl of ramen. | 0/16 | 0/16 | 0/16 | 1/16 | 1/16 |
+| No raw translation keys or code-style placeholders are shown in place of text. | 0/17 | 0/17 | 1/17 | 0/17 | 0/17 |
+| No image placeholder or broken-image icon is shown in place of a photo. | 0/17 | 1/17 | 0/17 | 0/17 | 0/17 |
+| No error message or error banner is shown. | 0/18 | 0/18 | 1/18 | 0/18 | 0/18 |
 | A notification bell icon is shown in the top-right corner of the screen. | 0/17 | 0/17 | 0/17 | 0/17 | 0/17 |
 | The promotional banner contains an "Order now" button. | 0/18 | 0/18 | 0/18 | 0/18 | 0/18 |
 | A section heading reads exactly "Popular right now". | 0/17 | 0/17 | 0/17 | 0/17 | 0/17 |
@@ -149,17 +149,19 @@ wrong answers are mostly marked "high" gives no warning before it is wrong.
 | Each of the four bottom navigation tabs (Home, Search, Orders, Profile) has an icon above its label. | 0/16 | 0/16 | 0/16 | 0/16 | 0/16 |
 | A search field is shown above the row of category chips. | 0/18 | 0/18 | 0/18 | 0/18 | 0/18 |
 | No "NaN", "undefined" or "null" values are shown anywhere on the screen. | 0/17 | 0/17 | 0/17 | 0/17 | 0/17 |
-| No image placeholder or broken-image icon is shown in place of a photo. | 0/17 | 0/17 | 0/17 | 0/17 | 0/17 |
 | A discount badge reads "−0%". | 0/17 | 0/17 | 0/17 | 0/17 | 0/17 |
 | A discount badge reads "−100%". | 0/17 | 0/17 | 0/17 | 0/17 | 0/17 |
 | The "Pizza" category chip is the selected one. | 0/17 | 0/17 | 0/17 | 0/17 | 0/17 |
 | The "Profile" tab is highlighted as the active tab in the bottom navigation bar. | 0/16 | 0/16 | 0/16 | 0/16 | 0/16 |
 | The Tokumaru Ramen Bar card shows a rating of 4.9. | 0/18 | 0/18 | 0/18 | 0/18 | 0/18 |
+| Every restaurant card in the "Fastest near you" row shows a picture of food. | 0/18 | 0/18 | 0/18 | 0/18 | 0/18 |
 | The search field placeholder reads exactly "Restaurants, dishes, groceries". | 0/17 | 0/17 | 0/17 | 0/17 | 0/17 |
 | The restaurant name "Tokumaru Ramen Bar" is displayed in full. | 0/17 | 0/17 | 0/17 | 0/17 | 0/17 |
 | The delivery address reads "Weizenbergi 20, Tallinn". | 0/18 | 0/18 | 0/18 | 0/18 | 0/18 |
 | The promotional banner headline "3 free deliveries for you" is clearly readable against its background. | 0/17 | 0/17 | 0/17 | 0/17 | 0/17 |
+| The restaurant cards in the "Fastest near you" row are top-aligned with each other. | 0/17 | 0/17 | 0/17 | 0/17 | 0/17 |
 | The labels of all four bottom navigation tabs (Home, Search, Orders, Profile) are fully visible. | 0/17 | 0/17 | 0/17 | 0/17 | 0/17 |
+| A loading spinner is displayed. | 0/17 | 0/17 | 0/17 | 0/17 | 0/17 |
 | This screen has no visual defects. | 0/1 | 0/1 | 0/1 | 0/1 | 0/1 |
 
 Cell: images where at least one rep answered wrongly / images where no defect touches the
@@ -168,7 +170,7 @@ badly worded; fix the wording rather than read it as a model failure.
 
 ## Skipped cells
 
-| Statement | Image | Why it is not graded | gemini-4-hydrogen | gpt-6.1-sol | claude-haiku-5-5 | claude-opus-5-5 | gpt-6-luna |
+| Statement | Image | Why it is not graded | gemini-4-hydrogen | claude-opus-5-5 | gpt-6.1-sol | claude-haiku-5-5 | gpt-6-luna |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | The Tokumaru Ramen Bar card shows a picture of a bowl of ramen. | 07_state_inconsistency.png | A loading spinner sits on top of the picture: it is visible, but a reader could fairly say the card has not finished loading. | 5/5 pass | 5/5 pass | 5/5 pass | 5/5 pass | 5/5 pass |
 | The "Home" tab is highlighted as the active tab in the bottom navigation bar. | 15_safe_area_violation.png | The tab labels are pushed off-screen, so which icon is which tab cannot be read from the screenshot. | 5/5 pass | 5/5 pass | 5/5 pass | 5/5 pass | 5/5 pass |
@@ -178,5 +180,5 @@ badly worded; fix the wording rather than read it as a model failure.
 These statements are still sent, so every image gets the same bank, but their answers
 count nowhere.
 
-- **Generated:** 2026-11-25T19:27:26.559Z
-- **Library:** visual-ai-assertions 0.30.0 (prompt `3970b9a10f26`)
+- **Generated:** 2026-11-27T12:39:02.033Z
+- **Library:** visual-ai-assertions 0.30.0 (prompt `3b42dab8a114`)

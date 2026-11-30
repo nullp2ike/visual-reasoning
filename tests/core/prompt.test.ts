@@ -42,6 +42,55 @@ describe("buildCheckPrompt", () => {
     expect(prompt).toContain("low");
   });
 
+  it("defines a statement's verdict as whether it is true as written", () => {
+    const prompt = buildCheckPrompt("test");
+    expect(prompt).toContain(
+      `A statement's "pass" says whether the statement, as written, is true of what is shown`,
+    );
+    expect(prompt).toContain(
+      '"pass": boolean,      // true if the statement, as written, is true of what is shown; false if it is not',
+    );
+    expect(prompt).not.toContain("// whether this statement is true");
+  });
+
+  it("separates the verdict from whether the described state is good or bad", () => {
+    const prompt = buildCheckPrompt("test");
+    expect(prompt).toContain("not whether the state it describes is good or bad");
+    expect(prompt).toContain(
+      '"An error message is displayed" passes when an error message is displayed and fails when none is',
+    );
+  });
+
+  it("forbids turning a statement into a negative check", () => {
+    const prompt = buildCheckPrompt("test");
+    expect(prompt).toContain(
+      "Do not turn a statement into a negative check or guess at what its author intended",
+    );
+  });
+
+  it("does not ask for a strict reading that fails whatever cannot be confirmed", () => {
+    // "passes only if, read literally ... otherwise it fails" removed the false
+    // passes but made models fail true statements about partly clipped content.
+    const prompt = buildCheckPrompt("test");
+    expect(prompt).not.toContain("read literally");
+    expect(prompt).not.toContain("otherwise it fails");
+  });
+
+  it("keeps the verdict rule under a custom role and instructions", () => {
+    const prompt = buildCheckPrompt("test", { role: "Custom", instructions: ["Be lenient"] });
+    expect(prompt).toContain(
+      `A statement's "pass" says whether the statement, as written, is true`,
+    );
+  });
+
+  it("states the verdict rule before the overall pass is derived", () => {
+    const prompt = buildCheckPrompt("test");
+    const rule = prompt.indexOf(`A statement's "pass" says whether the statement, as written`);
+    const overall = prompt.indexOf('set "pass" to true ONLY if every statement passed');
+    expect(rule).toBeGreaterThan(-1);
+    expect(overall).toBeGreaterThan(rule);
+  });
+
   it("uses default role when none provided", () => {
     const prompt = buildCheckPrompt("test");
     expect(prompt).toContain("visual QA assistant");
@@ -142,6 +191,51 @@ describe("buildComparePrompt", () => {
   });
 });
 
+describe("buildCheckPrompt output order", () => {
+  // The overall verdict used to come first. A model that had already written
+  // `"pass": true` then passed a false statement to keep the result consistent.
+  const contexts = [
+    ["an image", undefined],
+    ["sampled frames", { kind: "video" as const, frameTimestamps: [0.5], durationSeconds: 1 }],
+    ["native video", { kind: "native-video" as const, durationSeconds: 15 }],
+  ] as const;
+
+  /** Top-level keys of the JSON example the prompt shows, in the order it shows them. */
+  function exampleKeys(prompt: string): string[] {
+    const start = prompt.indexOf("{", prompt.indexOf("Example for a"));
+    const end = prompt.indexOf("\n}\n", start) + 2;
+    return Object.keys(JSON.parse(prompt.slice(start, end)) as Record<string, unknown>);
+  }
+
+  it.each(contexts)("asks for the statements before the overall verdict for %s", (_l, media) => {
+    const prompt = buildCheckPrompt("A toast appears", media ? { media } : undefined);
+    const positions = [
+      '\n  "statements": [',
+      '\n  "issues": [...]',
+      '\n  "reasoning": string',
+      '\n  "pass": boolean',
+    ].map((key) => prompt.indexOf(key));
+    expect(positions.every((position) => position > -1)).toBe(true);
+    expect(positions).toEqual([...positions].sort((a, b) => a - b));
+    expect(prompt).toContain("with the keys in this order");
+  });
+
+  it.each(contexts)("shows an example in the same order for %s", (_l, media) => {
+    const prompt = buildCheckPrompt("A toast appears", media ? { media } : undefined);
+    expect(exampleKeys(prompt)).toEqual(["statements", "issues", "reasoning", "pass"]);
+  });
+
+  it.each(contexts)("derives the overall verdict as the last step for %s", (_l, media) => {
+    const prompt = buildCheckPrompt("A toast appears", media ? { media } : undefined);
+    const issues = prompt.indexOf('Include "issues" only for statements that failed');
+    const summary = prompt.indexOf('Write "reasoning" as a brief overall summary');
+    const overall = prompt.indexOf('Last, set "pass" to true ONLY if every statement passed');
+    expect(issues).toBeGreaterThan(-1);
+    expect(summary).toBeGreaterThan(issues);
+    expect(overall).toBeGreaterThan(summary);
+  });
+});
+
 describe("buildCheckPrompt with video media context", () => {
   const videoContext = {
     kind: "video" as const,
@@ -220,6 +314,26 @@ describe("buildCheckPrompt with native video media context", () => {
     expect(prompt).toContain('"timestampSeconds"');
     expect(prompt).not.toContain("ANY frame of the timeline");
     expect(prompt).not.toContain("at the 3.5s frame");
+  });
+
+  it.each([
+    ["sampled frames", { kind: "video" as const, frameTimestamps: [0.5], durationSeconds: 1 }],
+    ["native video", nativeContext],
+  ])("defines a statement's verdict as whether it is true as written for %s", (_label, media) => {
+    const prompt = buildCheckPrompt("A toast appears", { media });
+    expect(prompt).toContain(
+      `A statement's "pass" says whether the statement, as written, is true of what is shown`,
+    );
+    expect(prompt).toContain(
+      "Do not turn a statement into a negative check or guess at what its author intended",
+    );
+    expect(prompt).toContain(
+      '"pass": boolean,      // true if the statement, as written, is true at any point in the timeline; false if it is not',
+    );
+    expect(prompt).not.toContain("// whether this statement is true");
+    // The any-point rule still follows, and the steps stay numbered in order.
+    expect(prompt).toMatch(/\n3\. A statement passes if it is true at ANY (frame|moment)/);
+    expect(prompt).toContain('7. Last, set "pass" to true ONLY if every statement passed');
   });
 
   it("keeps the frame wording for the sampled-frames context", () => {

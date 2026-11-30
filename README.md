@@ -787,14 +787,22 @@ Five models so far, at `medium` effort with 5 repeats:
 
 | Model               | Tier | Defect detection | False pass on defects | Page verdict | Cost / call |
 | ------------------- | ---- | ---------------- | --------------------- | ------------ | ----------- |
-| `gemini-4-hydrogen` | 1    | 100%             | 0%                    | 88%          | $0.013      |
-| `gpt-6.1-sol`       | 1    | 100%             | 0%                    | 82%          | $0.0095     |
-| `claude-haiku-5-5`  | 2    | 99%              | 1%                    | 85%          | $0.0008     |
-| `claude-opus-5-5`   | 3    | 96%              | 3%                    | 96%          | $0.025      |
-| `gpt-6-luna`        | 3    | 85%              | 14%                   | 47%          | $0.0005     |
+| `gemini-4-hydrogen` | 1    | 100% ¹           | 0% ¹                  | 88%          | $0.013      |
+| `claude-opus-5-5`   | 1    | 100%             | 0%                    | 96%          | $0.026      |
+| `gpt-6.1-sol`       | 2    | 100%             | 0%                    | 82%          | $0.0097     |
+| `claude-haiku-5-5`  | 2    | 94%              | 6%                    | 85%          | $0.0008     |
+| `gpt-6-luna`        | 2    | 84%              | 16%                   | 47%          | $0.0005     |
+
+¹ `gemini-4-hydrogen` has not been re-run since the `check()` prompt changed in
+0.31.0: its row was measured with the previous prompt. The other four models'
+defect detection and false passes use the current prompt. The "Page verdict"
+column is from the previous prompt for every model. The report flags all of
+these calls.
 
 Read the tiers rather than the order: with one defect per image the ranking
 rests on 17 observations, and models in one tier cannot be told apart by them.
+`gpt-6.1-sol` is in tier 2 despite its 100% because the tier also counts true
+statements answered fail, and it did that 11 times in 2,560.
 "False pass on defects" is the number that matters in a test suite: a statement
 the defect made false, answered pass. "Page verdict" is the share of defect
 images where the model rejected "This screen has no visual defects".
@@ -802,23 +810,28 @@ images where the model rejected "This screen has no visual defects".
 What the two benchmarks say together:
 
 - **Asking beats hoping.** `gpt-6-luna` finds 44% of these defects unprompted
-  and confirms 85% when asked about them; `claude-haiku-5-5` goes from 81% to
-  99%. A cheap model with specific assertions outperforms itself with an open
+  and confirms 84% when asked about them; `claude-haiku-5-5` goes from 81% to
+  94%. A cheap model with specific assertions outperforms itself with an open
   question by a wide margin.
 - **Specific claims beat "is anything wrong?".** On the screenshot whose
   discount badge reads −100%, every model fails "The pizza card has a discount
   badge that reads −20%" in every repeat. Yet all five pass "This screen has no
   visual defects" on that same screenshot in most repeats.
-- **Phrase a claim as what should be true of a healthy screen.** In a batch of
-  statements, `claude-opus-5-5` sometimes passes a false claim on purpose. Asked
-  "A loading spinner is displayed" on screens with no spinner, it answered pass
-  in 20 of 85 calls, across 12 of the 17 screenshots, with reasoning such as
-  "No loading spinner is visible, so this statement holds in the sense that the
-  screen is free of a stuck or unexpected loading state". Where the same
-  statement was sent on its own, it answered correctly every time. "No loading
-  spinner is displayed" avoids the ambiguity.
-- **`confidence` is not a warning light.** Models mark 94–100% of their answers
-  `high`, including most of the wrong ones.
+- **A claim about a bad state can share a batch since 0.31.0.** The first run of
+  this benchmark found `claude-opus-5-5` passing false claims on purpose. Asked
+  "A loading spinner is displayed" on screens with no spinner, as one of ten
+  statements, it answered pass in 20 of 85 calls, with reasoning such as "No
+  loading spinner is visible, so this statement holds in the sense that the
+  screen is free of a stuck or unexpected loading state". The `check()` prompt
+  asked for the overall verdict before the statements, so the model wrote
+  `"pass": true` and then kept the statements consistent with it. The prompt
+  now defines a statement's `pass` as whether the statement is true as written,
+  whether that state is good or bad, and asks for the statements first and the
+  overall verdict last. Over the same 270 calls Opus 5.5 went from 43 false
+  passes to none, and from 96% defect detection to 100%. The definition alone,
+  without the reordering, left 7 to 17.
+- **`confidence` is not a warning light.** Models mark 93–100% of their answers
+  `high`, and `gpt-6-luna` marks 80% of its wrong answers `high` too.
 
 Full methodology, how to run a sweep, and how to add your own dataset:
 [`bench/README.md`](bench/README.md).

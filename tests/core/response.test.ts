@@ -1,10 +1,12 @@
 import { describe, it, expect } from "vitest";
+import { zodToJsonSchema } from "zod-to-json-schema";
 import {
   AskFramesResponseSchema,
   AskImageResponseSchema,
   AskNativeVideoResponseSchema,
   CheckImageResponseSchema,
   CheckResponseSchema,
+  CheckVideoResponseSchema,
   parseAskResponse,
   parseCheckResponse,
   parseCompareResponse,
@@ -413,6 +415,39 @@ describe("check() response schemas per media kind", () => {
     expect(Object.keys(CheckResponseSchema.shape.statements.element.shape)).toContain(
       "timestampSeconds",
     );
+    expect(Object.keys(CheckVideoResponseSchema.shape.statements.element.shape)).toContain(
+      "timestampSeconds",
+    );
+  });
+
+  // A strict structured-output provider writes keys in the schema's order, so
+  // the schema has to name the order the check prompt asks for: the statements
+  // first and the overall verdict last. Verdict-first made claude-opus-5-5 pass
+  // false statements to stay consistent with a `"pass": true` already written.
+  it.each([
+    ["image", CheckImageResponseSchema],
+    ["video", CheckVideoResponseSchema],
+  ])("%s request schema puts the statements first and the verdict last", (_label, schema) => {
+    const order = ["statements", "issues", "reasoning", "pass"];
+    expect(Object.keys(schema.shape)).toEqual(order);
+    const json = zodToJsonSchema(schema, { target: "openAi" }) as {
+      properties: Record<string, unknown>;
+      required: string[];
+    };
+    expect(Object.keys(json.properties)).toEqual(order);
+    expect([...json.required].sort()).toEqual([...order].sort());
+  });
+
+  it("leaves the key order of a parsed result as it was", () => {
+    const result = parseCheckResponse(
+      JSON.stringify({
+        statements: [{ statement: "s", pass: true, reasoning: "r", confidence: "high" }],
+        issues: [],
+        reasoning: "ok",
+        pass: true,
+      }),
+    );
+    expect(Object.keys(result)).toEqual(["pass", "reasoning", "issues", "statements"]);
   });
 });
 

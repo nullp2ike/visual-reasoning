@@ -61,7 +61,7 @@ import {
   AskImageResponseSchema,
   AskNativeVideoResponseSchema,
   CheckImageResponseSchema,
-  CheckResponseSchema,
+  CheckVideoResponseSchema,
   CompareResponseSchema,
   parseAskResponse,
   parseCheckResponse,
@@ -293,8 +293,8 @@ function createDriver(provider: ProviderName, config: ProviderConfig): ProviderD
 const checkSchemaOptions = toSchemaOptions(CheckImageResponseSchema);
 const checkSchemaOptionsByMedia = {
   image: checkSchemaOptions,
-  video: toSchemaOptions(CheckResponseSchema),
-  "native-video": toSchemaOptions(CheckResponseSchema),
+  video: toSchemaOptions(CheckVideoResponseSchema),
+  "native-video": toSchemaOptions(CheckVideoResponseSchema),
 } as const satisfies Record<MediaContext["kind"], SendMessageOptions>;
 const askSchemaOptionsByMedia = {
   image: toSchemaOptions(AskImageResponseSchema),
