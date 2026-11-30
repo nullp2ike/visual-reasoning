@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { readFile, rm, writeFile } from "node:fs/promises";
+import { mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import sharp from "sharp";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -133,6 +133,89 @@ describe("resolveVideoToPath", () => {
       VisualAIVideoError,
     );
   });
+
+  describe("temporary folder for in-memory video", () => {
+    let scratch: string;
+    const savedEnv = process.env.VISUAL_AI_TEMP_DIR;
+
+    beforeEach(async () => {
+      scratch = await mkdtemp(join(tmpdir(), "visual-ai-test-"));
+      delete process.env.VISUAL_AI_TEMP_DIR;
+    });
+
+    afterEach(async () => {
+      if (savedEnv === undefined) delete process.env.VISUAL_AI_TEMP_DIR;
+      else process.env.VISUAL_AI_TEMP_DIR = savedEnv;
+      await rm(scratch, { recursive: true, force: true });
+    });
+
+    it("stages the copy inside tempDir and removes it on cleanup", async () => {
+      const data = await readFile(SMALL_WEBM);
+      const result = await resolveVideoToPath(data, { tempDir: scratch });
+      expect(result.path.startsWith(scratch)).toBe(true);
+      expect((await readFile(result.path)).length).toBe(data.length);
+      await result.cleanup();
+      expect(await readdir(scratch)).toEqual([]);
+    });
+
+    it("uses VISUAL_AI_TEMP_DIR when no tempDir is passed", async () => {
+      process.env.VISUAL_AI_TEMP_DIR = scratch;
+      const result = await resolveVideoToPath(await readFile(SMALL_WEBM));
+      try {
+        expect(result.path.startsWith(scratch)).toBe(true);
+      } finally {
+        await result.cleanup();
+      }
+    });
+
+    it("prefers tempDir over VISUAL_AI_TEMP_DIR", async () => {
+      process.env.VISUAL_AI_TEMP_DIR = join(scratch, "from-env");
+      const fromOption = join(scratch, "from-option");
+      const result = await resolveVideoToPath(await readFile(SMALL_WEBM), {
+        tempDir: fromOption,
+      });
+      try {
+        expect(result.path.startsWith(fromOption)).toBe(true);
+      } finally {
+        await result.cleanup();
+      }
+    });
+
+    it("creates a configured tempDir that does not exist yet", async () => {
+      const nested = join(scratch, "a", "b");
+      const result = await resolveVideoToPath(await readFile(SMALL_WEBM), { tempDir: nested });
+      try {
+        expect(result.path.startsWith(nested)).toBe(true);
+      } finally {
+        await result.cleanup();
+      }
+    });
+
+    it("throws VisualAIVideoError naming the folder when it cannot be written", async () => {
+      // A folder cannot be created under a regular file, on any platform.
+      const file = join(scratch, "not-a-dir");
+      await writeFile(file, "x");
+      const blocked = join(file, "sub");
+      const attempt = resolveVideoToPath(await readFile(SMALL_WEBM), { tempDir: blocked });
+      await expect(attempt).rejects.toThrow(VisualAIVideoError);
+      await expect(
+        resolveVideoToPath(await readFile(SMALL_WEBM), { tempDir: blocked }),
+      ).rejects.toThrow(/not-a-dir.*VISUAL_AI_TEMP_DIR/s);
+    });
+
+    it("rejects an empty tempDir", async () => {
+      await expect(
+        resolveVideoToPath(await readFile(SMALL_WEBM), { tempDir: "  " }),
+      ).rejects.toThrow(VisualAIVideoError);
+    });
+
+    it("never touches a temporary folder for a file path input", async () => {
+      const file = join(scratch, "not-a-dir");
+      await writeFile(file, "x");
+      const result = await resolveVideoToPath(SMALL_MP4, { tempDir: join(file, "sub") });
+      expect(result.path).toBe(SMALL_MP4);
+    });
+  });
 });
 
 describe("probeDurationSeconds", () => {
@@ -225,6 +308,33 @@ describe("extractFrames", () => {
         }
       },
     );
+  });
+
+  describe("without a writable temporary folder", () => {
+    const savedTmp = process.env.TMPDIR;
+    let scratch: string;
+
+    beforeEach(async () => {
+      scratch = await mkdtemp(join(tmpdir(), "visual-ai-test-"));
+      // The OS temp folder resolves under a regular file, so nothing can be created in it.
+      await writeFile(join(scratch, "not-a-dir"), "x");
+      process.env.TMPDIR = join(scratch, "not-a-dir", "tmp");
+    });
+
+    afterEach(async () => {
+      if (savedTmp === undefined) delete process.env.TMPDIR;
+      else process.env.TMPDIR = savedTmp;
+      await rm(scratch, { recursive: true, force: true });
+    });
+
+    it("samples a file path input without writing anything to disk", async () => {
+      expect(tmpdir()).toBe(join(scratch, "not-a-dir", "tmp"));
+      const { frames } = await extractFrames(TIME_ENCODED_MP4, { fps: 1, maxFrames: 10 });
+      expect(frames).toHaveLength(10);
+      expect(frames.map((f) => f.timestampSeconds)).toEqual([
+        0.5, 1.5, 2.5, 3.5, 4.5, 5.5, 6.5, 7.5, 8.5, 9.5,
+      ]);
+    });
   });
 
   it("keeps the requested fps when the clip fits within maxFrames", async () => {

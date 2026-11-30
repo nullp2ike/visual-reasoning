@@ -192,7 +192,9 @@ export async function normalizeNativeVideo(
   videoOptions?: VideoSamplingOptions,
 ): Promise<NormalizedMedia> {
   const { fps, maxDurationSeconds } = resolveVideoSamplingOptions(videoOptions);
-  const { path, mimeType, cleanup } = await resolveVideoToPath(input);
+  const { path, mimeType, cleanup } = await resolveVideoToPath(input, {
+    tempDir: videoOptions?.tempDir,
+  });
   try {
     const durationSeconds = await probeDurationSeconds(path);
     assertDurationWithinLimit(durationSeconds, maxDurationSeconds);
@@ -230,7 +232,7 @@ export async function normalizeMedia(
     }
     // Validate before touching the filesystem or ffmpeg so a bad option fails fast.
     resolveDedupeOptions(videoOptions?.dedupe);
-    const { path, cleanup } = await resolveVideoToPath(input);
+    const { path, cleanup } = await resolveVideoToPath(input, { tempDir: videoOptions?.tempDir });
     try {
       const { frames: sampled, durationSeconds } = await extractFrames(
         path,

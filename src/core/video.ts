@@ -1,9 +1,11 @@
-import { mkdtemp, readFile, readdir, rm, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { extname, join } from "node:path";
+import { Writable } from "node:stream";
 import { VisualAIVideoError } from "../errors.js";
 import type { Frame, SupportedVideoMimeType, VideoSamplingOptions } from "../types.js";
 import { decodeBase64, isDataUrl, isFilePath, parseDataUrl } from "./input-detect.js";
+import { splitJpegStream } from "./jpeg-stream.js";
 
 const FRAME_MAX_DIMENSION = 1568;
 /** Default frame-sampling rate, shared by video sampling and pre-sampled frame inputs. */
@@ -14,6 +16,14 @@ const DEFAULT_MAX_DURATION_SECONDS = 10;
 export const MAX_FRAMES_HARD_CAP = 60;
 const FFPROBE_TIMEOUT_MS = 15_000;
 const FFMPEG_RUN_TIMEOUT_MS = 60_000;
+/** Folder for the temporary copy of an in-memory video; overridden by `video.tempDir`. */
+export const TEMP_DIR_ENV = "VISUAL_AI_TEMP_DIR";
+
+/** Where an in-memory video input is staged before ffmpeg reads it. */
+export interface VideoStagingOptions {
+  /** Takes precedence over `VISUAL_AI_TEMP_DIR`; both fall back to `os.tmpdir()`. */
+  readonly tempDir?: string;
+}
 
 const VIDEO_EXTENSIONS: Record<string, SupportedVideoMimeType> = {
   ".mp4": "video/mp4",
@@ -68,9 +78,15 @@ export function detectVideoMimeType(data: Buffer): SupportedVideoMimeType | null
  * Resolves a video `MediaInput` to an on-disk path that ffmpeg can read.
  * Accepts file paths, data URLs, base64 strings, Buffer, and Uint8Array.
  * URLs are not supported for video inputs — fetch the bytes yourself first.
+ *
+ * A file path is returned as is. Any other input is written to a temporary
+ * file, because MP4 files often keep their index at the end and ffmpeg can
+ * only reach it by seeking, which a pipe does not allow. The folder is
+ * `staging.tempDir`, else `VISUAL_AI_TEMP_DIR`, else `os.tmpdir()`.
  */
 export async function resolveVideoToPath(
   input: Buffer | Uint8Array | string,
+  staging: VideoStagingOptions = {},
 ): Promise<{ path: string; mimeType: SupportedVideoMimeType; cleanup: () => Promise<void> }> {
   if (Buffer.isBuffer(input) || input instanceof Uint8Array) {
     const buf = Buffer.isBuffer(input) ? input : Buffer.from(input);
@@ -78,7 +94,7 @@ export async function resolveVideoToPath(
     if (!mimeType) {
       throw new VisualAIVideoError("Unable to detect video format from buffer contents");
     }
-    return writeBufferToTemp(buf, mimeType);
+    return writeBufferToTemp(buf, mimeType, staging);
   }
 
   if (typeof input !== "string") {
@@ -101,7 +117,7 @@ export async function resolveVideoToPath(
     } catch {
       throw new VisualAIVideoError("Invalid base64 payload in data URL");
     }
-    return writeBufferToTemp(buf, parsed.mimeType);
+    return writeBufferToTemp(buf, parsed.mimeType, staging);
   }
 
   if (isFilePath(input)) {
@@ -131,36 +147,61 @@ export async function resolveVideoToPath(
         `Expected a file path, data URL, or base64-encoded video string.`,
     );
   }
-  return writeBufferToTemp(buf, mimeType);
+  return writeBufferToTemp(buf, mimeType, staging);
+}
+
+/** Resolves the staging folder and validates an explicitly configured one. */
+function resolveTempDir(staging: VideoStagingOptions): { dir: string; configured: boolean } {
+  if (staging.tempDir !== undefined) {
+    if (typeof staging.tempDir !== "string" || staging.tempDir.trim() === "") {
+      throw new VisualAIVideoError("Invalid video.tempDir: expected a non-empty folder path.");
+    }
+    return { dir: staging.tempDir, configured: true };
+  }
+  const fromEnv = process.env[TEMP_DIR_ENV]?.trim();
+  if (fromEnv) return { dir: fromEnv, configured: true };
+  return { dir: tmpdir(), configured: false };
 }
 
 async function writeBufferToTemp(
   data: Buffer,
   mimeType: SupportedVideoMimeType,
+  staging: VideoStagingOptions,
 ): Promise<{ path: string; mimeType: SupportedVideoMimeType; cleanup: () => Promise<void> }> {
-  const dir = await mkdtemp(join(tmpdir(), "visual-ai-video-"));
+  const { dir: baseDir, configured } = resolveTempDir(staging);
+  let dir: string | undefined;
   try {
-    const ext = extensionFor(mimeType);
-    const path = join(dir, `input${ext}`);
+    // A folder the caller chose may not exist yet; the OS temp folder always should.
+    if (configured) await mkdir(baseDir, { recursive: true });
+    dir = await mkdtemp(join(baseDir, "visual-ai-video-"));
+    const path = join(dir, `input${extensionFor(mimeType)}`);
     await writeFile(path, data);
+    const stagedDir = dir;
     return {
       path,
       mimeType,
       cleanup: async () => {
         try {
-          await rm(dir, { recursive: true, force: true });
+          await rm(stagedDir, { recursive: true, force: true });
         } catch {
           // Best-effort cleanup; never mask the caller's flow.
         }
       },
     };
   } catch (err) {
-    try {
-      await rm(dir, { recursive: true, force: true });
-    } catch {
-      // Best-effort cleanup of the partially-staged dir.
+    if (dir !== undefined) {
+      try {
+        await rm(dir, { recursive: true, force: true });
+      } catch {
+        // Best-effort cleanup of the partially-staged dir.
+      }
     }
-    throw err;
+    throw new VisualAIVideoError(
+      `Could not write a temporary copy of the video to "${baseDir}": ` +
+        `${err instanceof Error ? err.message : String(err)}. ` +
+        `Set video.tempDir or ${TEMP_DIR_ENV} to a writable folder, or pass the video as a file path, ` +
+        `which needs no temporary copy.`,
+    );
   }
 }
 
@@ -185,7 +226,7 @@ interface FfprobeData {
 
 interface FfmpegCommand {
   outputOptions(options: string[]): FfmpegCommand;
-  output(target: string): FfmpegCommand;
+  output(target: string | Writable): FfmpegCommand;
   on(event: "end", listener: () => void): FfmpegCommand;
   on(event: "error", listener: (err: Error) => void): FfmpegCommand;
   run(): void;
@@ -388,86 +429,120 @@ export async function extractFrames(
   // of only its opening seconds.
   const sampleFps = durationSeconds > 0 ? Math.min(fps, maxFrames / durationSeconds) : fps;
 
-  const outputDir = await mkdtemp(join(tmpdir(), "visual-ai-frames-"));
-  try {
-    // Constrain the longer edge to maxDimension for both portrait and landscape inputs.
-    const filter =
-      `fps=${sampleFps},` +
-      `scale='if(gt(iw,ih),min(${maxDimension},iw),-2)':` +
-      `'if(gt(iw,ih),-2,min(${maxDimension},ih))':flags=area`;
-    await new Promise<void>((resolve, reject) => {
-      let settled = false;
-      const cmd = ffmpeg(videoPath);
-      const finish = (fn: () => void): void => {
-        if (settled) return;
-        settled = true;
-        clearTimeout(timer);
-        fn();
-      };
-      const timer = setTimeout(() => {
-        try {
-          cmd.kill("SIGKILL");
-        } catch {
-          // Killing may fail if the child already exited; that's fine.
-        }
-        finish(() => {
-          reject(
-            new VisualAIVideoError(
-              `ffmpeg frame extraction timed out after ${FFMPEG_RUN_TIMEOUT_MS}ms`,
-            ),
-          );
-        });
-      }, FFMPEG_RUN_TIMEOUT_MS);
-      cmd
-        .outputOptions(["-vf", filter, "-vframes", String(maxFrames), "-q:v", "3"])
-        .output(join(outputDir, "frame-%04d.jpg"))
-        .on("end", () => {
-          finish(() => {
-            resolve();
-          });
-        })
-        .on("error", (err: Error) => {
-          finish(() => {
-            reject(new VisualAIVideoError(`ffmpeg frame extraction failed: ${err.message}`));
-          });
-        })
-        .run();
-    });
+  // Constrain the longer edge to maxDimension for both portrait and landscape inputs.
+  const filter =
+    `fps=${sampleFps},` +
+    `scale='if(gt(iw,ih),min(${maxDimension},iw),-2)':` +
+    `'if(gt(iw,ih),-2,min(${maxDimension},ih))':flags=area`;
+  // Frames are streamed from ffmpeg's stdout as back-to-back JPEGs, so sampling
+  // never needs a writable temporary folder.
+  const stream = await runFfmpegToBuffer(ffmpeg, videoPath, [
+    "-vf",
+    filter,
+    "-frames:v",
+    String(maxFrames),
+    "-f",
+    "image2pipe",
+    "-c:v",
+    "mjpeg",
+    "-q:v",
+    "3",
+  ]);
+  const images = splitJpegStream(stream);
 
-    const files = (await readdir(outputDir)).filter((name) => name.endsWith(".jpg")).sort();
-
-    if (files.length === 0) {
-      throw new VisualAIVideoError(
-        "No frames could be extracted from the video. The source may be corrupt or empty.",
-      );
-    }
-
-    const frames: Frame[] = await Promise.all(
-      files.map(async (name, index): Promise<Frame> => {
-        const data = await readFile(join(outputDir, name));
-        const timestampSeconds = Math.min(durationSeconds, (index + 0.5) / sampleFps);
-        let cachedBase64: string | undefined;
-        return {
-          data,
-          mimeType: "image/jpeg",
-          get base64(): string {
-            if (cachedBase64 === undefined) {
-              cachedBase64 = data.toString("base64");
-            }
-            return cachedBase64;
-          },
-          timestampSeconds,
-          index,
-        };
-      }),
+  if (images.length === 0) {
+    throw new VisualAIVideoError(
+      "No frames could be extracted from the video. The source may be corrupt or empty.",
     );
-
-    return { frames, durationSeconds };
-  } finally {
-    try {
-      await rm(outputDir, { recursive: true, force: true });
-    } catch {
-      // Best-effort cleanup; never mask the original control flow.
-    }
   }
+
+  const frames = images.map((data, index): Frame => {
+    const timestampSeconds = Math.min(durationSeconds, (index + 0.5) / sampleFps);
+    let cachedBase64: string | undefined;
+    return {
+      data,
+      mimeType: "image/jpeg",
+      get base64(): string {
+        if (cachedBase64 === undefined) {
+          cachedBase64 = data.toString("base64");
+        }
+        return cachedBase64;
+      },
+      timestampSeconds,
+      index,
+    };
+  });
+
+  return { frames, durationSeconds };
+}
+
+/**
+ * Runs ffmpeg with its output on stdout and resolves with every byte written.
+ * Waits for both the process to exit successfully and the sink to finish, so
+ * no trailing data is lost. The sink never emits "close": fluent-ffmpeg treats
+ * a closed output stream as an error unless ffmpeg exits within 20 ms of it.
+ */
+async function runFfmpegToBuffer(
+  ffmpeg: FfmpegFactory,
+  videoPath: string,
+  outputOptions: string[],
+): Promise<Buffer> {
+  const chunks: Buffer[] = [];
+  const sink = new Writable({
+    emitClose: false,
+    write(chunk: Buffer, _encoding, callback): void {
+      chunks.push(chunk);
+      callback();
+    },
+  });
+  const sinkFinished = new Promise<void>((resolve) => {
+    sink.on("finish", () => {
+      resolve();
+    });
+  });
+
+  await new Promise<void>((resolve, reject) => {
+    let settled = false;
+    const cmd = ffmpeg(videoPath);
+    const finish = (fn: () => void): void => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      fn();
+    };
+    const timer = setTimeout(() => {
+      try {
+        cmd.kill("SIGKILL");
+      } catch {
+        // Killing may fail if the child already exited; that's fine.
+      }
+      finish(() => {
+        reject(
+          new VisualAIVideoError(
+            `ffmpeg frame extraction timed out after ${FFMPEG_RUN_TIMEOUT_MS}ms`,
+          ),
+        );
+      });
+    }, FFMPEG_RUN_TIMEOUT_MS);
+    cmd
+      .outputOptions(outputOptions)
+      .output(sink)
+      .on("end", () => {
+        // The process has exited; its stdout is ending, so the sink finishes shortly.
+        sinkFinished.then(
+          () => {
+            finish(resolve);
+          },
+          () => undefined,
+        );
+      })
+      .on("error", (err: Error) => {
+        finish(() => {
+          reject(new VisualAIVideoError(`ffmpeg frame extraction failed: ${err.message}`));
+        });
+      })
+      .run();
+  });
+
+  return Buffer.concat(chunks);
 }

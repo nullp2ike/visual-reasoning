@@ -472,6 +472,14 @@ export interface VideoSamplingOptions {
    * How the video reaches the model. Default `"auto"`. See `VideoDeliveryMode`.
    */
   mode?: VideoDeliveryMode;
+  /**
+   * Folder for the temporary copy of a video passed as a `Buffer`, base64 or
+   * data URL, which ffmpeg has to read from a file. Created if missing and
+   * removed after the call. Falls back to `VISUAL_AI_TEMP_DIR`, then the OS
+   * temp folder. A video passed as a file path never needs one, and frames are
+   * streamed from ffmpeg without touching disk.
+   */
+  tempDir?: string;
 }
 
 /**

@@ -4,6 +4,21 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.32.0] - Unreleased
+
+### Added
+
+- **`video.tempDir` and `VISUAL_AI_TEMP_DIR` choose where an in-memory video is staged.** ffmpeg has to read a video passed as a `Buffer`, base64 or data URL from a file, so the library copies it to a temporary folder for the duration of the call. That folder was always the OS temp folder; now you can point it somewhere writable. A configured folder is created if it does not exist. A video passed as a file path still needs no copy.
+
+### Fixed
+
+- **Video frame sampling no longer needs a writable temporary folder.** Sampled frames used to be written to a `visual-ai-frames-*` folder under the OS temp folder and read back, so sampling failed wherever that folder could not be written, even for a video passed as a file path. Frames are now streamed straight from ffmpeg in memory. The frames and their timestamps are unchanged.
+- **A temporary folder that cannot be written now throws `VisualAIVideoError`.** It used to surface as a raw Node `ENOENT` or `EACCES` error. The message names the folder and says how to change it.
+
+### Notes for upgraders
+
+- No breaking changes. `VideoSamplingOptions.tempDir` is a new optional field.
+
 ## [0.31.0] - 2026-11-30
 
 ### Added

@@ -1,7 +1,9 @@
-import { describe, expect, it } from "vitest";
-import { readFile } from "node:fs/promises";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { isVideoInput, normalizeMedia } from "../../src/core/media.js";
+import { VisualAIVideoError } from "../../src/errors.js";
 
 const FIXTURES_DIR = join(import.meta.dirname, "../fixtures");
 
@@ -163,5 +165,40 @@ describe("normalizeMedia with native video delivery", () => {
     expect(image.kind).toBe("image");
     const frames = await normalizeMedia({ frames: [png] }, undefined, undefined, true);
     expect(frames.kind).toBe("video");
+  });
+});
+
+describe("normalizeMedia with video.tempDir", () => {
+  let scratch: string;
+
+  beforeEach(async () => {
+    scratch = await mkdtemp(join(tmpdir(), "visual-ai-test-"));
+  });
+
+  afterEach(async () => {
+    await rm(scratch, { recursive: true, force: true });
+  });
+
+  async function blockedDir(): Promise<string> {
+    await writeFile(join(scratch, "not-a-dir"), "x");
+    return join(scratch, "not-a-dir", "sub");
+  }
+
+  it("stages in-memory video in tempDir and cleans it up after sampling", async () => {
+    const bytes = await readFile(join(FIXTURES_DIR, "small.webm"));
+    const result = await normalizeMedia(bytes, { tempDir: scratch });
+    expect(result.kind).toBe("video");
+    expect(await readdir(scratch)).toEqual([]);
+  });
+
+  it.each([
+    ["frame sampling", false],
+    ["native delivery", true],
+  ])("passes tempDir through on %s", async (_path, native) => {
+    const bytes = await readFile(join(FIXTURES_DIR, "small.mp4"));
+    const tempDir = await blockedDir();
+    await expect(normalizeMedia(bytes, { tempDir }, undefined, native)).rejects.toThrow(
+      VisualAIVideoError,
+    );
   });
 });
