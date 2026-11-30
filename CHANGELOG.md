@@ -4,7 +4,7 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [0.31.0] - Unreleased
+## [0.31.0] - 2026-11-30
 
 ### Added
 
@@ -17,6 +17,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   - These numbers mix two `check()` prompts, and the report flags which calls are which. The batched statements of `claude-opus-5-5`, `claude-haiku-5-5`, `gpt-6.1-sol` and `gpt-6-luna` were run with this release's prompt (see Fixed). `gemini-4-hydrogen` was not re-run, so its row is from the previous prompt, as are every model's whole-page and one-statement-per-call tracks.
   - Asked directly, models confirm far more than they find unprompted: `gpt-6-luna` scores 44% recall on discovery and 84% detection here, `claude-haiku-5-5` 81% and 94%.
   - The whole-page claim is much weaker than specific ones. On the screenshot whose discount badge reads −100%, every model fails "The pizza card has a discount badge that reads −20%" in every repeat, yet all five pass "This screen has no visual defects" on it in most repeats.
+- **A runnable Playwright example** in [`examples/playwright-demo`](examples/playwright-demo): a small static shop whose visual bugs are switched on from the URL (`?bugs=overlap,nan-price`), and a test suite that uses every library function to catch them, including `check()` on a recorded video and on a burst of pre-sampled frames. Tests on the clean page pass, and tests titled "BUG: ..." fail on purpose with the library's error naming the defect. It is not part of the npm package.
 
 ### Changed
 
