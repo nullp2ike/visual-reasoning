@@ -443,10 +443,15 @@ export interface NormalizedImage {
  * sampling strategy: 1 fps, capped at 10 frames, max duration 10 s.
  */
 export interface VideoSamplingOptions {
-  /** Sampling rate in frames per second. Default `1`. */
+  /**
+   * Sampling rate in frames per second. Default `1`. When `fps × duration`
+   * exceeds `maxFrames`, frame sampling lowers the rate to `maxFrames / duration`
+   * so the frames span the whole clip.
+   */
   fps?: number;
   /**
    * Maximum number of frames extracted regardless of duration. Default `10`.
+   * Frames are spread across the whole clip rather than truncated at the start.
    * Hard-capped at `60` to keep memory bounded; values above the cap throw
    * `VisualAIVideoError`.
    */

@@ -383,12 +383,16 @@ export async function extractFrames(
   const ffmpeg = await loadFfmpegFactory();
   const durationSeconds = await probeDurationSeconds(videoPath);
   assertDurationWithinLimit(durationSeconds, maxDurationSeconds);
+  // Sampling at `fps` would yield ceil(duration × fps) frames. When that exceeds
+  // maxFrames, lower the rate so the capped frames span the whole clip instead
+  // of only its opening seconds.
+  const sampleFps = durationSeconds > 0 ? Math.min(fps, maxFrames / durationSeconds) : fps;
 
   const outputDir = await mkdtemp(join(tmpdir(), "visual-ai-frames-"));
   try {
     // Constrain the longer edge to maxDimension for both portrait and landscape inputs.
     const filter =
-      `fps=${fps},` +
+      `fps=${sampleFps},` +
       `scale='if(gt(iw,ih),min(${maxDimension},iw),-2)':` +
       `'if(gt(iw,ih),-2,min(${maxDimension},ih))':flags=area`;
     await new Promise<void>((resolve, reject) => {
@@ -441,7 +445,7 @@ export async function extractFrames(
     const frames: Frame[] = await Promise.all(
       files.map(async (name, index): Promise<Frame> => {
         const data = await readFile(join(outputDir, name));
-        const timestampSeconds = Math.min(durationSeconds, (index + 0.5) / fps);
+        const timestampSeconds = Math.min(durationSeconds, (index + 0.5) / sampleFps);
         let cachedBase64: string | undefined;
         return {
           data,
