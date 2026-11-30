@@ -10,28 +10,43 @@ Each issue must have:
 - "suggestion": how to fix or improve it
 `;
 
+/**
+ * What a statement's verdict means. Without it a model can read "pass" as
+ * "nothing is wrong here" and pass a false statement whose truth would have
+ * been a defect ("A loading spinner is displayed", on a screen with none).
+ */
+const STATEMENT_VERDICT_RULE = `A statement's "pass" says whether the statement, as written, is true of what is shown, not whether the state it describes is good or bad: "An error message is displayed" passes when an error message is displayed and fails when none is. Do not turn a statement into a negative check or guess at what its author intended`;
+
+/**
+ * The overall "pass" comes last on purpose. Providers that take no response
+ * schema write the keys in the order shown here, and a model that had already
+ * written `"pass": true` passed a false statement further down to keep the
+ * result consistent (claude-opus-5-5: 43 false passes in 270 calls with the
+ * verdict first, 0 with it last).
+ */
 const CHECK_OUTPUT_SCHEMA_IMAGE = `IMPORTANT: Follow this evaluation order:
 1. First, evaluate EACH statement independently and populate the "statements" array
-2. Then, set "pass" to true ONLY if every statement passed (logical AND of all statement results)
-3. Write "reasoning" as a brief overall summary of the evaluation
-4. Include "issues" only for statements that failed
+2. ${STATEMENT_VERDICT_RULE}
+3. Include "issues" only for statements that failed
+4. Write "reasoning" as a brief overall summary of the evaluation
+5. Last, set "pass" to true ONLY if every statement passed (logical AND of all statement results)
 
-Respond with a JSON object matching this exact structure:
+Respond with a JSON object matching this exact structure, with the keys in this order:
 {
-  "pass": boolean,          // true ONLY if ALL statements passed — derive from statements array
-  "reasoning": string,      // brief overall summary of the evaluation
-  "issues": [...],          // one issue per failing statement (empty if all pass)
-  "statements": [           // one entry per statement, in order — evaluate these FIRST
+  "statements": [           // one entry per statement, in order — write these FIRST
     {
       "statement": string,  // the original statement text
-      "pass": boolean,      // whether this statement is true
+      "pass": boolean,      // true if the statement, as written, is true of what is shown; false if it is not
       "reasoning": string,  // explanation for this statement
       "confidence": "high" | "medium" | "low"
         // high = clearly visible/absent with no ambiguity
         // medium = present but partially obscured, small, or borderline
         // low = cannot determine with certainty from the screenshot
     }
-  ]
+  ],
+  "issues": [...],          // one issue per failing statement (empty if all pass)
+  "reasoning": string,      // brief overall summary of the evaluation
+  "pass": boolean           // true ONLY if ALL statements passed — derive from the statements array, write it LAST
 }
 ${ISSUE_SCHEMA_INSTRUCTIONS}
 
@@ -39,15 +54,15 @@ Only include issues for statements that fail. If all statements pass, issues sho
 
 Example for a failing check:
 {
-  "pass": false,
-  "reasoning": "The submit button is not visible on the page.",
-  "issues": [
-    { "priority": "major", "category": "missing-element", "description": "Submit button is not visible on the page", "suggestion": "Verify the submit button component is rendered and not hidden by CSS" }
-  ],
   "statements": [
     { "statement": "The page header is visible", "pass": true, "reasoning": "Header with logo is clearly visible at the top", "confidence": "high" },
     { "statement": "The submit button is visible", "pass": false, "reasoning": "No submit button found in the visible area of the page", "confidence": "high" }
-  ]
+  ],
+  "issues": [
+    { "priority": "major", "category": "missing-element", "description": "Submit button is not visible on the page", "suggestion": "Verify the submit button component is rendered and not hidden by CSS" }
+  ],
+  "reasoning": "The submit button is not visible on the page.",
+  "pass": false
 }
 ${JSON_INSTRUCTIONS}`;
 
@@ -65,28 +80,29 @@ function buildCheckOutputSchemaVideo(unit: "frame" | "moment"): string {
   const exampleWhere = unit === "frame" ? "at the 3.5s frame" : "at 3.5s";
   return `IMPORTANT: Follow this evaluation order:
 1. First, evaluate EACH statement independently across the entire timeline and populate the "statements" array
-2. A statement passes if it is true at ${anyPoint}, unless the wording explicitly says otherwise (e.g. "throughout", "at all times")
-3. For each statement that passes, set "timestampSeconds" to ${bestPoint} (or where it first becomes true). Use null when the statement fails or applies across the whole clip.
-4. Then, set "pass" to true ONLY if every statement passed (logical AND of all statement results)
-5. Write "reasoning" as a brief overall summary of the evaluation
-6. Include "issues" only for statements that failed
+2. ${STATEMENT_VERDICT_RULE}
+3. A statement passes if it is true at ${anyPoint}, unless the wording explicitly says otherwise (e.g. "throughout", "at all times")
+4. For each statement that passes, set "timestampSeconds" to ${bestPoint} (or where it first becomes true). Use null when the statement fails or applies across the whole clip.
+5. Include "issues" only for statements that failed
+6. Write "reasoning" as a brief overall summary of the evaluation
+7. Last, set "pass" to true ONLY if every statement passed (logical AND of all statement results)
 
-Respond with a JSON object matching this exact structure:
+Respond with a JSON object matching this exact structure, with the keys in this order:
 {
-  "pass": boolean,          // true ONLY if ALL statements passed — derive from statements array
-  "reasoning": string,      // brief overall summary of the evaluation
-  "issues": [...],          // one issue per failing statement (empty if all pass)
-  "statements": [           // one entry per statement, in order — evaluate these FIRST
+  "statements": [           // one entry per statement, in order — write these FIRST
     {
       "statement": string,  // the original statement text
-      "pass": boolean,      // whether this statement is true at any point in the timeline
+      "pass": boolean,      // true if the statement, as written, is true at any point in the timeline; false if it is not
       "reasoning": string,  // explanation for this statement, ${citing} where relevant
       "confidence": "high" | "medium" | "low",
       "timestampSeconds": number | null
         // seconds from the start of the clip where the statement is most clearly true,
         // or null if it failed / applies across the whole clip
     }
-  ]
+  ],
+  "issues": [...],          // one issue per failing statement (empty if all pass)
+  "reasoning": string,      // brief overall summary of the evaluation
+  "pass": boolean           // true ONLY if ALL statements passed — derive from the statements array, write it LAST
 }
 ${ISSUE_SCHEMA_INSTRUCTIONS}
 
@@ -94,12 +110,12 @@ Only include issues for statements that fail. If all statements pass, issues sho
 
 Example for a passing video check:
 {
-  "pass": true,
-  "reasoning": "The success toast appeared briefly around 3.5s.",
-  "issues": [],
   "statements": [
     { "statement": "A success toast with text 'Saved' appears", "pass": true, "reasoning": "A green toast labeled 'Saved' is visible in the bottom-right ${exampleWhere}", "confidence": "high", "timestampSeconds": 3.5 }
-  ]
+  ],
+  "issues": [],
+  "reasoning": "The success toast appeared briefly around 3.5s.",
+  "pass": true
 }
 ${JSON_INSTRUCTIONS}`;
 }

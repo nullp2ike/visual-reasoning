@@ -16,15 +16,30 @@ function stripCodeFences(text: string): string {
 
 export const CheckResponseSchema = CheckResultSchema.omit({ usage: true });
 /**
+ * What video `check()` requests from strict structured-output providers: the
+ * parse schema's fields with the keys in the order the check prompt asks for,
+ * the statements first and the overall verdict last. Such a provider writes
+ * keys in schema order, and a model that has already written `"pass": true`
+ * tends to pass a false statement further down to stay consistent with it (see
+ * `CHECK_OUTPUT_SCHEMA_IMAGE`). Parsing keeps `CheckResponseSchema`, so the key
+ * order of a returned result is unchanged.
+ */
+export const CheckVideoResponseSchema = z.object({
+  statements: CheckResponseSchema.shape.statements,
+  issues: CheckResponseSchema.shape.issues,
+  reasoning: CheckResponseSchema.shape.reasoning,
+  pass: CheckResponseSchema.shape.pass,
+});
+/**
  * What image `check()` and the image-only check helpers request from strict
  * structured-output providers. Only the video check prompts ask for a
  * per-statement `timestampSeconds`; requiring it on image calls made
  * nemotron-3.5-super-vl loop in whitespace until the output budget ran out
  * (6 of 12 `elementsVisible()` calls, against 0 of 12 without it), the same
- * failure `AskImageResponseSchema` fixed for `ask()`. Video checks keep
- * `CheckResponseSchema`, and parsing uses it for every kind.
+ * failure `AskImageResponseSchema` fixed for `ask()`. Video checks keep it in
+ * `CheckVideoResponseSchema`, and parsing uses `CheckResponseSchema` for every kind.
  */
-export const CheckImageResponseSchema = CheckResponseSchema.extend({
+export const CheckImageResponseSchema = CheckVideoResponseSchema.extend({
   statements: z.array(StatementResultSchema.omit({ timestampSeconds: true })),
 });
 export const AskResponseSchema = AskResultSchema.omit({ usage: true });
