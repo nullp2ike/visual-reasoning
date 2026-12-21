@@ -1,0 +1,28 @@
+{
+  "judgeModel": "claude-haiku-5-5",
+  "judgePromptVersion": "v1",
+  "expectedIssues": [
+    "Pizza category is selected but the feed still shows all cuisines"
+  ],
+  "reportedIssues": [
+    "The 'Pizza' category filter chip is visually selected (solid black background with white text), but the sections below display non-pizza restaurants including Green Bowl Poké, Smash Bros Burgers, Trattoria Piccol..., and Tokumaru Ramen Bar.",
+    "On the Tokumaru Ramen Bar card, '€0 delivery' is displayed redundantly—both as a floating pill badge on the top-left of the image and again in the metadata row below the title.",
+    "On the Green Bowl Poké card in 'Fastest near you', the white '15-25 min' badge sits directly over a light gray background and white bowl, making its edges blend in slightly despite the faint drop shadow."
+  ],
+  "verdict": {
+    "expected": [
+      {
+        "expectedIndex": 0,
+        "found": true,
+        "matchedReportedIndexes": [
+          0
+        ],
+        "reasoning": "Reported issue describes the Pizza chip being selected while the feed shows non-pizza restaurants, the same defect."
+      }
+    ],
+    "extraReportedIndexes": [
+      1,
+      2
+    ]
+  }
+}

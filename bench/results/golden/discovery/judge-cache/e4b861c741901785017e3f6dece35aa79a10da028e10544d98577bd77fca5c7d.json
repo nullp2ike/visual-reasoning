@@ -1,0 +1,26 @@
+{
+  "judgeModel": "claude-haiku-5-5",
+  "judgePromptVersion": "v1",
+  "expectedIssues": [
+    "Pizza category is selected but the feed still shows all cuisines"
+  ],
+  "reportedIssues": [
+    "The 'Pizza' category filter chip is actively selected (highlighted in dark fill), but the displayed results under both 'Fastest near you' and 'Popular right now' show unrelated cuisines including Poké (Green Bowl Poké), Burgers (Smash Bros Burgers), Pasta (Trattoria Piccol...), and Ramen (Tokumaru Ramen Bar).",
+    "On the 'Tokumaru Ramen Bar' card, '€0 delivery' is displayed redundantly—once as a badge overlaid on the top-left of the image and again in the metadata line below the title ('25–35 min • €0 delivery • Ramen')."
+  ],
+  "verdict": {
+    "expected": [
+      {
+        "expectedIndex": 0,
+        "found": true,
+        "matchedReportedIndexes": [
+          0
+        ],
+        "reasoning": "Reported issue 0 describes the selected Pizza chip while the feed shows Poké, Burgers, Pasta, and Ramen results, which is the same filter-not-applied defect."
+      }
+    ],
+    "extraReportedIndexes": [
+      1
+    ]
+  }
+}

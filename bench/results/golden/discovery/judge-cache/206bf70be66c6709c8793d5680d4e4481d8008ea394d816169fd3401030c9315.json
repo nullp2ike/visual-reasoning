@@ -1,0 +1,23 @@
+{
+  "judgeModel": "claude-haiku-5-5",
+  "judgePromptVersion": "v1",
+  "expectedIssues": [
+    "Tokumaru Ramen Bar Delivery fee text overlaps the delivery time text"
+  ],
+  "reportedIssues": [
+    "The metadata line under 'Tokumaru Ramen Bar' is visually broken with overlapping text. The delivery time '25-30' is obscured by another text element (appearing as 'Order' / garbled characters) layered on top of it, making the line read as '25-30 delivery • Ramen' with unreadable, colliding characters."
+  ],
+  "verdict": {
+    "expected": [
+      {
+        "expectedIndex": 0,
+        "found": true,
+        "matchedReportedIndexes": [
+          0
+        ],
+        "reasoning": "Reported issue 0 describes the same metadata line under Tokumaru Ramen Bar with the delivery time text colliding with another text element, though it names that element as 'Order' rather than the delivery fee."
+      }
+    ],
+    "extraReportedIndexes": []
+  }
+}

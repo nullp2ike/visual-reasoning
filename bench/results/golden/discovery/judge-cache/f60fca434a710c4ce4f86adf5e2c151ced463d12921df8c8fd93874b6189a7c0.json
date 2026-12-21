@@ -1,0 +1,31 @@
+{
+  "judgeModel": "claude-haiku-5-5",
+  "judgePromptVersion": "v1",
+  "expectedIssues": [
+    "Profile is highlighted in the bottom nav bar while the home feed is shown"
+  ],
+  "reportedIssues": [
+    "The promo banner subtitle 'Use code TALLINN3 at checkout · min. order €10' is white/light text on a saturated green background, giving roughly 3.4:1 contrast, which falls below the 4.5:1 requirement for this small body text and makes the offer code hard to read.",
+    "The 'Order now' button uses green text on a white pill (about 3.4:1 contrast); as bold ~16px text it still fails 4.5:1, making the primary CTA label less legible than it should be.",
+    "Low-contrast gray text is used for the search placeholder 'Restaurants, dishes, groceries' and the small 'DELIVER TO' label on white, both under 4.5:1 contrast.",
+    "Restaurant thumbnails mix art styles: 'Green Bowl Poké' is a photorealistic render on a light background, while the burger, pasta, ramen, and pizza cards use flat vector illustrations on dark backgrounds, making the carousel look inconsistent.",
+    "'€0 delivery' is shown twice for Tokumaru Ramen Bar: once as the green badge on the image and again in the meta line '25–35 min · €0 delivery · Ramen', which is redundant."
+  ],
+  "verdict": {
+    "expected": [
+      {
+        "expectedIndex": 0,
+        "found": false,
+        "matchedReportedIndexes": [],
+        "reasoning": "None of the reported issues mention the bottom navigation bar or the Profile tab being highlighted while the home feed is shown; all issues concern contrast, thumbnails, and content duplication."
+      }
+    ],
+    "extraReportedIndexes": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  }
+}

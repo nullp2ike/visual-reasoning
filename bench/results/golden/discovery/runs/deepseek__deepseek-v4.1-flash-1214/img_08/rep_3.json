@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "provider": "openrouter",
+  "imageId": "img_08",
+  "rep": 3,
+  "promptHash": "eb5cd65bcbb75ec155d3cf4ddaa2190b4e967d27e85b3d948f8bc90812282571",
+  "reasoningEffort": "medium",
+  "imageFidelity": "auto",
+  "maxTokens": 8192,
+  "timestamp": "2026-12-21T11:20:23.566Z",
+  "status": "ok",
+  "result": {
+    "summary": "The page is largely intact — no critical or major visual breakage found (the clipped third restaurant card, 'Healthy' chip and the partially visible pizza card at the bottom are treated as expected scrolling behavior). The remaining findings are minor polish and accessibility issues: low-contrast placeholder/helper text, a white badge that blends into a light image background, duplicated delivery-fee information on the Ramen card, and a bottom navigation bar that sits flush over scrolling content with no separating shadow/divider.",
+    "issues": [
+      {
+        "priority": "minor",
+        "category": "accessibility",
+        "description": "The search bar placeholder text 'Restaurants, dishes, groceries' is light gray on a light gray field, giving weak contrast that makes it hard to read for low-vision users.",
+        "suggestion": "Darken the placeholder text color (e.g., to a mid-gray around #6B7280) so it reaches at least 4.5:1 contrast against the search field background."
+      },
+      {
+        "priority": "minor",
+        "category": "styling",
+        "description": "The white '15-25 min' delivery-time pill on the 'Green Bowl Poké' card sits on a light, near-white dish photo, so the badge edge blends into the image and its shape loses definition.",
+        "suggestion": "Add a subtle border or drop shadow to the pill, or use a semi-opaque dark badge, so the delivery-time label stays legible on light imagery."
+      },
+      {
+        "priority": "minor",
+        "category": "content",
+        "description": "The 'Tokumaru Ramen Bar' card shows '€0 delivery' twice: once as the badge on the image and again in the metadata line '25-35 min · €0 delivery · Ramen'.",
+        "suggestion": "Remove the duplicated fee from the metadata line, or replace it with a different useful attribute (cuisine, rating count, price level) to avoid redundant information."
+      },
+      {
+        "priority": "minor",
+        "category": "layout",
+        "description": "The bottom navigation bar has no visible top border or shadow and sits directly over the scrolling list, so the restaurant card image is abruptly cut behind it with no visual separation between content and navigation.",
+        "suggestion": "Add a subtle top divider or elevation shadow (and sufficient bottom padding in the scroll container) so the fixed tab bar is clearly separated from the content beneath it."
+      },
+      {
+        "priority": "minor",
+        "category": "accessibility",
+        "description": "Green accent text used for 'See all' links and small green labels (e.g., '€0 delivery', 'Order now') is borderline against white, roughly at or below the 4.5:1 threshold for small text.",
+        "suggestion": "Use a slightly darker green for small text accents so they reliably meet WCAG AA contrast requirements."
+      }
+    ]
+  },
+  "usage": {
+    "inputTokens": 1364,
+    "outputTokens": 7688,
+    "reasoningTokens": 7166,
+    "cachedInputTokens": 0,
+    "estimatedCost": 0.0048173999999999995,
+    "reportedCost": 0.00079608,
+    "durationSeconds": 34.69389937500001
+  }
+}

@@ -59,6 +59,7 @@ describe("Model", () => {
   });
 
   it("has correct Google model values", () => {
+    expect(Model.Google.GEMINI_4_HELIUM).toBe("gemini-4-helium");
     expect(Model.Google.GEMINI_4_NEON).toBe("gemini-4-neon");
     expect(Model.Google.GEMINI_4_CARBON).toBe("gemini-4-carbon");
     expect(Model.Google.GEMINI_4_HYDROGEN).toBe("gemini-4-hydrogen");
@@ -80,6 +81,8 @@ describe("Model", () => {
     expect(Model.OpenRouter.MUSE_WONDER).toBe("meta/muse-wonder");
     expect(Model.OpenRouter.NEMOTRON_3_5_SUPER_VL).toBe("nvidia/nemotron-3.5-super-vl");
     expect(Model.OpenRouter.DEEPSEEK_V4_1_FLASH_1017).toBe("deepseek/deepseek-v4.1-flash-1017");
+    expect(Model.OpenRouter.DEEPSEEK_V4_1_FLASH_1214).toBe("deepseek/deepseek-v4.1-flash-1214");
+    expect(Model.OpenRouter.MUSE_GLIMMER_1_5).toBe("meta/muse-glimmer-1.5");
     expect(Model.OpenRouter.MINIMAX_M3_1_FLASH).toBe("minimax/minimax-m3.1-flash");
     expect(Model.OpenRouter.GROK_4_6).toBe("x-ai/grok-4.6");
     expect(Model.OpenRouter.GROK_4_5).toBe("x-ai/grok-4.5");

@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "provider": "openrouter",
+  "imageId": "img_11",
+  "rep": 5,
+  "promptHash": "eb5cd65bcbb75ec155d3cf4ddaa2190b4e967d27e85b3d948f8bc90812282571",
+  "reasoningEffort": "medium",
+  "imageFidelity": "auto",
+  "maxTokens": 8192,
+  "timestamp": "2026-12-21T11:21:47.015Z",
+  "status": "ok",
+  "result": {
+    "summary": "The page renders largely correctly; the notable visual/data problem is the second 'Popular right now' card showing an impossible '−100%' discount badge, which looks like broken placeholder or miscalculated promo data. There is also a minor stylistic inconsistency between the flat illustration thumbnails in 'Fastest near you' and the photographic images in 'Popular right now'.",
+    "issues": [
+      {
+        "priority": "major",
+        "category": "content",
+        "description": "The second 'Popular right now' card displays a discount badge reading '−100%', which implies the restaurant is free and looks like miscalculated or placeholder discount data rather than a real promotion.",
+        "suggestion": "Verify the promotion data source and render the actual discount percentage (e.g. '−10%'), or hide the badge when the discount value is missing/invalid."
+      },
+      {
+        "priority": "minor",
+        "category": "styling",
+        "description": "Image styles are inconsistent: 'Fastest near you' cards use light flat vector illustrations, while 'Popular right now' cards use dark photographic/3D-style images, which weakens visual cohesion across sections.",
+        "suggestion": "Standardize the image treatment (consistent illustration or photo style, or unify brightness/background treatment) so all restaurant cards feel part of the same visual system."
+      }
+    ]
+  },
+  "usage": {
+    "inputTokens": 1364,
+    "outputTokens": 2542,
+    "reasoningTokens": 2282,
+    "cachedInputTokens": 0,
+    "estimatedCost": 0.0017298,
+    "reportedCost": 0.001093804,
+    "durationSeconds": 18.673406832999987
+  }
+}

@@ -4,6 +4,13 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- **Muse Glimmer 1.5 (`meta/muse-glimmer-1.5`) and DeepSeek V4.1 Flash 1214 (`deepseek/deepseek-v4.1-flash-1214`)** as supported OpenRouter models, at **$0.30 / $1.20** and **$0.15 / $0.60 per MTok**. Glimmer is Meta's 30B dense open-weight multimodal model; all three OpenRouter hosts charge the same rate. DeepSeek 1214 is the December 14 update of V4.1 Flash. Its rate is DeepSeek's own off-peak endpoint price, with the same weekday peak-hour doubling as 1017, and OpenRouter may route to a cheaper host. **DeepSeek 1214 gets the 32768-token output budget automatically**, like 1017: on the bench, at an 8192 budget, 17 of 90 calls went past 4096 output tokens (up to 7,915). An explicit `maxTokens` still wins. On the `golden` discovery bench (judged by `claude-haiku-5-5`, `medium` effort, 5 reps, 90 of 90 calls each), DeepSeek 1214 scored **74% recall** with 0.8 extras per run at $0.0006 per run, up from 1017's 55%. Glimmer 1.5 scored **72%** with 0.1 extras, the fastest of the two at a 3.5s median and $0.0013 per run. Available as `Model.OpenRouter.MUSE_GLIMMER_1_5` and `Model.OpenRouter.DEEPSEEK_V4_1_FLASH_1214`, and both are in the discovery bench roster.
+- **Gemini 4 Helium (`gemini-4-helium`)** as a supported Google model, the successor to Gemini 4 Hydrogen at the same **$1.50 / $7.50 per MTok**. No driver changes were needed. On the `golden` discovery bench (judged by `claude-haiku-5-5`, `medium` effort, 5 reps) it completed 90 of 90 calls and scored **100% recall (0% flakiness) with 0.06 extras per run** at $0.010 per run, joining Claude Fable 5.2, Gemini 4 Neon and Claude Opus 5.5 at perfect recall. It is much faster than Neon: a 5.2s median per call (p95 7.9s) against Neon's 31.1s, reasoning about 880 tokens each time, with no call over 1,904 output tokens. Available as `Model.Google.GEMINI_4_HELIUM`, and it is in the discovery bench roster.
+
 ## [0.32.0] - 2026-11-30
 
 ### Added

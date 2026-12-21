@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "model": "meta/muse-glimmer-1.5",
+  "provider": "openrouter",
+  "imageId": "img_04",
+  "rep": 3,
+  "promptHash": "eb5cd65bcbb75ec155d3cf4ddaa2190b4e967d27e85b3d948f8bc90812282571",
+  "reasoningEffort": "medium",
+  "imageFidelity": "auto",
+  "maxTokens": 8192,
+  "timestamp": "2026-12-21T11:18:43.290Z",
+  "status": "ok",
+  "result": {
+    "summary": "The page is largely well-laid out, but one promotional badge is visually and logically broken, displaying a nonsensical discount value.",
+    "issues": [
+      {
+        "priority": "major",
+        "category": "content",
+        "description": "The pizza card in 'Popular right now' shows a '-0%' discount badge in the top-left corner. A 0% discount is meaningless and appears to be a placeholder or uncalculated value leaking into the UI.",
+        "suggestion": "Hide the discount badge entirely when the discount is 0%, or fix the underlying promotion data so a real discount value is displayed."
+      }
+    ]
+  },
+  "usage": {
+    "inputTokens": 2161,
+    "outputTokens": 629,
+    "reasoningTokens": 499,
+    "cachedInputTokens": 256,
+    "estimatedCost": 0.0014031,
+    "reportedCost": 0.00133654,
+    "durationSeconds": 4.536732458
+  }
+}

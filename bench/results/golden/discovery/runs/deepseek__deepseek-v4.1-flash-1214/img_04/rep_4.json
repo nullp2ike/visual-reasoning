@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "provider": "openrouter",
+  "imageId": "img_04",
+  "rep": 4,
+  "promptHash": "eb5cd65bcbb75ec155d3cf4ddaa2190b4e967d27e85b3d948f8bc90812282571",
+  "reasoningEffort": "medium",
+  "imageFidelity": "auto",
+  "maxTokens": 8192,
+  "timestamp": "2026-12-21T11:19:56.232Z",
+  "status": "ok",
+  "result": {
+    "summary": "Overall the page renders cleanly, but there is one clearly broken-looking data element (a '-0%' discount badge on the pizza card) plus minor low-contrast secondary text in the search placeholder and inactive bottom navigation labels.",
+    "issues": [
+      {
+        "priority": "major",
+        "category": "content",
+        "description": "The pizza card in 'Popular right now' displays a discount badge reading '-0%', which appears to be a broken or unpopulated discount value and looks like a data/logic bug.",
+        "suggestion": "Only render the discount badge when the discount is greater than 0, or populate it with the actual discount percentage (e.g., '-20%')."
+      },
+      {
+        "priority": "minor",
+        "category": "accessibility",
+        "description": "Inactive bottom navigation labels ('Search', 'Orders', 'Profile') use a light gray on white that falls below recommended text contrast ratios.",
+        "suggestion": "Darken the inactive label/icon color so text meets at least 4.5:1 contrast against the white background."
+      },
+      {
+        "priority": "minor",
+        "category": "accessibility",
+        "description": "The search bar placeholder text 'Restaurants, dishes, groceries' is light gray on a light gray background, giving low contrast and reduced legibility.",
+        "suggestion": "Increase the placeholder text contrast by using a darker gray or a lighter input background."
+      }
+    ]
+  },
+  "usage": {
+    "inputTokens": 1364,
+    "outputTokens": 2610,
+    "reasoningTokens": 2319,
+    "cachedInputTokens": 0,
+    "estimatedCost": 0.0017705999999999998,
+    "reportedCost": 0.00111978,
+    "durationSeconds": 16.0403735
+  }
+}

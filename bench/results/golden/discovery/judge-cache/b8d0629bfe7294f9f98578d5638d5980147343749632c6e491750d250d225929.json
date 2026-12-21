@@ -1,0 +1,28 @@
+{
+  "judgeModel": "claude-haiku-5-5",
+  "judgePromptVersion": "v1",
+  "expectedIssues": [
+    "Discount badge shows −100%"
+  ],
+  "reportedIssues": [
+    "The favorite (heart) button is styled inconsistently between the two 'Popular right now' cards: the ramen card shows a bare white heart outline directly on the image, while the pizza card shows the heart inside a dark translucent circular background.",
+    "The '-100%' discount badge on the pizza card is ambiguous and implausible (100% off) without any context about what is discounted, which can look like placeholder or data-error content.",
+    "On the 'Tokumaru Ramen Bar' card, '€0 delivery' is shown twice — once as a badge on the image and again in the metadata line ('25–35 min · €0 delivery · Ramen') — making the card visually redundant."
+  ],
+  "verdict": {
+    "expected": [
+      {
+        "expectedIndex": 0,
+        "found": true,
+        "matchedReportedIndexes": [
+          1
+        ],
+        "reasoning": "Reported issue 1 describes the '-100%' discount badge on the pizza card as implausible 100% off, matching the expected badge defect."
+      }
+    ],
+    "extraReportedIndexes": [
+      0,
+      2
+    ]
+  }
+}

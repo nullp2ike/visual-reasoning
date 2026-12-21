@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "model": "meta/muse-glimmer-1.5",
+  "provider": "openrouter",
+  "imageId": "img_12",
+  "rep": 2,
+  "promptHash": "eb5cd65bcbb75ec155d3cf4ddaa2190b4e967d27e85b3d948f8bc90812282571",
+  "reasoningEffort": "medium",
+  "imageFidelity": "auto",
+  "maxTokens": 8192,
+  "timestamp": "2026-12-21T11:19:09.840Z",
+  "status": "ok",
+  "result": {
+    "summary": "Found 1 major layout issue: overlapping/garbled text in the metadata line under the Tokumaru Ramen Bar card obscures the delivery time. The rest of the page, excluding intentionally scrollable carousels and bottom-viewport cut-off, appears visually intact.",
+    "issues": [
+      {
+        "priority": "major",
+        "category": "layout",
+        "description": "The metadata line under 'Tokumaru Ramen Bar' is visually broken with overlapping text. The delivery time '25-30' is obscured by another text element (appearing as 'Order' / garbled characters) layered on top of it, making the line read as '25-30 delivery • Ramen' with unreadable, colliding characters.",
+        "suggestion": "Remove the duplicate/overlapping text layer and render a single clean metadata line, e.g. '25-30 min • €0 delivery • Ramen', with proper spacing and no overlapping elements."
+      }
+    ]
+  },
+  "usage": {
+    "inputTokens": 1961,
+    "outputTokens": 678,
+    "reasoningTokens": 467,
+    "cachedInputTokens": 128,
+    "estimatedCost": 0.0014018999999999998,
+    "reportedCost": 0.00136862,
+    "durationSeconds": 3.551493290999999
+  }
+}

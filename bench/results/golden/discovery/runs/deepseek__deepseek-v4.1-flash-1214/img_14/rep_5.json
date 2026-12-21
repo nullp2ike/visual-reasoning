@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "provider": "openrouter",
+  "imageId": "img_14",
+  "rep": 5,
+  "promptHash": "eb5cd65bcbb75ec155d3cf4ddaa2190b4e967d27e85b3d948f8bc90812282571",
+  "reasoningEffort": "medium",
+  "imageFidelity": "auto",
+  "maxTokens": 8192,
+  "timestamp": "2026-12-21T11:22:15.145Z",
+  "status": "ok",
+  "result": {
+    "summary": "The page is largely functional and well-structured; no critical or blocking defects found. The notable visual problems are a vertically misaligned card in the 'Fastest near you' carousel (image and title offset upward vs. neighboring cards), white time badges with near-invisible edges on light food photos, inconsistent favorite (heart) icon styling across cards, and low-contrast gray secondary/placeholder text.",
+    "issues": [
+      {
+        "priority": "major",
+        "category": "layout",
+        "description": "In the 'Fastest near you' carousel, the first card ('Green Bowl Poké') is vertically offset relative to its neighbors: its image top edge, the '15-25 min' badge, the title, and the delivery-fee text all sit noticeably higher than the corresponding elements of the 'Smash Bros Burgers' and 'Trattoria' cards, so the row is not aligned.",
+        "suggestion": "Give all carousel cards the same image container height and aspect ratio, top-align the cards, and anchor the badge/title/fee text to fixed positions so images, badges, titles, and subtitles line up across the row."
+      },
+      {
+        "priority": "minor",
+        "category": "styling",
+        "description": "The white delivery-time pills ('15-25 min', '20-30 min') sit on light/cream food photos in the 'Fastest near you' cards, so the pill's edge blends into the background and the badge is barely distinguishable.",
+        "suggestion": "Add a subtle border or drop shadow to the pills, or use a slightly tinted/semi-opaque background (e.g., white with shadow or dark translucent) so badges remain legible over light images."
+      },
+      {
+        "priority": "minor",
+        "category": "styling",
+        "description": "Favorite (heart) icons are styled inconsistently: the 'Tokumaru Ramen Bar' card uses a bare white outline heart directly on the image, while the pizza card below uses a white heart inside a dark circular button.",
+        "suggestion": "Use one consistent favorite-icon treatment (e.g., always a circular backdrop button) across all restaurant cards."
+      },
+      {
+        "priority": "minor",
+        "category": "accessibility",
+        "description": "Low-contrast gray text: the search placeholder 'Restaurants, dishes, groceries' (gray on light gray) and secondary labels like '€0.69 delivery' / 'DELIVER TO' appear faint and may fall below recommended contrast ratios.",
+        "suggestion": "Darken placeholder and secondary text colors to meet at least 4.5:1 contrast against their backgrounds."
+      },
+      {
+        "priority": "minor",
+        "category": "content",
+        "description": "Time-range formatting is inconsistent: the carousel badges use a hyphen ('15-25 min', '20-30 min') while the 'Popular right now' metadata uses an en dash ('25–35 min').",
+        "suggestion": "Standardize on one dash character across all time-range strings."
+      }
+    ]
+  },
+  "usage": {
+    "inputTokens": 1364,
+    "outputTokens": 3488,
+    "reasoningTokens": 2868,
+    "cachedInputTokens": 1024,
+    "estimatedCost": 0.0022974,
+    "reportedCost": 0.000369936,
+    "durationSeconds": 15.108105708999997
+  }
+}

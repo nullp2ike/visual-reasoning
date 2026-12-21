@@ -371,6 +371,20 @@ describe("resolveConfig", () => {
       }
     });
 
+    it("increases maxTokens for deepseek-v4.1-flash-1214 at every effort level", () => {
+      // On the golden discovery bench (medium, 8192 budget) 17/90 calls went
+      // past 4096 output tokens (up to 7915), so they would truncate at the
+      // default, as 1017's did.
+      for (const reasoningEffort of [undefined, "low", "medium", "high"] as const) {
+        const resolved = resolveConfig({
+          model: "deepseek/deepseek-v4.1-flash-1214",
+          apiKey: "k",
+          reasoningEffort,
+        });
+        expect(resolved.maxTokens).toBe(OPENAI_HEAVY_REASONING_MAX_TOKENS);
+      }
+    });
+
     it("increases maxTokens for nemotron-3.5-super-vl at every effort level", () => {
       // On the golden discovery bench (medium, 8192 budget) 13/90 calls went
       // past 4096 output tokens, all of it reasoning (up to 7908 tokens), so

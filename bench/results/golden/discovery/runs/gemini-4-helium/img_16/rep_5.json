@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "model": "gemini-4-helium",
+  "provider": "google",
+  "imageId": "img_16",
+  "rep": 5,
+  "promptHash": "eb5cd65bcbb75ec155d3cf4ddaa2190b4e967d27e85b3d948f8bc90812282571",
+  "reasoningEffort": "medium",
+  "imageFidelity": "auto",
+  "maxTokens": 8192,
+  "timestamp": "2026-12-21T11:39:43.558Z",
+  "status": "ok",
+  "result": {
+    "summary": "Found 3 issues: a major filter-state mismatch where the 'Pizza' category is selected while non-pizza restaurants are displayed, plus minor redundancy and contrast issues.",
+    "issues": [
+      {
+        "priority": "major",
+        "category": "functionality",
+        "description": "The 'Pizza' category filter chip is visually selected (solid black background with white text), but the sections below display non-pizza restaurants including Green Bowl Poké, Smash Bros Burgers, Trattoria Piccol..., and Tokumaru Ramen Bar.",
+        "suggestion": "Filter the displayed restaurant lists to show only pizza options when 'Pizza' is active, or highlight the 'All' chip instead if showing unfiltered results."
+      },
+      {
+        "priority": "minor",
+        "category": "content",
+        "description": "On the Tokumaru Ramen Bar card, '€0 delivery' is displayed redundantly—both as a floating pill badge on the top-left of the image and again in the metadata row below the title.",
+        "suggestion": "Keep '€0 delivery' in only one location on the card to reduce visual clutter."
+      },
+      {
+        "priority": "minor",
+        "category": "styling",
+        "description": "On the Green Bowl Poké card in 'Fastest near you', the white '15-25 min' badge sits directly over a light gray background and white bowl, making its edges blend in slightly despite the faint drop shadow.",
+        "suggestion": "Strengthen the badge's shadow or add a subtle border/background contrast so it stands out clearly against light-colored card images."
+      }
+    ]
+  },
+  "usage": {
+    "inputTokens": 1608,
+    "outputTokens": 1904,
+    "reasoningTokens": 1534,
+    "estimatedCost": 0.016692000000000002,
+    "durationSeconds": 7.999761958000002
+  }
+}

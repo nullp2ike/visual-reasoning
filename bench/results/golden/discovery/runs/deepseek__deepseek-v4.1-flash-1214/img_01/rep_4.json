@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "provider": "openrouter",
+  "imageId": "img_01",
+  "rep": 4,
+  "promptHash": "eb5cd65bcbb75ec155d3cf4ddaa2190b4e967d27e85b3d948f8bc90812282571",
+  "reasoningEffort": "medium",
+  "imageFidelity": "auto",
+  "maxTokens": 8192,
+  "timestamp": "2026-12-21T11:18:26.505Z",
+  "status": "ok",
+  "result": {
+    "summary": "The page is mostly intact: a promo banner, category chips, a \"Fastest near you\" carousel, and a vertical restaurant feed. The most visible defect is an untranslated localization key used as the popular-sections heading, plus a section-spacing inconsistency where that heading is crammed against the carousel above it.",
+    "issues": [
+      {
+        "priority": "major",
+        "category": "content",
+        "description": "The heading for the second feed section displays a raw localization key, \"home_feed.popular_title\", instead of a human-readable title.",
+        "suggestion": "Add the missing translation string for the key (e.g. \"Popular near you\") or fall back to a default label when the key is unresolved."
+      },
+      {
+        "priority": "minor",
+        "category": "layout",
+        "description": "Vertical rhythm is inconsistent: the \"Fastest near you\" carousel row sits so close to the following section heading that \"€1.90 delivery\" nearly touches \"home_feed.popular_title\", while spacing elsewhere (e.g. below the category chips and promo banner) is generous.",
+        "suggestion": "Increase the top margin above the section heading (roughly 24–32px) so each feed section is clearly separated from the content above it."
+      },
+      {
+        "priority": "minor",
+        "category": "styling",
+        "description": "Card imagery is visually inconsistent within the same carousel: \"Green Bowl Poké\" uses a photo-style image while the neighboring cards use flat illustrations, making the row look mismatched.",
+        "suggestion": "Normalize the artwork style (or check the image asset for that restaurant) so all cards in the row share the same visual treatment."
+      }
+    ]
+  },
+  "usage": {
+    "inputTokens": 1363,
+    "outputTokens": 1090,
+    "reasoningTokens": 734,
+    "cachedInputTokens": 0,
+    "estimatedCost": 0.00085845,
+    "reportedCost": 0.000600915,
+    "durationSeconds": 4.452931875
+  }
+}

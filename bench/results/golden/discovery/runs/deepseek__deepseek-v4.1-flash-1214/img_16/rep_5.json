@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "provider": "openrouter",
+  "imageId": "img_16",
+  "rep": 5,
+  "promptHash": "eb5cd65bcbb75ec155d3cf4ddaa2190b4e967d27e85b3d948f8bc90812282571",
+  "reasoningEffort": "medium",
+  "imageFidelity": "auto",
+  "maxTokens": 8192,
+  "timestamp": "2026-12-21T11:22:35.550Z",
+  "status": "ok",
+  "result": {
+    "summary": "The page is largely clean and well-structured — no overlapping elements, broken images, or misaligned layouts were found outside of the intentionally clipped carousel item and the bottom-cut card (both excluded per instructions). The remaining findings are minor polish issues: low-contrast secondary text (promo subtext and search placeholder) and inconsistent styling of the favorite-heart icon and badge placement between restaurant cards.",
+    "issues": [
+      {
+        "priority": "minor",
+        "category": "accessibility",
+        "description": "The promo banner subtext 'Use code TALLINN3 at checkout · min. order €10' is light text on a mid-green background, giving low contrast and making the promo code harder to read, especially for low-vision users.",
+        "suggestion": "Darken the banner background or use pure white/bold text for the code line to reach at least 4.5:1 contrast ratio."
+      },
+      {
+        "priority": "minor",
+        "category": "accessibility",
+        "description": "The search placeholder 'Restaurants, dishes, groceries' is very light gray on a light gray field, resulting in sub-4.5:1 contrast.",
+        "suggestion": "Use a darker gray (e.g., #6B7280) for the placeholder text so it remains legible against the input background."
+      },
+      {
+        "priority": "minor",
+        "category": "styling",
+        "description": "The favorite/heart icon is styled inconsistently across cards: in 'Popular right now' the first card shows a plain white outline heart on the image, while the second card shows a heart inside a dark translucent circle. Badge placement also varies (top-left for '€0 delivery'/'−20%', bottom-left for time pills).",
+        "suggestion": "Standardize the heart button treatment (consistent circular backdrop or none) and badge positions across all card types for visual consistency."
+      },
+      {
+        "priority": "minor",
+        "category": "accessibility",
+        "description": "The notification state is communicated only by a small red dot on the bell icon, relying on color alone.",
+        "suggestion": "Add a non-color indicator such as a numeric count badge or accessible label ('1 unread notification') so the state is perceivable without color perception."
+      }
+    ]
+  },
+  "usage": {
+    "inputTokens": 1364,
+    "outputTokens": 3791,
+    "reasoningTokens": 3384,
+    "cachedInputTokens": 0,
+    "estimatedCost": 0.0024792,
+    "reportedCost": 0.00040638,
+    "durationSeconds": 16.071939583999978
+  }
+}

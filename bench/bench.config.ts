@@ -88,6 +88,7 @@ export const benchConfig: BenchConfig = {
     "gpt-5.6-terra",
     "gpt-5.6-luna",
     // Google: neon / carbon / hydrogen / argon / pro / flash / flash-lite
+    "gemini-4-helium",
     "gemini-4-neon",
     "gemini-4-carbon",
     "gemini-4-hydrogen",
@@ -133,6 +134,8 @@ export const benchConfig: BenchConfig = {
     // to Meta too; pass `--models` without it there. Returns HTTP 404 until the
     // OpenRouter account allows training endpoints at openrouter.ai/settings/privacy.
     "meta/muse-spark-1.3-contributor",
+    // Meta's 30B dense open-weight multimodal model.
+    "meta/muse-glimmer-1.5",
     "x-ai/grok-4.7",
     "x-ai/grok-4.6",
     "x-ai/grok-4.5",
@@ -156,6 +159,9 @@ export const benchConfig: BenchConfig = {
     // A dated snapshot: DeepSeek may retire the -1017 slug when V4.1 Flash
     // moves on. Bills double on weekdays 01:00-04:00 and 06:00-10:00 UTC.
     "deepseek/deepseek-v4.1-flash-1017",
+    // DeepSeek's December 14 update of V4.1 Flash, tuned for agents and
+    // computer use. Same weekday peak-hour doubling as 1017.
+    "deepseek/deepseek-v4.1-flash-1214",
     "minimax/minimax-m3.1-flash",
   ],
   repeats: 5,

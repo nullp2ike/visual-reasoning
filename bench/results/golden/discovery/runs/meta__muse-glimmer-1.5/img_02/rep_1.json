@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "model": "meta/muse-glimmer-1.5",
+  "provider": "openrouter",
+  "imageId": "img_02",
+  "rep": 1,
+  "promptHash": "eb5cd65bcbb75ec155d3cf4ddaa2190b4e967d27e85b3d948f8bc90812282571",
+  "reasoningEffort": "medium",
+  "imageFidelity": "auto",
+  "maxTokens": 8192,
+  "timestamp": "2026-12-21T11:18:35.962Z",
+  "status": "ok",
+  "result": {
+    "summary": "Found 1 issue: a delivery fee for Smash Bros Burgers renders as '€NaN', indicating a data/parsing bug leaked into the UI. The rest of the layout, including scrollable carousels and bottom-cut-off content, appears intentional.",
+    "issues": [
+      {
+        "priority": "major",
+        "category": "content",
+        "description": "The 'Smash Bros Burgers' card in the 'Fastest near you' row displays '€NaN delivery' instead of a valid delivery fee. 'NaN' is a programming error value leaked into the UI.",
+        "suggestion": "Fix the data source / parsing for this restaurant's delivery fee, validate that the value is a finite number before rendering, and show a fallback such as '€0 delivery' or hide the fee until it loads correctly."
+      }
+    ]
+  },
+  "usage": {
+    "inputTokens": 1961,
+    "outputTokens": 619,
+    "reasoningTokens": 436,
+    "cachedInputTokens": 128,
+    "estimatedCost": 0.0013311,
+    "reportedCost": 0.00129782,
+    "durationSeconds": 3.375436125
+  }
+}

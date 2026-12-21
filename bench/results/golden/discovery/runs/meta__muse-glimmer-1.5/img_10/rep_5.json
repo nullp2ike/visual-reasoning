@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "model": "meta/muse-glimmer-1.5",
+  "provider": "openrouter",
+  "imageId": "img_10",
+  "rep": 5,
+  "promptHash": "eb5cd65bcbb75ec155d3cf4ddaa2190b4e967d27e85b3d948f8bc90812282571",
+  "reasoningEffort": "medium",
+  "imageFidelity": "auto",
+  "maxTokens": 8192,
+  "timestamp": "2026-12-21T11:19:06.187Z",
+  "status": "ok",
+  "result": {
+    "summary": "Found 1 issue: duplicate Green Bowl Poké cards in the 'Fastest near you' carousel. The rest of the layout, including scrollable carousels and bottom-cut-off content, appears intact.",
+    "issues": [
+      {
+        "priority": "major",
+        "category": "content",
+        "description": "In the 'Fastest near you' carousel, the first two cards are exact duplicates: both show the same Green Bowl Poké image, the same '15-25 min' badge, the same name, and the same '€0.90 delivery' fee. This looks like a data/rendering duplication bug rather than two distinct restaurants.",
+        "suggestion": "Deduplicate the restaurant list by unique restaurant/branch ID before rendering the carousel, and verify the source data does not contain duplicate entries for Green Bowl Poké."
+      }
+    ]
+  },
+  "usage": {
+    "inputTokens": 1961,
+    "outputTokens": 648,
+    "reasoningTokens": 461,
+    "cachedInputTokens": 1920,
+    "estimatedCost": 0.0013658999999999998,
+    "reportedCost": 0.0008667,
+    "durationSeconds": 3.2816267089999966
+  }
+}

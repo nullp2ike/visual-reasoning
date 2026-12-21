@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "provider": "openrouter",
+  "imageId": "img_13",
+  "rep": 3,
+  "promptHash": "eb5cd65bcbb75ec155d3cf4ddaa2190b4e967d27e85b3d948f8bc90812282571",
+  "reasoningEffort": "medium",
+  "imageFidelity": "auto",
+  "maxTokens": 8192,
+  "timestamp": "2026-12-21T11:22:05.719Z",
+  "status": "ok",
+  "result": {
+    "summary": "The page is mostly well-structured, but the header profile avatar appears broken/empty, and several secondary text elements look too low-contrast for comfortable reading.",
+    "issues": [
+      {
+        "priority": "major",
+        "category": "missing-element",
+        "description": "The profile avatar in the top-right corner is an empty gray circle with only a small red dot on it; no profile photo, initials, or user icon is rendered, so it looks like a failed or missing image.",
+        "suggestion": "Render a fallback user icon or initials inside the circle (and only show the red notification dot once a valid avatar/state exists), or load the actual profile image."
+      },
+      {
+        "priority": "minor",
+        "category": "accessibility",
+        "description": "Secondary text such as '€0.90 delivery', '€2.40 delivery', search placeholder 'Restaurants, dishes, groceries', and the inactive 'Search'/'Orders'/'Profile' labels use a light gray on white that is hard to read at small sizes and likely fails contrast guidelines.",
+        "suggestion": "Darken these secondary grays so small text meets at least a 4.5:1 contrast ratio against the white background."
+      }
+    ]
+  },
+  "usage": {
+    "inputTokens": 1363,
+    "outputTokens": 1353,
+    "reasoningTokens": 1101,
+    "cachedInputTokens": 640,
+    "estimatedCost": 0.00101625,
+    "reportedCost": 0.000645519,
+    "durationSeconds": 4.814534583
+  }
+}

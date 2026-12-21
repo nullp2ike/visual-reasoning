@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "provider": "openrouter",
+  "imageId": "img_01",
+  "rep": 1,
+  "promptHash": "eb5cd65bcbb75ec155d3cf4ddaa2190b4e967d27e85b3d948f8bc90812282571",
+  "reasoningEffort": "medium",
+  "imageFidelity": "auto",
+  "maxTokens": 8192,
+  "timestamp": "2026-12-21T11:18:22.067Z",
+  "status": "ok",
+  "result": {
+    "summary": "The page is largely intact, but one visible content defect stands out: a raw localization key ('home_feed.popular_title') is rendered as a section heading instead of translated copy. A minor accessibility concern exists with the low-contrast search placeholder text. Horizontal carousel clipping and bottom-of-viewport cropping were excluded per instructions.",
+    "issues": [
+      {
+        "priority": "major",
+        "category": "content",
+        "description": "Section heading displays the raw untranslated localization key 'home_feed.popular_title' instead of user-facing text.",
+        "suggestion": "Add the missing translation for this key in the localization bundle (e.g., 'Popular near you') and verify the feed section pulls the correct string; add a build/lint check that fails when raw keys appear in UI."
+      },
+      {
+        "priority": "minor",
+        "category": "accessibility",
+        "description": "The search input placeholder ('Restaurants, dishes, groceries') is light gray on a light gray field, giving low contrast that may be hard to read for low-vision users.",
+        "suggestion": "Darken the placeholder color to meet WCAG contrast (at least 4.5:1 against the field background), or slightly lighten the input background to increase separation."
+      }
+    ]
+  },
+  "usage": {
+    "inputTokens": 1364,
+    "outputTokens": 643,
+    "reasoningTokens": 402,
+    "cachedInputTokens": 0,
+    "estimatedCost": 0.0005904,
+    "reportedCost": 0.00009158,
+    "durationSeconds": 4.247083792000001
+  }
+}

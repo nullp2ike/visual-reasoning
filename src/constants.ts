@@ -103,6 +103,7 @@ export const Model = {
     GPT_5_MINI: "gpt-5-mini",
   },
   Google: {
+    GEMINI_4_HELIUM: "gemini-4-helium",
     GEMINI_4_NEON: "gemini-4-neon",
     GEMINI_4_CARBON: "gemini-4-carbon",
     GEMINI_4_HYDROGEN: "gemini-4-hydrogen",
@@ -137,6 +138,8 @@ export const Model = {
     MUSE_WONDER: "meta/muse-wonder",
     NEMOTRON_3_5_SUPER_VL: "nvidia/nemotron-3.5-super-vl",
     DEEPSEEK_V4_1_FLASH_1017: "deepseek/deepseek-v4.1-flash-1017",
+    DEEPSEEK_V4_1_FLASH_1214: "deepseek/deepseek-v4.1-flash-1214",
+    MUSE_GLIMMER_1_5: "meta/muse-glimmer-1.5",
     MINIMAX_M3_1_FLASH: "minimax/minimax-m3.1-flash",
   },
 } as const;
@@ -217,6 +220,8 @@ export const OPENAI_HEAVY_REASONING_MAX_TOKENS = 32768;
  * On the golden discovery bench (8192 budget) it went past 4096 on 20/90
  * calls, and nemotron-3.5-super-vl on 13/90, nearly all reasoning (up to 7908
  * tokens), so it is listed too; a full budget costs it about $0.016.
+ * deepseek-v4.1-flash-1214 behaves like 1017: on the same bench 17/90 calls
+ * went past 4096 (up to 7915 tokens).
  *
  * kimi-k2.7-code is deliberately absent. It truncates ~8% of calls at 4096,
  * but those are calls where it writes prose instead of JSON: at 32768 they
@@ -227,6 +232,7 @@ export const MODELS_REQUIRING_LARGE_OUTPUT_BUDGET: ReadonlySet<string> = new Set
   Model.OpenRouter.QWEN_3_8_MAX,
   Model.OpenRouter.QWEN_3_7_PLUS,
   Model.OpenRouter.DEEPSEEK_V4_1_FLASH_1017,
+  Model.OpenRouter.DEEPSEEK_V4_1_FLASH_1214,
   Model.OpenRouter.NEMOTRON_3_5_SUPER_VL,
 ]);
 

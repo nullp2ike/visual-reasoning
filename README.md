@@ -665,6 +665,7 @@ Astra uses the same output budget as other OpenAI models: the 4096 default, rais
 
 | Model                 | Model ID                 | Input $/MTok | Output $/MTok | Notes                              |
 | --------------------- | ------------------------ | ------------ | ------------- | ---------------------------------- |
+| Gemini 4 Helium       | `gemini-4-helium`        | $1.50        | $7.50         | Successor to Gemini 4 Hydrogen     |
 | Gemini 4 Neon         | `gemini-4-neon`          | $3           | $15           | Newest Gemini 4 tier; no free tier |
 | Gemini 4 Carbon       | `gemini-4-carbon`        | $2           | $10           | Top Gemini for deep reasoning²     |
 | Gemini 4 Hydrogen     | `gemini-4-hydrogen`      | $1.50        | $7.50         | Efficient agentic Gemini 4 tier    |
@@ -690,6 +691,7 @@ Any [OpenRouter](https://openrouter.ai/models) model slug (always `vendor/model`
 | ------------------------ | ----------------------------------- | ------------ | ------------- | ----------------------------------- |
 | Muse Spark 1.3           | `meta/muse-spark-1.3`               | $1.25        | $4.25         | **Default** — Meta flagship; gated¹ |
 | Muse Wonder              | `meta/muse-wonder`                  | $4           | $20           | Meta frontier reasoning tier⁶       |
+| Muse Glimmer 1.5         | `meta/muse-glimmer-1.5`             | $0.30        | $1.20         | Meta 30B dense open-weight model    |
 | Grok 4.7                 | `x-ai/grok-4.7`                     | $1.60        | $4.80         | Newest xAI flagship                 |
 | Grok 4.6                 | `x-ai/grok-4.6`                     | $2           | $6            | Previous xAI flagship, 500K context |
 | Grok 4.5                 | `x-ai/grok-4.5`                     | $2           | $6            | Prior xAI flagship, 500K context    |
@@ -702,6 +704,7 @@ Any [OpenRouter](https://openrouter.ai/models) model slug (always `vendor/model`
 | GLM 5.3 Flash            | `z-ai/glm-5.3-flash`                | $0.15        | $0.50         | Z.ai flash tier, 1.3M context²      |
 | MiMo V2.6 Pro            | `xiaomi/mimo-v2.6-pro`              | $0.435       | $0.87         | Xiaomi flagship, 1M context³        |
 | Nemotron 3.5 Super VL    | `nvidia/nemotron-3.5-super-vl`      | $0.15        | $0.50         | NVIDIA open MoE, GUI-trained⁸       |
+| DeepSeek V4.1 Flash 1214 | `deepseek/deepseek-v4.1-flash-1214` | $0.15        | $0.60         | December update of V4.1 Flash⁷      |
 | DeepSeek V4.1 Flash 1017 | `deepseek/deepseek-v4.1-flash-1017` | $0.15        | $0.60         | First DeepSeek with vision⁷         |
 | MiniMax M3.1 Flash       | `minimax/minimax-m3.1-flash`        | $0.15        | $0.60         | MiniMax multimodal flash tier       |
 
@@ -717,7 +720,7 @@ Any [OpenRouter](https://openrouter.ai/models) model slug (always `vendor/model`
 
 ⁶ Muse Wonder reasons at every effort level, including with none set (about 570–1,700 reasoning tokens per call in live testing, median 950 on the discovery bench), and its median call takes about 15s, so budget for latency as well as its $4 / $20 rate.
 
-⁷ DeepSeek V4.1 Flash 1017 is a dated snapshot; `deepseek/deepseek-v4.1-flash` is the moving alias. The listed rate is off-peak: DeepSeek doubles it to $0.30 / $1.20 on weekdays during 01:00–04:00 and 06:00–10:00 UTC, which cost estimates do not follow. It deliberates in prose before answering, past the 4096-token default on a sizeable share of calls, so **it gets a 32768-token output budget automatically** at every reasoning effort, as the Qwen models above do.
+⁷ DeepSeek V4.1 Flash 1214 and 1017 are dated snapshots; `deepseek/deepseek-v4.1-flash` is the moving alias. The listed rate is off-peak: DeepSeek doubles it to $0.30 / $1.20 on weekdays during 01:00–04:00 and 06:00–10:00 UTC, which cost estimates do not follow. Both list DeepSeek's own endpoint rate; OpenRouter may route to a cheaper third-party host. Both deliberate in prose before answering, past the 4096-token default on a sizeable share of calls, so **they get a 32768-token output budget automatically** at every reasoning effort, as the Qwen models above do.
 
 ⁸ Nemotron 3.5 Super VL also reasons long on open-ended prompts (up to about 7,900 reasoning tokens on the discovery bench, often ending with no issues reported), so it gets the same automatic 32768-token budget.
 
@@ -753,8 +756,8 @@ is noise someone has to triage. The prompt names two out-of-scope non-defects
 (edge-clipped carousel items, content cut off by the viewport bottom) so models
 are not penalised for reporting framing as breakage.
 
-Current coverage, at `medium` effort with 5 repeats per cell: 49 models over
-4,410 graded runs, judged by `claude-haiku-5-5`. Six other judges have graded
+Current coverage, at `medium` effort with 5 repeats per cell: 52 models over
+4,680 graded runs, judged by `claude-haiku-5-5`. Six other judges have graded
 most of the same runs, so you can see where the grading itself is contested; a
 newly added model is scored by the default judge only.
 
@@ -764,6 +767,7 @@ A few results worth knowing before you choose a default:
 | ----------------------------------------- | ---------------- | ------------ | ---------- |
 | `claude-fable-5-2`                        | 100%             | 0.00         | $0.028     |
 | `gemini-4-neon`                           | 100%             | 0.00         | $0.022     |
+| `gemini-4-helium`                         | 100%             | 0.06         | $0.010     |
 | `claude-opus-5-5`                         | 100%             | 0.53         | $0.023     |
 | `claude-sonnet-5-5` _(Anthropic default)_ | 94%              | 2.81         | $0.011     |
 | `gemini-4-argon`                          | 94%              | 0.00         | $0.0058    |
@@ -775,7 +779,9 @@ Recall is not the whole picture. `claude-sonnet-5-5` reaches 94% recall but
 reports 2.81 extras per run against `gpt-6.1-sol`'s 0.04 — for open-ended
 discovery that is a lot of noise to triage. Speed differs
 too: `gemini-4-neon` matches `claude-fable-5-2` on recall and noise but takes a
-median 31 seconds per call against 4.5.
+median 31 seconds per call against 4.5. `gemini-4-helium` also finds every
+defect at under half Neon's cost and a 5.2-second median, with one invented
+issue every 18 runs.
 
 ### Assertion accuracy
 

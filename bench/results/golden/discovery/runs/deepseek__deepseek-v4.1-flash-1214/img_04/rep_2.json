@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "provider": "openrouter",
+  "imageId": "img_04",
+  "rep": 2,
+  "promptHash": "eb5cd65bcbb75ec155d3cf4ddaa2190b4e967d27e85b3d948f8bc90812282571",
+  "reasoningEffort": "medium",
+  "imageFidelity": "auto",
+  "maxTokens": 8192,
+  "timestamp": "2026-12-21T11:19:52.301Z",
+  "status": "ok",
+  "result": {
+    "summary": "The page mostly looks intact: header, search, category chips, promo banner, and the first carousel render cleanly (the partially clipped right-hand card and the bottom-cut-off card are treated as acceptable). The one suspicious element is a discount badge on the second 'Popular right now' card showing an empty/zero discount value.",
+    "issues": [
+      {
+        "priority": "major",
+        "category": "content",
+        "description": "The pizza card under 'Popular right now' displays a badge reading '-0%', which looks like a broken/empty discount value rather than a real promotion.",
+        "suggestion": "Only render the discount badge when the discount value is greater than 0; otherwise hide the badge or populate it with the correct percentage from the data source."
+      }
+    ]
+  },
+  "usage": {
+    "inputTokens": 1364,
+    "outputTokens": 760,
+    "reasoningTokens": 653,
+    "cachedInputTokens": 1024,
+    "estimatedCost": 0.0006605999999999999,
+    "reportedCost": 0.000097136,
+    "durationSeconds": 3.887695791999999
+  }
+}

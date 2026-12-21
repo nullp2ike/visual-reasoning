@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "model": "meta/muse-glimmer-1.5",
+  "provider": "openrouter",
+  "imageId": "img_02",
+  "rep": 3,
+  "promptHash": "eb5cd65bcbb75ec155d3cf4ddaa2190b4e967d27e85b3d948f8bc90812282571",
+  "reasoningEffort": "medium",
+  "imageFidelity": "auto",
+  "maxTokens": 8192,
+  "timestamp": "2026-12-21T11:18:39.421Z",
+  "status": "ok",
+  "result": {
+    "summary": "Found 1 issue: a restaurant card displays an invalid \"€NaN\" delivery fee, indicating a broken data rendering.",
+    "issues": [
+      {
+        "priority": "major",
+        "category": "content",
+        "description": "Under \"Smash Bros Burgers\" in the \"Fastest near you\" carousel, the delivery fee renders as \"€NaN delivery\" instead of a valid numeric price, while neighboring cards show correct fees such as \"€0.90 delivery\" and \"€1.90 delivery\".",
+        "suggestion": "Fix the underlying data source for this restaurant and add a validation/fallback so missing or invalid delivery fees are displayed as a valid price (e.g. \"€0 delivery\") or hidden instead of showing NaN."
+      }
+    ]
+  },
+  "usage": {
+    "inputTokens": 2161,
+    "outputTokens": 565,
+    "reasoningTokens": 407,
+    "cachedInputTokens": 256,
+    "estimatedCost": 0.0013262999999999999,
+    "reportedCost": 0.00125974,
+    "durationSeconds": 3.5156957089999996
+  }
+}

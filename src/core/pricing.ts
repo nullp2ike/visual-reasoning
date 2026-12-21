@@ -145,6 +145,13 @@ const PRICING_TABLE: Record<string, ModelPricing> = {
     inputPricePerToken: 2 / PER_MILLION,
     outputPricePerToken: 10 / PER_MILLION,
   },
+  // Hydrogen's successor, at Hydrogen's rate. Verified 2026-12-21 against
+  // https://openrouter.ai/api/v1/models (google-ai-studio endpoint); flat
+  // across the 1M context.
+  [`${Provider.GOOGLE}:${Model.Google.GEMINI_4_HELIUM}`]: {
+    inputPricePerToken: 1.5 / PER_MILLION,
+    outputPricePerToken: 7.5 / PER_MILLION,
+  },
   // Flat across the full 1M context; not introductory.
   [`${Provider.GOOGLE}:${Model.Google.GEMINI_4_HYDROGEN}`]: {
     inputPricePerToken: 1.5 / PER_MILLION,
@@ -277,6 +284,20 @@ const PRICING_TABLE: Record<string, ModelPricing> = {
   [`${Provider.OPENROUTER}:${Model.OpenRouter.DEEPSEEK_V4_1_FLASH_1017}`]: {
     inputPricePerToken: 0.15 / PER_MILLION,
     outputPricePerToken: 0.6 / PER_MILLION,
+  },
+  // DeepSeek's own endpoint rate, verified 2026-12-21 against
+  // https://openrouter.ai/api/v1/models/deepseek/deepseek-v4.1-flash-1214/endpoints.
+  // Off-peak, with the same weekday doubling as 1017. Third-party hosts are
+  // cheaper, so OpenRouter's routing can bill less than this.
+  [`${Provider.OPENROUTER}:${Model.OpenRouter.DEEPSEEK_V4_1_FLASH_1214}`]: {
+    inputPricePerToken: 0.15 / PER_MILLION,
+    outputPricePerToken: 0.6 / PER_MILLION,
+  },
+  // Verified 2026-12-21: all three hosts (Io Net, DeepInfra, Inworld) charge
+  // the same rate.
+  [`${Provider.OPENROUTER}:${Model.OpenRouter.MUSE_GLIMMER_1_5}`]: {
+    inputPricePerToken: 0.3 / PER_MILLION,
+    outputPricePerToken: 1.2 / PER_MILLION,
   },
   [`${Provider.OPENROUTER}:${Model.OpenRouter.MINIMAX_M3_1_FLASH}`]: {
     inputPricePerToken: 0.15 / PER_MILLION,

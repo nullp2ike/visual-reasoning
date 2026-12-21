@@ -140,6 +140,12 @@ describe("calculateCost", () => {
     expect(cost).toBeCloseTo(0.000825, 10);
   });
 
+  it("calculates cost for google gemini-4-helium", () => {
+    const cost = calculateCost("google", "gemini-4-helium", 1000, 500);
+    // 1000 * (1.5/1M) + 500 * (7.5/1M) = 0.0015 + 0.00375 = 0.00525
+    expect(cost).toBeCloseTo(0.00525, 10);
+  });
+
   it("calculates cost for google gemini-4-neon", () => {
     const cost = calculateCost("google", "gemini-4-neon", 1000, 500);
     // 1000 * (3/1M) + 500 * (15/1M) = 0.003 + 0.0075 = 0.0105
@@ -240,6 +246,18 @@ describe("calculateCost", () => {
     const cost = calculateCost("openrouter", "deepseek/deepseek-v4.1-flash-1017", 1000, 500);
     // 1000 * (0.15/1M) + 500 * (0.6/1M) = 0.00015 + 0.0003 = 0.00045
     expect(cost).toBeCloseTo(0.00045, 10);
+  });
+
+  it("calculates cost for openrouter deepseek/deepseek-v4.1-flash-1214", () => {
+    const cost = calculateCost("openrouter", "deepseek/deepseek-v4.1-flash-1214", 1000, 500);
+    // 1000 * (0.15/1M) + 500 * (0.6/1M) = 0.00015 + 0.0003 = 0.00045
+    expect(cost).toBeCloseTo(0.00045, 10);
+  });
+
+  it("calculates cost for openrouter meta/muse-glimmer-1.5", () => {
+    const cost = calculateCost("openrouter", "meta/muse-glimmer-1.5", 1000, 500);
+    // 1000 * (0.3/1M) + 500 * (1.2/1M) = 0.0003 + 0.0006 = 0.0009
+    expect(cost).toBeCloseTo(0.0009, 10);
   });
 
   it("calculates cost for openrouter minimax/minimax-m3.1-flash", () => {
