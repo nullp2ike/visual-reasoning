@@ -1,4 +1,4 @@
-import type { ProviderName } from "./types.js";
+import type { LocateCoordinates, ProviderName } from "./types.js";
 
 // --- Reasoning effort constants ---
 
@@ -262,6 +262,35 @@ export const PROVIDER_DEFAULT_REASONING: Readonly<Record<ProviderName, string>> 
   google: "off",
   // Varies by upstream model; the driver sends no reasoning field unless configured.
   openrouter: "off",
+};
+
+// --- locate() ---
+
+/** How many candidates `locate()` returns when `maxMatches` is not set. */
+export const DEFAULT_LOCATE_MAX_MATCHES = 5;
+
+/**
+ * Upper bound of the normalized coordinate convention: 0 is the left or top
+ * edge of the image and this value is the right or bottom edge.
+ */
+export const LOCATE_NORMALIZED_SCALE = 1000;
+
+/**
+ * The coordinate convention `locate()` asks each provider's models to answer
+ * in when `coordinates` is `"auto"`. Normalized values do not depend on the
+ * pixel size the model actually sees, so they stay correct when a provider
+ * downscales the image again after the library has; pixel answers do not.
+ * Every provider therefore starts on `"normalized"`; a provider moves to
+ * `"pixels"` only once the locate benchmark shows its models are more accurate
+ * that way.
+ */
+export const PROVIDER_LOCATE_COORDINATES: Readonly<
+  Record<ProviderName, Exclude<LocateCoordinates, "auto">>
+> = {
+  anthropic: "normalized",
+  openai: "normalized",
+  google: "normalized",
+  openrouter: "normalized",
 };
 
 // --- Check name constants ---

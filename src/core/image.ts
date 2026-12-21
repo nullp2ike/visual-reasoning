@@ -3,7 +3,7 @@ import { extname } from "node:path";
 import sharp from "sharp";
 import { DEFAULT_MAX_IMAGE_DIMENSION } from "../constants.js";
 import { VisualAIImageError } from "../errors.js";
-import type { NormalizedImage, SupportedMimeType } from "../types.js";
+import type { ImageSize, NormalizedImage, SupportedMimeType } from "../types.js";
 import {
   decodeBase64,
   fetchToBuffer,
@@ -169,43 +169,32 @@ function loadFromBase64(input: string): { data: Buffer; mimeType: SupportedMimeT
   return { data, mimeType: mimeType ?? detectMimeType(data) };
 }
 
-export async function normalizeImage(
+async function loadImage(
   input: Buffer | Uint8Array | string,
-  maxDimension: number = DEFAULT_MAX_IMAGE_DIMENSION,
-): Promise<NormalizedImage> {
-  let data: Buffer;
-  let mimeType: SupportedMimeType;
-
+): Promise<{ data: Buffer; mimeType: SupportedMimeType }> {
   if (Buffer.isBuffer(input)) {
-    mimeType = detectMimeType(input);
-    data = input;
-  } else if (input instanceof Uint8Array) {
-    const buf = Buffer.from(input);
-    mimeType = detectMimeType(buf);
-    data = buf;
-  } else if (typeof input === "string") {
-    if (isUrl(input)) {
-      ({ data, mimeType } = await loadFromUrl(input));
-    } else if (isDataUrl(input)) {
-      ({ data, mimeType } = loadFromBase64(input));
-    } else if (looksLikeImageBase64(input)) {
-      ({ data, mimeType } = loadFromBase64(input));
-    } else if (isFilePath(input)) {
-      ({ data, mimeType } = await loadFromFilePath(input));
-    } else {
-      throw new VisualAIImageError(
-        `Unrecognized image input: "${input.slice(0, 80)}". ` +
-          `Expected a file path, URL, data URL, or base64-encoded image string.`,
-      );
-    }
-  } else {
+    return { data: input, mimeType: detectMimeType(input) };
+  }
+  if (input instanceof Uint8Array) {
+    const data = Buffer.from(input);
+    return { data, mimeType: detectMimeType(data) };
+  }
+  if (typeof input === "string") {
+    if (isUrl(input)) return loadFromUrl(input);
+    if (isDataUrl(input)) return loadFromBase64(input);
+    if (looksLikeImageBase64(input)) return loadFromBase64(input);
+    if (isFilePath(input)) return loadFromFilePath(input);
     throw new VisualAIImageError(
-      "Invalid image input: expected Buffer, Uint8Array, file path, URL, or base64 string",
+      `Unrecognized image input: "${input.slice(0, 80)}". ` +
+        `Expected a file path, URL, data URL, or base64-encoded image string.`,
     );
   }
+  throw new VisualAIImageError(
+    "Invalid image input: expected Buffer, Uint8Array, file path, URL, or base64 string",
+  );
+}
 
-  data = await resizeIfNeeded(data, mimeType, maxDimension);
-
+function toNormalizedImage(data: Buffer, mimeType: SupportedMimeType): NormalizedImage {
   let cachedBase64: string | undefined;
   return {
     data,
@@ -217,4 +206,52 @@ export async function normalizeImage(
       return cachedBase64;
     },
   };
+}
+
+export async function normalizeImage(
+  input: Buffer | Uint8Array | string,
+  maxDimension: number = DEFAULT_MAX_IMAGE_DIMENSION,
+): Promise<NormalizedImage> {
+  const { data, mimeType } = await loadImage(input);
+  return toNormalizedImage(await resizeIfNeeded(data, mimeType, maxDimension), mimeType);
+}
+
+async function readSize(data: Buffer): Promise<ImageSize> {
+  let width: number | undefined;
+  let height: number | undefined;
+  try {
+    ({ width, height } = await sharp(data).metadata());
+  } catch (err) {
+    throw new VisualAIImageError(
+      `Unable to read image dimensions: ${err instanceof Error ? err.message : String(err)}`,
+    );
+  }
+  if (width === undefined || height === undefined || width <= 0 || height <= 0) {
+    throw new VisualAIImageError("Unable to read image dimensions");
+  }
+  return { width, height };
+}
+
+/** A normalized image together with its pixel size before and after resizing. */
+export interface SizedImage {
+  image: NormalizedImage;
+  /** Size of the image as it was passed in. */
+  originalSize: ImageSize;
+  /** Size of the image the provider receives; smaller when it exceeded `maxDimension`. */
+  sentSize: ImageSize;
+}
+
+/**
+ * `normalizeImage()` for callers that map positions between the image a model
+ * sees and the image the user passed in, as `locate()` does.
+ */
+export async function normalizeImageWithSize(
+  input: Buffer | Uint8Array | string,
+  maxDimension: number = DEFAULT_MAX_IMAGE_DIMENSION,
+): Promise<SizedImage> {
+  const { data, mimeType } = await loadImage(input);
+  const originalSize = await readSize(data);
+  const resized = await resizeIfNeeded(data, mimeType, maxDimension);
+  const sentSize = resized === data ? originalSize : await readSize(resized);
+  return { image: toNormalizedImage(resized, mimeType), originalSize, sentSize };
 }

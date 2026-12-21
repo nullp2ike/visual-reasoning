@@ -17,6 +17,8 @@ describe("public API exports", () => {
     expect(mod.IssueCategorySchema).toBeDefined();
     expect(mod.StatementResultSchema).toBeDefined();
     expect(mod.UsageInfoSchema).toBeDefined();
+    expect(mod.LocateResultSchema).toBeDefined();
+    expect(mod.LocateMatchSchema).toBeDefined();
   });
 
   it("exports error classes", () => {

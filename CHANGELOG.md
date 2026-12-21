@@ -4,6 +4,20 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.34.0] - Unreleased
+
+### Added
+
+- **`locate(image, description)` finds an element from a text description and returns where to click it.** The result's `matches` lists every element that fits, most likely first, with equally likely matches running top to bottom and then left to right. Each match has a short `label`, a `point` in whole pixels of the image you passed in (whatever resizing the library applied before sending it), and the same point as 0-1 fractions in `normalized`, for clicking a surface that is not the screenshot's size. A description that fits nothing returns an empty `matches` array rather than throwing. `maxMatches` caps the list (default 5), and `instructions` works as on the other methods. Image input only.
+- **`locate()` rejects a point outside the image.** A model that answers in the wrong coordinate convention would otherwise produce a confident click in the wrong place, so the call throws `VisualAIResponseParseError` instead of clamping the point.
+- **An element location benchmark measures `locate()`** (`pnpm locate:run`, `pnpm locate:report`). It asks for 40 described elements across the `golden` screenshots, including elements a defect has moved, restyled, covered or removed, and scores the first returned point against hand-drawn clickable regions. Hit rate is reported beside the false-click rate on absent elements, broken down by how the description identifies the element. See [`bench/locate/README.md`](./bench/locate/README.md).
+- New exported types `LocateResult`, `LocateMatch`, `LocatePoint`, `LocateOptions`, `LocateCoordinates` and `ImageSize`, and schemas `LocateResultSchema`, `LocateMatchSchema` and `LocatePointSchema`.
+
+### Notes for upgraders
+
+- No breaking changes. `VisualAIClient` gains a `locate` method, so a hand-written object typed as `VisualAIClient` (a test double, for example) needs one too. No `VisualAIErrorCode` was added.
+- Every provider's models are currently asked for coordinates on a 0-1000 scale. The `coordinates` option exists to compare that with pixel coordinates, and the per-provider default may change in a later release; the returned `point` and `normalized` values keep their meaning either way.
+
 ## [0.33.0] - 2026-12-21
 
 ### Added

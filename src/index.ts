@@ -39,6 +39,12 @@ export type {
   UsageInfo,
   VisualAIConfig,
   ImageInput,
+  ImageSize,
+  LocateCoordinates,
+  LocateMatch,
+  LocateOptions,
+  LocatePoint,
+  LocateResult,
   MediaInput,
   FramesInput,
   TimestampedFrameInput,
@@ -72,6 +78,9 @@ export {
   IssueCategorySchema,
   StatementResultSchema,
   UsageInfoSchema,
+  LocateResultSchema,
+  LocateMatchSchema,
+  LocatePointSchema,
 } from "./types.js";
 
 // Errors

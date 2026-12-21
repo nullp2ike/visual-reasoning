@@ -17,10 +17,11 @@ Run all checks: `pnpm typecheck && pnpm lint && pnpm test && pnpm build`
 
 ## Benchmarks
 
-- **Two benchmarks share the datasets.** Defect discovery (`bench/discovery/`, `pnpm discovery:*`) asks one open question and is graded by an LLM judge. Assertion accuracy (`bench/assertion/`, `pnpm assertion:*`) sends true/false statements through `check()` and is graded by exact comparison. `pnpm bench:site` publishes both.
+- **Three benchmarks share the datasets.** Defect discovery (`bench/discovery/`, `pnpm discovery:*`) asks one open question and is graded by an LLM judge. Assertion accuracy (`bench/assertion/`, `pnpm assertion:*`) sends true/false statements through `check()` and is graded by exact comparison. Element location (`bench/locate/`, `pnpm locate:*`) sends one element description through `locate()` and tests the returned point against hand-drawn regions. `pnpm bench:site` publishes all that have scores.
 - **Assertion ground truth is `bench/datasets/<id>/assertions.json`.** Editing a statement's `default`, `flips`, `role`, `skip` or `category` regrades existing runs for free: re-run `pnpm assertion:report` only, and bump `revision`. Rewording a statement or changing its `batch` stales the calls that carried it; the next `pnpm assertion:run` re-runs just those. A change to the library's `check()` prompt never stales assertion runs: it marks them outdated, and `--refresh-outdated` re-runs them.
 - **Verify assertion truth by eye.** View every screenshot before adding or changing a statement. Truth cannot be inferred from a defect's name: on `golden` the `€NaN` fee is on a carousel card, not the card the filename suggests.
-- **Never import a bench `run.ts`.** Both run a sweep on import. Shared logic belongs in a module beside it.
+- **Location ground truth is `bench/datasets/<id>/targets.json`.** Editing a target's `boxes`, `overrides`, `kind` or a `note` regrades existing runs for free: re-run `pnpm locate:report` only, and bump `revision`. Rewording a `description` stales the calls that carried it. Run `pnpm locate:overlay` and look at the PNGs before changing a box. The coordinate convention (`normalized` or `pixels`) is part of a locate series' identity; `pnpm locate:run --pilot` compares the two, and that comparison is the only evidence for changing `PROVIDER_LOCATE_COORDINATES`.
+- **Never import a bench `run.ts`.** Each runs a sweep on import. Shared logic belongs in a module beside it.
 - **Score a newly added model with the default discovery judge only.** That is `judgeModel` in `bench/bench.config.ts`, currently `claude-haiku-5-5`: run `pnpm discovery:score` with no `--judge`. Run another judge only when asked to, with `--judge <id>`. Do not sweep every judge with tracked scores just because their files exist.
 - **A discovery dataset has exactly one prompt: `bench/datasets/<id>/prompt.md`.** There are no prompt variants and no `--prompt` flag. To benchmark a different wording, create a new dataset directory with its own `prompt.md` rather than editing an existing one: editing it changes the prompt hash, so the manifest guard refuses to run until `--force`, and the next `discovery:run` re-runs every cell for that dataset.
 
@@ -34,6 +35,7 @@ Run all checks: `pnpm typecheck && pnpm lint && pnpm test && pnpm build`
 - **ffmpeg deps ship with the library**: `fluent-ffmpeg`, `@ffmpeg-installer/ffmpeg`, and `@ffprobe-installer/ffprobe` are regular `dependencies` so video input works out of the box. They are still loaded via dynamic `import()` at first use — image-only flows must not import them eagerly, and the loader must surface a `VisualAIVideoError` if a module fails to resolve (e.g., unsupported platform binary, pruned install).
 - **Image handling**: Always validate image input type and format before sending to providers. Auto-resize to provider limits.
 - **Video handling**: Auto-detect via magic bytes / extension / data URL. Probe duration before any provider call and reject videos exceeding `maxDurationSeconds` — on both delivery paths. Providers that accept video natively (Google) implement the optional `ProviderDriver.sendVideoMessage` and receive a `NormalizedVideo`; `video.mode` (`auto` | `native` | `frames`) decides in `src/core/client.ts` and `normalizeMedia` returns `{ kind: "native-video" }` for that path, with `result.video` / `timestampReferences` instead of `result.frames` / `frameReferences`. Everywhere else sampled frames are passed to providers as ordinary `NormalizedImage`s — drivers must stay format-agnostic. Frames that did not visibly change from the preceding kept frame are dropped in `src/core/frame-dedupe.ts` (on by default, for both video and pre-sampled `FramesInput`) before `saveDebugFrames` and before the provider call; surviving frames get contiguous `Frame.index` values so `frameReferences` stay valid, and the timeline prompt must state how many were dropped.
+- **`locate()` coordinates**: Results are always in pixels of the image the caller passed in, mapped back from whatever the model saw (`normalizeImageWithSize` returns both sizes). The convention the model answers in comes from `PROVIDER_LOCATE_COORDINATES`; change a provider's entry only on locate-benchmark evidence. A coordinate outside its convention's range throws `VisualAIResponseParseError` — never clamp it.
 - **Errors over silent failures**: Throw typed errors (`VisualAIError` subclasses). Never swallow exceptions or return ambiguous results.
 - **Keep prompts in dedicated functions**: Prompt text lives in `src/core/prompt.ts` and `src/templates/*.ts`, not inline in provider drivers.
 
@@ -44,7 +46,7 @@ Run all checks: `pnpm typecheck && pnpm lint && pnpm test && pnpm build`
 - `src/templates/` — Built-in prompt templates
 - `src/types.ts` — Shared types and Zod schemas
 - `src/errors.ts` — Typed error classes
-- `bench/` — Benchmark harnesses (`discovery/`, `assertion/`, `video/`), their datasets and tracked results
+- `bench/` — Benchmark harnesses (`discovery/`, `assertion/`, `locate/`, `video/`), their datasets and tracked results
 - `tests/` — Mirrors src/ structure; `tests/bench/` mirrors `bench/`
 
 ## Naming conventions

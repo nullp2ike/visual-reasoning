@@ -61,6 +61,18 @@ export const AskImageResponseSchema = AskResponseSchema.omit({
 export const AskFramesResponseSchema = AskResponseSchema.omit({ timestampReferences: true });
 export const AskNativeVideoResponseSchema = AskResponseSchema.omit({ frameReferences: true });
 export const CompareResponseSchema = CompareResultSchema.omit({ usage: true });
+/**
+ * What `locate()` asks the model for: coordinates in whichever convention the
+ * prompt named, converted to image pixels by `toLocateMatches`. Key order is
+ * the order a strict structured-output provider writes them in, so the model
+ * decides which elements match (`reasoning`) before it commits to a point, and
+ * names each match (`label`) before pointing at it.
+ */
+export const LocateResponseSchema = z.object({
+  reasoning: z.string(),
+  matches: z.array(z.object({ label: z.string(), x: z.number(), y: z.number() })),
+});
+export type LocateResponse = z.infer<typeof LocateResponseSchema>;
 
 /**
  * Control characters other than tab, newline and carriage return. Nothing a
@@ -322,4 +334,8 @@ export function parseAskResponse(raw: string): Omit<AskResult, "usage"> {
 
 export function parseCompareResponse(raw: string): Omit<CompareResult, "usage"> {
   return parseResponse(raw, CompareResponseSchema);
+}
+
+export function parseLocateResponse(raw: string): LocateResponse {
+  return parseResponse(raw, LocateResponseSchema);
 }

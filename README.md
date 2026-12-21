@@ -252,6 +252,53 @@ Where `ChangeEntry` is:
 }
 ```
 
+### `ai.locate(image, description, options?)`
+
+Find an element from a text description and get the point where a click or tap reaches it. Image input only.
+
+```typescript
+const screenshot = await page.screenshot();
+const { matches } = await ai.locate(screenshot, 'The "Order now" button');
+
+const target = matches[0];
+if (!target) throw new Error("Order now button not found");
+
+// `normalized` is 0-1 across the image, so it maps onto any surface:
+// here a viewport in CSS pixels, whatever the device pixel ratio.
+const viewport = page.viewportSize()!;
+await page.mouse.click(target.normalized.x * viewport.width, target.normalized.y * viewport.height);
+```
+
+- **Every element that fits is returned**, most likely first. Equally likely matches run top to bottom, then left to right, so `'The "See all" link'` on a page with two of them returns both, the upper one first. Say which one you mean (`'The "See all" link next to "Popular right now"'`) to get one.
+- **Nothing found is an empty `matches` array**, not an error. Check its length before clicking.
+- **`point` is in pixels of the image you passed in**, whatever resizing the library applied before sending it. On a screenshot taken at device pixel ratio 1 you can click `point` directly; otherwise use `normalized`.
+- A model that answers with a point outside the image throws `VisualAIResponseParseError` instead of returning a clamped, wrong click.
+
+```typescript
+// Cap the candidates and add instructions
+const result = await ai.locate(screenshot, "A filter chip", {
+  maxMatches: 3,
+  instructions: ["Ignore the bottom navigation bar"],
+});
+```
+
+**Options:** `maxMatches` (default `5`), `instructions`, and `coordinates` (`"auto"` | `"normalized"` | `"pixels"`): the convention the model is asked to answer in. Leave it on `"auto"` unless you are comparing conventions; the result is in image pixels either way.
+
+**Returns:** `LocateResult`
+
+```typescript
+{
+  matches: {
+    label: string;                        // short name of the matched element
+    point: { x: number; y: number };      // whole pixels of the image you passed in
+    normalized: { x: number; y: number }; // the same point as 0-1 fractions of the image
+  }[];
+  reasoning: string;                      // which elements matched, or why none did
+  imageSize: { width: number; height: number }; // the pixel space `point` is in
+  usage?: UsageInfo;
+}
+```
+
 ### Template Methods
 
 Type-safe methods for common visual QA checks. All return `CheckResult`. Use `Accessibility`, `Layout`, and `Content` constants for IDE autocomplete.
@@ -559,6 +606,9 @@ import type {
   CompareResult,
   Frame,
   FrameDedupeOptions,
+  LocateMatch,
+  LocateOptions,
+  LocateResult,
   MediaInput,
   NativeVideoMetadata,
   VideoDeliveryMode,
@@ -735,15 +785,19 @@ against hand-labelled screenshots and publishes the results:
 
 **📊 [Live results — nullp2ike.github.io/visual-reasoning](https://nullp2ike.github.io/visual-reasoning/)**
 
-Two benchmarks run over the same screenshots and ask opposite questions:
+Three benchmarks run over the same screenshots, each asking a different question:
 
 - **[Defect discovery](https://nullp2ike.github.io/visual-reasoning/)** — given
   no hints, does the model find the defect? This is `ask()`.
 - **[Assertion accuracy](https://nullp2ike.github.io/visual-reasoning/assertion/)** —
   given an explicit claim, does the model confirm or reject it correctly? This is
   `check()`.
+- **[Element location](https://nullp2ike.github.io/visual-reasoning/locate/)** —
+  given a description of an element, does the model click the right place? This
+  is `locate()`. So far it holds a pilot on three Anthropic models, not a full
+  sweep.
 
-Both use the `golden` dataset: 18 screenshots of one screen, 17 with exactly one
+All use the `golden` dataset: 18 screenshots of one screen, 17 with exactly one
 deliberately seeded defect, plus a clean control.
 
 ### Defect discovery

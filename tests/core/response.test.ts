@@ -7,9 +7,11 @@ import {
   CheckImageResponseSchema,
   CheckResponseSchema,
   CheckVideoResponseSchema,
+  LocateResponseSchema,
   parseAskResponse,
   parseCheckResponse,
   parseCompareResponse,
+  parseLocateResponse,
   stripControlCharacters,
 } from "../../src/core/response.js";
 import { VisualAIResponseParseError } from "../../src/errors.js";
@@ -631,5 +633,49 @@ describe("near-valid JSON recovery", () => {
         }
       });
     }
+  });
+});
+
+describe("parseLocateResponse", () => {
+  it("parses reasoning and raw matches", () => {
+    const raw = JSON.stringify({
+      reasoning: "Two links match.",
+      matches: [
+        { label: "See all (Fastest)", x: 908, y: 381 },
+        { label: "See all (Popular)", x: 908, y: 571.5 },
+      ],
+    });
+    expect(parseLocateResponse(raw)).toEqual({
+      reasoning: "Two links match.",
+      matches: [
+        { label: "See all (Fastest)", x: 908, y: 381 },
+        { label: "See all (Popular)", x: 908, y: 571.5 },
+      ],
+    });
+  });
+
+  it("accepts an empty matches array and a fenced response", () => {
+    const raw = '```json\n{"reasoning":"Nothing fits.","matches":[]}\n```';
+    expect(parseLocateResponse(raw).matches).toEqual([]);
+  });
+
+  it("rejects a response without matches, or with a match missing a coordinate", () => {
+    expect(() => parseLocateResponse('{"reasoning":"x"}')).toThrow(VisualAIResponseParseError);
+    expect(() => parseLocateResponse('{"reasoning":"x","matches":[{"label":"a","x":1}]}')).toThrow(
+      VisualAIResponseParseError,
+    );
+    expect(() =>
+      parseLocateResponse('{"reasoning":"x","matches":[{"label":"a","x":"12","y":3}]}'),
+    ).toThrow(VisualAIResponseParseError);
+  });
+
+  it("requests reasoning before matches, and the label before its coordinates", () => {
+    const schema = zodToJsonSchema(LocateResponseSchema, { target: "openAi" }) as {
+      properties: { matches: { items: { properties: Record<string, unknown> } } };
+      required: string[];
+    };
+    expect(Object.keys(schema.properties)).toEqual(["reasoning", "matches"]);
+    expect(schema.required).toEqual(["reasoning", "matches"]);
+    expect(Object.keys(schema.properties.matches.items.properties)).toEqual(["label", "x", "y"]);
   });
 });

@@ -19,6 +19,8 @@ import type {
   FramesInput,
   ImageInput,
   LayoutOptions,
+  LocateOptions,
+  LocateResult,
   MediaInput,
   NativeVideoMetadata,
   NormalizedImage,
@@ -48,12 +50,15 @@ import {
   withErrorDebug,
 } from "./debug.js";
 import { DIFF_ALLOWED_MODELS, generateAiDiff } from "./diff.js";
-import { normalizeImage } from "./image.js";
+import { DEFAULT_LOCATE_MAX_MATCHES } from "../constants.js";
+import { normalizeImage, normalizeImageWithSize } from "./image.js";
+import { resolveLocateCoordinates, toLocateMatches } from "./locate.js";
 import { isFramesInput, isVideoInput, normalizeMedia, type NormalizedMedia } from "./media.js";
 import {
   buildAskPrompt,
   buildCheckPrompt,
   buildComparePrompt,
+  buildLocatePrompt,
   type MediaContext,
 } from "./prompt.js";
 import {
@@ -63,9 +68,11 @@ import {
   CheckImageResponseSchema,
   CheckVideoResponseSchema,
   CompareResponseSchema,
+  LocateResponseSchema,
   parseAskResponse,
   parseCheckResponse,
   parseCompareResponse,
+  parseLocateResponse,
 } from "./response.js";
 import { zodToJsonSchema } from "zod-to-json-schema";
 import type { z } from "zod";
@@ -172,6 +179,40 @@ export interface VisualAIClient {
    * ```
    */
   compare(imageA: ImageInput, imageB: ImageInput, options?: CompareOptions): Promise<CompareResult>;
+  /**
+   * Finds an element from a text description and returns where to click it.
+   * Image input only.
+   *
+   * Every element that fits the description is returned, most likely first;
+   * equally likely matches run top to bottom, then left to right. A
+   * description that fits nothing returns an empty `matches` array rather than
+   * throwing, so check its length before clicking.
+   *
+   * Points are in pixels of the image as passed in, whatever resizing the
+   * library applied before sending it. Each match also carries the point as
+   * 0-1 fractions of the image, for surfaces measured in other units.
+   *
+   * @param image Image source as a buffer, URL, file path, or base64 string.
+   * @param description What to find, for example `'The "Order now" button'`.
+   * @param options Optional instructions, a cap on candidates, and the coordinate convention.
+   * @returns The matching elements with a click point each.
+   * @throws {VisualAIConfigError} When the description is empty or an option is invalid.
+   * @throws {VisualAIImageError} When the image cannot be loaded or decoded.
+   * @throws {VisualAIResponseParseError} When the model returns a point outside the image.
+   * @throws {VisualAIError} When the provider rejects the request or returns invalid output.
+   * @example
+   * ```ts
+   * const { matches } = await client.locate(await page.screenshot(), 'The "Order now" button');
+   * const target = matches[0];
+   * if (!target) throw new Error("Order now button not found");
+   * const viewport = page.viewportSize()!;
+   * await page.mouse.click(
+   *   target.normalized.x * viewport.width,
+   *   target.normalized.y * viewport.height,
+   * );
+   * ```
+   */
+  locate(image: ImageInput, description: string, options?: LocateOptions): Promise<LocateResult>;
   /**
    * Checks that the listed elements are visible in an image. Image input only —
    * template helpers do not accept video input; use `check()` for video.
@@ -302,6 +343,7 @@ const askSchemaOptionsByMedia = {
   "native-video": toSchemaOptions(AskNativeVideoResponseSchema),
 } as const satisfies Record<MediaContext["kind"], SendMessageOptions>;
 const compareSchemaOptions = toSchemaOptions(CompareResponseSchema);
+const locateSchemaOptions = toSchemaOptions(LocateResponseSchema);
 
 /** Media-derived fields spread onto a `check()` / `ask()` result. */
 interface MediaResultMetadata {
@@ -587,6 +629,49 @@ export function visualAI(config: VisualAIConfig = {}): VisualAIClient {
           ...result,
           ...(diffImage ? { diffImage } : {}),
           usage: processUsage("compare", response.usage, response.durationSeconds, resolvedConfig),
+        };
+      });
+    },
+
+    async locate(image, description, options) {
+      if (description.trim().length === 0) {
+        throw new VisualAIConfigError("A description is required for locate()");
+      }
+      const maxMatches = options?.maxMatches ?? DEFAULT_LOCATE_MAX_MATCHES;
+      if (!Number.isInteger(maxMatches) || maxMatches < 1) {
+        throw new VisualAIConfigError(
+          `locate() maxMatches must be a positive integer, got ${maxMatches}`,
+        );
+      }
+      const coordinates = resolveLocateCoordinates(options?.coordinates, resolvedConfig.provider);
+
+      return withErrorDebug(resolvedConfig, "locate", async () => {
+        const {
+          image: img,
+          originalSize,
+          sentSize,
+        } = await normalizeImageWithSize(image, maxImageDimension);
+        const prompt = buildLocatePrompt(description, {
+          coordinates,
+          imageSize: sentSize,
+          maxMatches,
+          instructions: options?.instructions,
+        });
+        debugLog(resolvedConfig, "locate prompt", prompt, "prompt");
+
+        const response = await timedSendMessage(driver, [img], prompt, locateSchemaOptions);
+        debugLog(resolvedConfig, "locate response", response.text, "response");
+
+        const parsed = parseLocateResponse(response.text);
+        return {
+          matches: toLocateMatches(
+            parsed.matches,
+            { coordinates, sentSize, originalSize, maxMatches },
+            response.text,
+          ),
+          reasoning: parsed.reasoning,
+          imageSize: originalSize,
+          usage: processUsage("locate", response.usage, response.durationSeconds, resolvedConfig),
         };
       });
     },

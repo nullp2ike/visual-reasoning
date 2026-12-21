@@ -8,6 +8,7 @@ import {
   DEFAULT_MODELS,
   VALID_PROVIDERS,
   MODEL_TO_PROVIDER,
+  PROVIDER_LOCATE_COORDINATES,
 } from "../src/constants.js";
 
 describe("Provider", () => {
@@ -222,5 +223,14 @@ describe("VALID_PROVIDERS", () => {
 
   it("has the same length as Provider keys", () => {
     expect(VALID_PROVIDERS).toHaveLength(Object.keys(Provider).length);
+  });
+});
+
+describe("PROVIDER_LOCATE_COORDINATES", () => {
+  it("names a concrete convention for every provider", () => {
+    expect(Object.keys(PROVIDER_LOCATE_COORDINATES).sort()).toEqual([...VALID_PROVIDERS].sort());
+    for (const convention of Object.values(PROVIDER_LOCATE_COORDINATES)) {
+      expect(["normalized", "pixels"]).toContain(convention);
+    }
   });
 });

@@ -1,7 +1,8 @@
 name: Pages
 
 # Publishes the golden benchmark reports as a static site: defect discovery at
-# the root and assertion accuracy under assertion/. Only the `golden` dataset
+# the root, assertion accuracy under assertion/ and element location under
+# locate/. Only the `golden` dataset
 # is publishable (PUBLISHABLE_DATASETS in bench/discovery/src/site.ts); the
 # `private` dataset is never tracked anyway.
 on:
@@ -10,9 +11,11 @@ on:
     paths:
       - "bench/results/golden/discovery/**"
       - "bench/results/golden/assertion/**"
+      - "bench/results/golden/locate/**"
       - "bench/datasets/golden/**"
       - "bench/discovery/src/**"
       - "bench/assertion/**"
+      - "bench/locate/**"
       - "bench/shared/**"
       - "bench/bench.config.ts"
       - "bench/pages.ts"

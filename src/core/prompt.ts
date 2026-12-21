@@ -1,3 +1,6 @@
+import { LOCATE_NORMALIZED_SCALE } from "../constants.js";
+import type { ImageSize, LocateCoordinates } from "../types.js";
+
 const JSON_INSTRUCTIONS = `
 IMPORTANT: You MUST respond with valid JSON only. No markdown, no code blocks, no extra text.
 `;
@@ -367,6 +370,65 @@ export function buildAskPrompt(userPrompt: string, options?: AskPromptOptions): 
         ? ASK_OUTPUT_SCHEMA_NATIVE_VIDEO
         : ASK_OUTPUT_SCHEMA_IMAGE,
   );
+
+  return sections.join("\n\n");
+}
+
+const LOCATE_ROLE =
+  "You are a UI automation assistant. Find the element described below in the provided screenshot and give the point where a click or tap would activate it.";
+
+export interface LocatePromptOptions {
+  /** The convention the model answers in. */
+  readonly coordinates: Exclude<LocateCoordinates, "auto">;
+  /** Pixel size of the image as sent. Stated in the prompt for the pixel convention only. */
+  readonly imageSize: ImageSize;
+  readonly maxMatches: number;
+  readonly instructions?: readonly string[];
+}
+
+function buildLocateCoordinatesSection(
+  coordinates: Exclude<LocateCoordinates, "auto">,
+  imageSize: ImageSize,
+): string {
+  if (coordinates === "pixels") {
+    return `Coordinates: the image is ${imageSize.width} pixels wide and ${imageSize.height} pixels tall. Give "x" and "y" as whole pixel coordinates in this image. (0, 0) is the top-left corner; "x" grows to the right up to ${imageSize.width} and "y" grows downward up to ${imageSize.height}.`;
+  }
+  return `Coordinates: give "x" and "y" as whole numbers from 0 to ${LOCATE_NORMALIZED_SCALE}, relative to the image. "x" is the horizontal position, 0 at the left edge and ${LOCATE_NORMALIZED_SCALE} at the right edge. "y" is the vertical position, 0 at the top edge and ${LOCATE_NORMALIZED_SCALE} at the bottom edge.`;
+}
+
+/**
+ * Prompt for `locate()`. The JSON keys are listed in the order the response
+ * schema requests them: the reasoning settles which elements match before any
+ * coordinate is written, and each match is named before it is pointed at.
+ */
+export function buildLocatePrompt(description: string, options: LocatePromptOptions): string {
+  const cap = `up to ${options.maxMatches} ${options.maxMatches === 1 ? "match" : "matches"}`;
+  const sections = [LOCATE_ROLE];
+
+  if (options.instructions && options.instructions.length > 0) {
+    sections.push(buildInstructionsSection(options.instructions));
+  }
+
+  sections.push(`Element to locate: ${description}`);
+  sections.push(`Rules:
+- Return one match for every element on screen that fits the description, ${cap}. If the description fits several elements, return each of them; if it singles one out, return only that one.
+- Order matches from most to least likely. Order equally likely matches top to bottom, then left to right.
+- Return at most one match per element.
+- For each match give the centre of the element's clickable area: the middle of the button, field, chip, tab, link or card. Not its edge, and not a point that is merely near it.
+- If no element on screen fits the description, return an empty "matches" array. Do not guess, and do not return a similar or nearby element instead.`);
+  sections.push(buildLocateCoordinatesSection(options.coordinates, options.imageSize));
+  sections.push(`Respond with a JSON object matching this exact structure:
+{
+  "reasoning": string,   // one or two sentences: which elements fit the description, or why none does
+  "matches": [           // most likely first; empty if nothing fits
+    {
+      "label": string,   // short name of the matched element, enough to tell matches apart
+      "x": number,
+      "y": number
+    }
+  ]
+}
+${JSON_INSTRUCTIONS}`);
 
   return sections.join("\n\n");
 }

@@ -213,6 +213,67 @@ export type AskResult = Omit<
   video?: NativeVideoMetadata;
 };
 
+// --- locate() result ---
+
+/** A position in an image, `x` from the left edge and `y` from the top edge. */
+export const LocatePointSchema = z.object({ x: z.number(), y: z.number() });
+
+/** A position in an image. */
+export type LocatePoint = z.infer<typeof LocatePointSchema>;
+
+/** Zod schema for one element `locate()` found. */
+export const LocateMatchSchema = z.object({
+  /** Short name of the matched element, enough to tell several matches apart. */
+  label: z.string(),
+  /**
+   * Where a click or tap reaches the element, in whole pixels of the image as
+   * it was passed in (before any resizing the library did).
+   */
+  point: LocatePointSchema,
+  /**
+   * The same point as fractions of the image's width and height, 0 to 1. Use
+   * it when the surface you click on is not the screenshot's size, for example
+   * a viewport measured in CSS pixels on a high-density display.
+   */
+  normalized: LocatePointSchema,
+});
+
+/** One element `locate()` found. */
+export type LocateMatch = z.infer<typeof LocateMatchSchema>;
+
+/** Zod schema for results returned by `locate()`. */
+export const LocateResultSchema = z.object({
+  /**
+   * Every element that fits the description, most likely first; equally
+   * likely matches run top to bottom, then left to right. Empty when no
+   * element on screen fits.
+   */
+  matches: z.array(LocateMatchSchema),
+  /** Which elements the model matched, or why it matched none. */
+  reasoning: z.string(),
+  /** Pixel size of the image that was passed in. `point` values are in this space. */
+  imageSize: z.object({
+    width: z.number().int().positive(),
+    height: z.number().int().positive(),
+  }),
+  usage: UsageInfoSchema.optional(),
+});
+
+/** Result returned by `locate()`. */
+export type LocateResult = z.infer<typeof LocateResultSchema>;
+
+/** Pixel dimensions of an image. */
+export type ImageSize = LocateResult["imageSize"];
+
+/**
+ * The coordinate convention `locate()` asks the model to answer in.
+ * `"normalized"` is 0 to 1000 across each axis; `"pixels"` is pixels of the
+ * image as sent to the provider. `"auto"` picks the convention the configured
+ * provider's models are most accurate with. The result is in original-image
+ * pixels whichever is used.
+ */
+export type LocateCoordinates = "auto" | "normalized" | "pixels";
+
 // --- Image / media input ---
 
 /** Supported input shapes for image arguments accepted by the client. */
@@ -348,6 +409,22 @@ export interface AskOptions {
    * Ignored for image inputs. See `VideoSamplingOptions` for defaults.
    */
   video?: VideoSamplingOptions;
+}
+
+/** Options for `locate()`. */
+export interface LocateOptions {
+  instructions?: readonly string[];
+  /**
+   * The most candidates to return. Defaults to 5. A description that fits
+   * more elements than this returns the likeliest ones.
+   */
+  maxMatches?: number;
+  /**
+   * Coordinate convention the model is asked to answer in. Defaults to
+   * `"auto"`. Change it only to compare conventions: the result is in
+   * original-image pixels either way.
+   */
+  coordinates?: LocateCoordinates;
 }
 
 // --- Diff image types ---

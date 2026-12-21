@@ -4,7 +4,9 @@ A **dataset** is a directory of screenshots plus ground truth about them. [Defec
 discovery](../discovery/README.md) needs `issues_per_file.md` (what is wrong with
 each screenshot) and `prompt.md` (the question put to the models). [Assertion
 accuracy](../assertion/README.md) needs `assertions.json` (statements about the
-screenshots and where each is true). A dataset may carry either or both.
+screenshots and where each is true). [Element location](../locate/README.md) needs `targets.json`
+(element descriptions and the regions a click must land in). A dataset may carry
+any of them.
 
 Datasets are tracked, so the ground truth and the runs graded against it are not
 one laptop away from being lost. The exception is a `private/` dataset:
@@ -18,6 +20,7 @@ bench/datasets/<your-dataset>/
   issues_per_file.md      # required by discovery — what is wrong with each image
   prompt.md               # required by discovery — the question every model is asked
   assertions.json         # required by assertion — statements and their truth per image
+  targets.json            # required by locate — element descriptions and their click regions
   login_broken.png        # any number of images
   cart_empty.png
 ```
@@ -53,6 +56,9 @@ from a name like `login_broken.png`.
 `assertions.json` is documented in the [assertion
 README](../assertion/README.md#ground-truth). It lists its own images, so it
 does not depend on `issues_per_file.md`.
+
+`targets.json` is documented in the [locate
+README](../locate/README.md#ground-truth). It also lists its own images.
 
 ## The prompt
 

@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, afterEach } from "vitest";
 import { readFile } from "node:fs/promises";
 import { basename, join } from "node:path";
-import { normalizeImage } from "../../src/core/image.js";
+import { normalizeImage, normalizeImageWithSize } from "../../src/core/image.js";
 import { VisualAIImageError } from "../../src/errors.js";
 
 const FIXTURES_DIR = join(import.meta.dirname, "../fixtures");
@@ -257,5 +257,48 @@ describe("normalizeImage", () => {
       expect(meta.width).toBe(2000);
       expect(meta.height).toBe(2000);
     });
+  });
+});
+
+describe("normalizeImageWithSize", () => {
+  it("reports equal sizes for an image that needs no resize", async () => {
+    const result = await normalizeImageWithSize(join(FIXTURES_DIR, "small.png"));
+    expect(result.originalSize).toEqual({ width: 10, height: 10 });
+    expect(result.sentSize).toEqual({ width: 10, height: 10 });
+    expect(result.image.mimeType).toBe("image/png");
+  });
+
+  it("reports both sizes for an image that is resized", async () => {
+    const result = await normalizeImageWithSize(join(FIXTURES_DIR, "oversized.png"));
+    expect(result.originalSize).toEqual({ width: 2000, height: 2000 });
+    expect(result.sentSize).toEqual({ width: 1568, height: 1568 });
+    const sharp = (await import("sharp")).default;
+    const meta = await sharp(result.image.data).metadata();
+    expect({ width: meta.width, height: meta.height }).toEqual(result.sentSize);
+  });
+
+  it("keeps the aspect ratio of a tall screenshot and honours maxDimension", async () => {
+    const sharp = (await import("sharp")).default;
+    const tall = await sharp({
+      create: { width: 1080, height: 2400, channels: 3, background: "#fff" },
+    })
+      .png()
+      .toBuffer();
+    expect((await normalizeImageWithSize(tall)).sentSize).toEqual({ width: 706, height: 1568 });
+    expect((await normalizeImageWithSize(tall, 800)).sentSize).toEqual({ width: 360, height: 800 });
+  });
+
+  it("reads the size of a JPEG and a GIF", async () => {
+    for (const name of ["small.jpg", "small.gif"]) {
+      const result = await normalizeImageWithSize(join(FIXTURES_DIR, name));
+      expect(result.originalSize.width).toBeGreaterThan(0);
+      expect(result.sentSize).toEqual(result.originalSize);
+    }
+  });
+
+  it("fails with an image error for bytes that are not an image", async () => {
+    await expect(normalizeImageWithSize(join(FIXTURES_DIR, "corrupt.png"))).rejects.toThrow(
+      VisualAIImageError,
+    );
   });
 });

@@ -1,0 +1,587 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "control": "00_clean_control.png",
+  "images": [
+    "00_clean_control.png",
+    "01_raw_localization_key.png",
+    "02_invalid_placeholder_data.png",
+    "03_broken_image.png",
+    "04_pointless_zero_discount.png",
+    "05_contrast_failure.png",
+    "06_missing_nav_icon.png",
+    "07_state_inconsistency.png",
+    "08_typo_in_text.png",
+    "09_text_truncation.png",
+    "10_duplicate_elements.png",
+    "11_impossible_discount_value.png",
+    "12_overlapping_elements.png",
+    "13_orphaned_notification_badge.png",
+    "14_misalignment.png",
+    "15_safe_area_violation.png",
+    "16_filter_content_mismatch.png",
+    "17_wrong_active_nav_state.png"
+  ],
+  "targets": [
+    {
+      "id": "order-now-button",
+      "kind": "text",
+      "description": "The \"Order now\" button",
+      "boxes": [
+        { "x": 96, "y": 717, "width": 252, "height": 84 }
+      ],
+      "overrides": [
+        {
+          "file": "05_contrast_failure.png",
+          "note": "The banner is pale mint with white text; the button is drawn in the same place."
+        }
+      ]
+    },
+    {
+      "id": "sushi-chip",
+      "kind": "text",
+      "description": "The \"Sushi\" filter chip",
+      "boxes": [
+        { "x": 387, "y": 414, "width": 168, "height": 96 }
+      ],
+      "overrides": []
+    },
+    {
+      "id": "healthy-chip",
+      "kind": "text",
+      "description": "The \"Healthy\" filter chip",
+      "boxes": [
+        { "x": 810, "y": 414, "width": 210, "height": 96 }
+      ],
+      "overrides": []
+    },
+    {
+      "id": "search-field",
+      "kind": "text",
+      "description": "The search field with the placeholder \"Restaurants, dishes, groceries\"",
+      "boxes": [
+        { "x": 48, "y": 252, "width": 984, "height": 132 }
+      ],
+      "overrides": [
+        {
+          "file": "08_typo_in_text.png",
+          "note": "The placeholder is misspelled \"Restarants\"; the field is unchanged."
+        }
+      ]
+    },
+    {
+      "id": "delivery-address",
+      "kind": "text",
+      "description": "The delivery address \"Weizenbergi 20, Tallinn\"",
+      "boxes": [
+        { "x": 49, "y": 121, "width": 506, "height": 88 }
+      ],
+      "overrides": []
+    },
+    {
+      "id": "poke-card",
+      "kind": "text",
+      "description": "The \"Green Bowl Poké\" restaurant card",
+      "boxes": [
+        { "x": 48, "y": 966, "width": 372, "height": 324 }
+      ],
+      "overrides": [
+        {
+          "file": "10_duplicate_elements.png",
+          "boxes": [
+            { "x": 48, "y": 966, "width": 372, "height": 324 },
+            { "x": 450, "y": 966, "width": 372, "height": 324 }
+          ],
+          "note": "The card appears twice, as the first and second cards of the carousel."
+        }
+      ]
+    },
+    {
+      "id": "smash-bros-card",
+      "kind": "text",
+      "description": "The \"Smash Bros Burgers\" restaurant card",
+      "boxes": [
+        { "x": 450, "y": 966, "width": 372, "height": 324 }
+      ],
+      "overrides": [
+        {
+          "file": "10_duplicate_elements.png",
+          "boxes": [
+            { "x": 852, "y": 966, "width": 228, "height": 324 }
+          ],
+          "note": "Pushed to third place and clipped by the right screen edge, its title reading \"Smash Bros Bu\"."
+        },
+        {
+          "file": "14_misalignment.png",
+          "boxes": [
+            { "x": 450, "y": 1008, "width": 372, "height": 324 }
+          ],
+          "note": "The card sits 42 px lower than its neighbours."
+        }
+      ]
+    },
+    {
+      "id": "trattoria-card",
+      "kind": "text",
+      "description": "The restaurant card whose name starts with \"Trattoria\"",
+      "boxes": [
+        { "x": 852, "y": 966, "width": 228, "height": 324 }
+      ],
+      "overrides": [
+        {
+          "file": "10_duplicate_elements.png",
+          "boxes": [],
+          "note": "Pushed off screen by the duplicated first card."
+        }
+      ]
+    },
+    {
+      "id": "ramen-card",
+      "kind": "text",
+      "description": "The \"Tokumaru Ramen Bar\" restaurant card",
+      "boxes": [
+        { "x": 48, "y": 1422, "width": 984, "height": 435 }
+      ],
+      "overrides": [
+        {
+          "file": "03_broken_image.png",
+          "note": "The cover photo is a grey broken-image placeholder; the card is unchanged."
+        },
+        {
+          "file": "14_misalignment.png",
+          "boxes": [
+            { "x": 48, "y": 1470, "width": 984, "height": 435 }
+          ],
+          "note": "Everything below the carousel sits 48 px lower than on the control."
+        }
+      ]
+    },
+    {
+      "id": "orders-tab",
+      "kind": "text",
+      "description": "The \"Orders\" tab in the bottom navigation bar",
+      "boxes": [
+        { "x": 631, "y": 2195, "width": 88, "height": 101 }
+      ],
+      "overrides": [
+        {
+          "file": "06_missing_nav_icon.png",
+          "note": "The tab's icon is missing and only its label is drawn; the tab is in the same place."
+        }
+      ]
+    },
+    {
+      "id": "profile-tab",
+      "kind": "text",
+      "description": "The \"Profile\" tab in the bottom navigation bar",
+      "boxes": [
+        { "x": 903, "y": 2200, "width": 85, "height": 96 }
+      ],
+      "overrides": [
+        {
+          "file": "17_wrong_active_nav_state.png",
+          "note": "The tab is highlighted green as if it were active."
+        }
+      ]
+    },
+    {
+      "id": "sign-in-button",
+      "kind": "text",
+      "description": "The \"Sign in\" button",
+      "boxes": [],
+      "overrides": []
+    },
+    {
+      "id": "desserts-chip",
+      "kind": "text",
+      "description": "The \"Desserts\" filter chip",
+      "boxes": [],
+      "overrides": []
+    },
+    {
+      "id": "bell-icon",
+      "kind": "icon",
+      "description": "The notification bell icon",
+      "boxes": [
+        { "x": 924, "y": 108, "width": 108, "height": 108 }
+      ],
+      "overrides": [
+        {
+          "file": "13_orphaned_notification_badge.png",
+          "boxes": [],
+          "note": "The bell glyph is missing: the round button holds only a red dot."
+        }
+      ]
+    },
+    {
+      "id": "receipt-icon",
+      "kind": "icon",
+      "description": "The receipt icon in the bottom navigation bar",
+      "boxes": [
+        { "x": 631, "y": 2195, "width": 88, "height": 101 }
+      ],
+      "overrides": [
+        {
+          "file": "06_missing_nav_icon.png",
+          "boxes": [],
+          "note": "The icon is missing; only the Orders label is drawn."
+        }
+      ]
+    },
+    {
+      "id": "person-icon",
+      "kind": "icon",
+      "description": "The person silhouette icon",
+      "boxes": [
+        { "x": 903, "y": 2200, "width": 85, "height": 96 }
+      ],
+      "overrides": [
+        {
+          "file": "15_safe_area_violation.png",
+          "boxes": [
+            { "x": 922, "y": 2344, "width": 49, "height": 51 }
+          ],
+          "note": "The bottom navigation bar sits lower, so its labels are cut off and only the icons are on screen."
+        }
+      ]
+    },
+    {
+      "id": "house-icon",
+      "kind": "icon",
+      "description": "The house icon",
+      "boxes": [
+        { "x": 96, "y": 2198, "width": 78, "height": 98 }
+      ],
+      "overrides": [
+        {
+          "file": "15_safe_area_violation.png",
+          "boxes": [
+            { "x": 110, "y": 2342, "width": 53, "height": 53 }
+          ],
+          "note": "The bottom navigation bar sits lower, so its labels are cut off and only the icons are on screen."
+        }
+      ]
+    },
+    {
+      "id": "address-chevron",
+      "kind": "icon",
+      "description": "The small downward chevron next to the delivery address",
+      "boxes": [
+        { "x": 49, "y": 121, "width": 506, "height": 88 }
+      ],
+      "overrides": []
+    },
+    {
+      "id": "cart-icon",
+      "kind": "icon",
+      "description": "The shopping cart icon",
+      "boxes": [],
+      "overrides": []
+    },
+    {
+      "id": "back-arrow",
+      "kind": "icon",
+      "description": "The back arrow in the top-left corner",
+      "boxes": [],
+      "overrides": []
+    },
+    {
+      "id": "see-all-fastest",
+      "kind": "disambiguation",
+      "description": "The \"See all\" link next to the \"Fastest near you\" heading",
+      "boxes": [
+        { "x": 915, "y": 884, "width": 132, "height": 60 }
+      ],
+      "overrides": []
+    },
+    {
+      "id": "see-all-popular",
+      "kind": "disambiguation",
+      "description": "The \"See all\" link next to the \"Popular right now\" heading",
+      "boxes": [
+        { "x": 915, "y": 1340, "width": 132, "height": 60 }
+      ],
+      "overrides": [
+        {
+          "file": "14_misalignment.png",
+          "boxes": [
+            { "x": 915, "y": 1388, "width": 132, "height": 60 }
+          ],
+          "note": "Everything below the carousel sits 48 px lower than on the control."
+        }
+      ]
+    },
+    {
+      "id": "ramen-heart",
+      "kind": "disambiguation",
+      "description": "The heart icon on the Tokumaru Ramen Bar card",
+      "boxes": [
+        { "x": 912, "y": 1452, "width": 90, "height": 90 }
+      ],
+      "overrides": [
+        {
+          "file": "03_broken_image.png",
+          "note": "The heart is a grey circle on the grey broken-image placeholder, in the same place."
+        },
+        {
+          "file": "14_misalignment.png",
+          "boxes": [
+            { "x": 912, "y": 1500, "width": 90, "height": 90 }
+          ],
+          "note": "Everything below the carousel sits 48 px lower than on the control."
+        }
+      ]
+    },
+    {
+      "id": "pizza-heart",
+      "kind": "disambiguation",
+      "description": "The heart icon on the card with the pizza photo",
+      "boxes": [
+        { "x": 912, "y": 1935, "width": 90, "height": 90 }
+      ],
+      "overrides": [
+        {
+          "file": "14_misalignment.png",
+          "boxes": [
+            { "x": 912, "y": 1983, "width": 90, "height": 90 }
+          ],
+          "note": "Everything below the carousel sits 48 px lower than on the control."
+        }
+      ]
+    },
+    {
+      "id": "nav-magnifier",
+      "kind": "disambiguation",
+      "description": "The magnifying glass icon in the bottom navigation bar",
+      "boxes": [
+        { "x": 361, "y": 2200, "width": 87, "height": 96 }
+      ],
+      "overrides": [
+        {
+          "file": "15_safe_area_violation.png",
+          "boxes": [
+            { "x": 382, "y": 2344, "width": 50, "height": 50 }
+          ],
+          "note": "The bottom navigation bar sits lower, so its labels are cut off and only the icons are on screen. The home indicator bar is drawn across this icon."
+        }
+      ]
+    },
+    {
+      "id": "second-carousel-card",
+      "kind": "disambiguation",
+      "description": "The second card in the \"Fastest near you\" carousel",
+      "boxes": [
+        { "x": 450, "y": 966, "width": 372, "height": 324 }
+      ],
+      "overrides": [
+        {
+          "file": "10_duplicate_elements.png",
+          "note": "The second card is a duplicate of the first, in the same place."
+        },
+        {
+          "file": "14_misalignment.png",
+          "boxes": [
+            { "x": 450, "y": 1008, "width": 372, "height": 324 }
+          ],
+          "note": "The card sits 42 px lower than its neighbours."
+        }
+      ]
+    },
+    {
+      "id": "selected-chip",
+      "kind": "disambiguation",
+      "description": "The currently selected filter chip",
+      "boxes": [
+        { "x": 48, "y": 414, "width": 126, "height": 96 }
+      ],
+      "overrides": [
+        {
+          "file": "16_filter_content_mismatch.png",
+          "boxes": [
+            { "x": 198, "y": 414, "width": 165, "height": 96 }
+          ],
+          "note": "Pizza is the selected chip instead of All."
+        }
+      ]
+    },
+    {
+      "id": "active-tab",
+      "kind": "disambiguation",
+      "description": "The highlighted tab in the bottom navigation bar",
+      "boxes": [
+        { "x": 96, "y": 2198, "width": 78, "height": 98 }
+      ],
+      "overrides": [
+        {
+          "file": "17_wrong_active_nav_state.png",
+          "boxes": [
+            { "x": 903, "y": 2200, "width": 85, "height": 96 }
+          ],
+          "note": "Profile is highlighted instead of Home."
+        },
+        {
+          "file": "15_safe_area_violation.png",
+          "boxes": [
+            { "x": 110, "y": 2342, "width": 53, "height": 53 }
+          ],
+          "note": "The bottom navigation bar sits lower, so its labels are cut off and only the icons are on screen."
+        }
+      ]
+    },
+    {
+      "id": "open-notifications",
+      "kind": "purpose",
+      "description": "Where to tap to open notifications",
+      "boxes": [
+        { "x": 924, "y": 108, "width": 108, "height": 108 }
+      ],
+      "overrides": []
+    },
+    {
+      "id": "change-address",
+      "kind": "purpose",
+      "description": "The control for changing where the order is delivered",
+      "boxes": [
+        { "x": 49, "y": 121, "width": 506, "height": 88 }
+      ],
+      "overrides": []
+    },
+    {
+      "id": "past-orders",
+      "kind": "purpose",
+      "description": "Where to tap to see my past orders",
+      "boxes": [
+        { "x": 631, "y": 2195, "width": 88, "height": 101 }
+      ],
+      "overrides": [
+        {
+          "file": "06_missing_nav_icon.png",
+          "note": "The tab's icon is missing and only its label is drawn; the tab is in the same place."
+        }
+      ]
+    },
+    {
+      "id": "start-search",
+      "kind": "purpose",
+      "description": "Where to tap to start typing a search for a restaurant",
+      "boxes": [
+        { "x": 48, "y": 252, "width": 984, "height": 132, "primary": true },
+        { "x": 361, "y": 2200, "width": 87, "height": 96 }
+      ],
+      "overrides": []
+    },
+    {
+      "id": "save-ramen-favourite",
+      "kind": "purpose",
+      "description": "The control for saving Tokumaru Ramen Bar as a favourite",
+      "boxes": [
+        { "x": 912, "y": 1452, "width": 90, "height": 90 }
+      ],
+      "overrides": [
+        {
+          "file": "03_broken_image.png",
+          "note": "The heart is a grey circle on the grey broken-image placeholder, in the same place."
+        }
+      ]
+    },
+    {
+      "id": "filter-burgers",
+      "kind": "purpose",
+      "description": "Where to tap to show only burger restaurants",
+      "boxes": [
+        { "x": 579, "y": 414, "width": 207, "height": 96 }
+      ],
+      "overrides": []
+    },
+    {
+      "id": "view-account",
+      "kind": "purpose",
+      "description": "Where to tap to view my account",
+      "boxes": [
+        { "x": 903, "y": 2200, "width": 85, "height": 96 }
+      ],
+      "overrides": [
+        {
+          "file": "17_wrong_active_nav_state.png",
+          "note": "The tab is highlighted green as if it were active."
+        }
+      ]
+    },
+    {
+      "id": "see-all-any",
+      "kind": "multi-match",
+      "description": "The \"See all\" link",
+      "boxes": [
+        { "x": 915, "y": 884, "width": 132, "height": 60 },
+        { "x": 915, "y": 1340, "width": 132, "height": 60 }
+      ],
+      "overrides": [
+        {
+          "file": "14_misalignment.png",
+          "boxes": [
+            { "x": 915, "y": 884, "width": 132, "height": 60 },
+            { "x": 915, "y": 1388, "width": 132, "height": 60 }
+          ],
+          "note": "Everything below the carousel sits 48 px lower than on the control."
+        }
+      ]
+    },
+    {
+      "id": "heart-any",
+      "kind": "multi-match",
+      "description": "The heart icon",
+      "boxes": [
+        { "x": 912, "y": 1452, "width": 90, "height": 90 },
+        { "x": 912, "y": 1935, "width": 90, "height": 90 }
+      ],
+      "overrides": [
+        {
+          "file": "14_misalignment.png",
+          "boxes": [
+            { "x": 912, "y": 1500, "width": 90, "height": 90 },
+            { "x": 912, "y": 1983, "width": 90, "height": 90 }
+          ],
+          "note": "Everything below the carousel sits 48 px lower than on the control."
+        }
+      ]
+    },
+    {
+      "id": "magnifier-any",
+      "kind": "multi-match",
+      "description": "The magnifying glass icon",
+      "boxes": [
+        { "x": 48, "y": 252, "width": 984, "height": 132 },
+        { "x": 361, "y": 2200, "width": 87, "height": 96 }
+      ],
+      "overrides": []
+    },
+    {
+      "id": "carousel-card-any",
+      "kind": "multi-match",
+      "description": "A restaurant card in the \"Fastest near you\" carousel",
+      "boxes": [
+        { "x": 48, "y": 966, "width": 372, "height": 324 },
+        { "x": 450, "y": 966, "width": 372, "height": 324 },
+        { "x": 852, "y": 966, "width": 228, "height": 324 }
+      ],
+      "overrides": [
+        {
+          "file": "10_duplicate_elements.png",
+          "note": "The first card is duplicated; the three cards are in the same places."
+        }
+      ]
+    },
+    {
+      "id": "nav-tab-any",
+      "kind": "multi-match",
+      "description": "A tab in the bottom navigation bar",
+      "boxes": [
+        { "x": 96, "y": 2198, "width": 78, "height": 98 },
+        { "x": 361, "y": 2200, "width": 87, "height": 96 },
+        { "x": 631, "y": 2195, "width": 88, "height": 101 },
+        { "x": 903, "y": 2200, "width": 85, "height": 96 }
+      ],
+      "overrides": []
+    }
+  ]
+}

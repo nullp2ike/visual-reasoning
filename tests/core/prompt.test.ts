@@ -4,6 +4,7 @@ import {
   buildCheckPrompt,
   buildComparePrompt,
   buildAiDiffCodeExecutionPrompt,
+  buildLocatePrompt,
 } from "../../src/core/prompt.js";
 
 describe("buildCheckPrompt", () => {
@@ -404,5 +405,78 @@ describe("buildAiDiffCodeExecutionPrompt", () => {
     const prompt = buildAiDiffCodeExecutionPrompt();
     expect(prompt).toContain("red");
     expect(prompt).toContain("differences");
+  });
+});
+
+describe("buildLocatePrompt", () => {
+  const imageSize = { width: 706, height: 1568 };
+
+  it("quotes the description and asks for a ranked list of click points", () => {
+    const prompt = buildLocatePrompt('The "Order now" button', {
+      coordinates: "normalized",
+      imageSize,
+      maxMatches: 5,
+    });
+    expect(prompt).toContain('Element to locate: The "Order now" button');
+    expect(prompt).toContain('"matches"');
+    expect(prompt).toContain('"label"');
+    expect(prompt).toContain("most to least likely");
+    expect(prompt).toContain("top to bottom, then left to right");
+    expect(prompt).toContain("up to 5");
+    expect(prompt).toContain("JSON");
+  });
+
+  it("tells the model to return nothing rather than guess", () => {
+    const prompt = buildLocatePrompt("The cart icon", {
+      coordinates: "normalized",
+      imageSize,
+      maxMatches: 5,
+    });
+    expect(prompt).toContain('empty "matches" array');
+    expect(prompt).toContain("Do not guess");
+  });
+
+  it("describes the 0-1000 convention without mentioning pixels", () => {
+    const prompt = buildLocatePrompt("The bell", {
+      coordinates: "normalized",
+      imageSize,
+      maxMatches: 5,
+    });
+    expect(prompt).toContain("0 to 1000");
+    expect(prompt).not.toContain("706");
+    expect(prompt).not.toContain("pixel");
+  });
+
+  it("states the image size for the pixel convention", () => {
+    const prompt = buildLocatePrompt("The bell", {
+      coordinates: "pixels",
+      imageSize,
+      maxMatches: 5,
+    });
+    expect(prompt).toContain("706 pixels wide and 1568 pixels tall");
+    expect(prompt).not.toContain("0 to 1000");
+  });
+
+  it("uses the requested cap and reads naturally for a single match", () => {
+    const prompt = buildLocatePrompt("The bell", {
+      coordinates: "normalized",
+      imageSize,
+      maxMatches: 1,
+    });
+    expect(prompt).toContain("up to 1 match");
+    expect(prompt).not.toContain("up to 1 matches");
+  });
+
+  it("places additional instructions before the element", () => {
+    const prompt = buildLocatePrompt("The bell", {
+      coordinates: "normalized",
+      imageSize,
+      maxMatches: 5,
+      instructions: ["Ignore the status bar"],
+    });
+    expect(prompt).toContain("- Ignore the status bar");
+    expect(prompt.indexOf("Ignore the status bar")).toBeLessThan(
+      prompt.indexOf("Element to locate"),
+    );
   });
 });
