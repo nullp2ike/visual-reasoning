@@ -41,7 +41,7 @@ answer is no point at all.
 
 | Step             | Command               | Writes                                                    |
 | ---------------- | --------------------- | --------------------------------------------------------- |
-| Review the truth | `pnpm locate:overlay` | one annotated PNG per screenshot                          |
+| Review the truth | `pnpm locate:overlay` | one annotated PNG per screenshot, and `review.html`       |
 | Sweep            | `pnpm locate:run`     | one run record per (convention, image, rep)               |
 | Grade and report | `pnpm locate:report`  | `scores.json`, `RESULTS.md`, `report.html`, `points.html` |
 

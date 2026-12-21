@@ -212,6 +212,16 @@ region outlined and numbered, beside a legend that names the targets each number
 belongs to. Truth cannot be inferred from a defect's filename, so look at the
 overlay before adding or changing a target, and bump `revision` when you do.
 
+It also writes `review.html` into the same folder, for going through the bank
+one target at a time. Each (target, image) pair is a card with the description,
+the region zoomed in with its centre marked, and its coordinates; clicking a
+card leaves only its regions on the screenshot. Dragging on the screenshot
+measures a region in screenshot pixels, ready to paste into `targets.json`. A
+pair can be marked as right or as needing a fix, with a note, and **Review
+notes** collects the fixes as text. Marks are kept in the browser, per dataset,
+and a mark stops counting once that pair's boxes change. The page loads the
+screenshots by relative path, so open it from where it was written.
+
 Loading the bank fails, listing every problem at once, when a box falls outside
 its image, two boxes of one target overlap, a primary is not listed first, an
 override names an unknown image or the control, or two targets share an id or a

@@ -1,5 +1,5 @@
-import { mkdir } from "node:fs/promises";
-import { basename, extname, join, relative, resolve } from "node:path";
+import { mkdir, writeFile } from "node:fs/promises";
+import { basename, extname, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import sharp from "sharp";
@@ -10,6 +10,10 @@ import {
   resolveLocateDataset,
 } from "./ground-truth.js";
 import { LEGEND_WIDTH, buildOverlay, legendHeight, legendSvg, regionsSvg } from "./overlay-svg.js";
+import { buildLocateReviewHtml } from "./review-html.js";
+
+/** The interactive review page, written beside the overlay PNGs. */
+export const REVIEW_PAGE = "review.html";
 
 /**
  * Draw a dataset's target bank over its screenshots, one PNG per image that any
@@ -53,6 +57,26 @@ export async function writeOverlays(datasetRef?: string, outDir?: string): Promi
   return written;
 }
 
+/**
+ * Write the review page for a dataset's target bank: the same regions as the
+ * overlay PNGs, but one target at a time, zoomed, with coordinates, a ruler
+ * and a place to mark each pair as right or wrong.
+ */
+export async function writeReviewPage(datasetRef?: string, outDir?: string): Promise<string> {
+  const dataset = resolveLocateDataset(datasetRef);
+  const { bank, imageSizes } = await loadTargets(dataset.dir);
+  const out = outDir ?? join(locateResultsDir(dataset), "overlays");
+  await mkdir(out, { recursive: true });
+  const path = join(out, REVIEW_PAGE);
+  const imageBase = relative(out, dataset.dir).split(sep).join("/") || ".";
+  await writeFile(
+    path,
+    buildLocateReviewHtml({ dataset: dataset.id, bank, imageSizes }, { imageBase }),
+    "utf8",
+  );
+  return path;
+}
+
 async function main(): Promise<void> {
   const { values } = parseArgs({
     options: { dataset: { type: "string" }, out: { type: "string" } },
@@ -60,6 +84,8 @@ async function main(): Promise<void> {
   const written = await writeOverlays(values.dataset, values.out);
   for (const path of written) console.log(relative(process.cwd(), path));
   console.log(`\n${written.length} overlay(s) written.`);
+  const page = await writeReviewPage(values.dataset, values.out);
+  console.log(`Review page: ${relative(process.cwd(), page)}`);
 }
 
 if (process.argv[1] !== undefined && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
