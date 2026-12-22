@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "model": "claude-opus-5-6",
+  "provider": "anthropic",
+  "imageId": "img_04",
+  "rep": 1,
+  "promptHash": "eb5cd65bcbb75ec155d3cf4ddaa2190b4e967d27e85b3d948f8bc90812282571",
+  "reasoningEffort": "medium",
+  "imageFidelity": "auto",
+  "maxTokens": 8192,
+  "timestamp": "2026-12-22T04:16:22.218Z",
+  "status": "ok",
+  "result": {
+    "summary": "The home screen is mostly well-structured and visually consistent. One clear defect stands out: the promo badge on the pizza card in 'Popular right now' shows a meaningless '−0%' discount. The partially visible carousel items, the clipped filter chip and the card cut off at the bottom were treated as intended behavior.",
+    "issues": [
+      {
+        "priority": "major",
+        "category": "content",
+        "description": "The discount badge at the top left of the pizza card (second card under 'Popular right now') reads '−0%'. A zero-percent discount is meaningless and looks like a missing or incorrectly calculated promo value, which confuses users and undermines trust in the offers.",
+        "suggestion": "Show the correct discount value (e.g. '−20%') if a promotion exists, and hide the badge when the discount is zero, null or rounds to 0. Also check the discount data source and the rounding/formatting logic."
+      }
+    ]
+  },
+  "usage": {
+    "inputTokens": 2089,
+    "outputTokens": 318,
+    "cachedInputTokens": 0,
+    "estimatedCost": 0.014716,
+    "durationSeconds": 4.0979561250000005
+  }
+}

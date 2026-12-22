@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "model": "claude-opus-5-6",
+  "provider": "anthropic",
+  "imageId": "img_02",
+  "rep": 1,
+  "promptHash": "eb5cd65bcbb75ec155d3cf4ddaa2190b4e967d27e85b3d948f8bc90812282571",
+  "reasoningEffort": "medium",
+  "imageFidelity": "auto",
+  "maxTokens": 8192,
+  "timestamp": "2026-12-22T04:16:13.355Z",
+  "status": "ok",
+  "result": {
+    "summary": "The home screen is mostly well-formed, with one clear defect: the Smash Bros Burgers card in the 'Fastest near you' carousel shows '€NaN delivery' instead of a valid delivery fee.",
+    "issues": [
+      {
+        "priority": "major",
+        "category": "content",
+        "description": "In the 'Fastest near you' carousel, the Smash Bros Burgers card displays '€NaN delivery' under the restaurant name. The other cards show valid fees (€0.90 for Green Bowl Poké, €1.90 for the Trattoria card), so this is a raw calculation or formatting error exposed to users, who cannot tell what delivery will cost.",
+        "suggestion": "Fix the missing or non-numeric delivery fee value for this restaurant, and validate the number before formatting it. If the fee is unavailable, show a fallback such as 'Delivery fee at checkout' or hide the line instead of rendering 'NaN'."
+      }
+    ]
+  },
+  "usage": {
+    "inputTokens": 2089,
+    "outputTokens": 336,
+    "cachedInputTokens": 0,
+    "estimatedCost": 0.015075999999999999,
+    "durationSeconds": 3.752157
+  }
+}

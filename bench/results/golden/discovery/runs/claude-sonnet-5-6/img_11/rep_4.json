@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "model": "claude-sonnet-5-6",
+  "provider": "anthropic",
+  "imageId": "img_11",
+  "rep": 4,
+  "promptHash": "eb5cd65bcbb75ec155d3cf4ddaa2190b4e967d27e85b3d948f8bc90812282571",
+  "reasoningEffort": "medium",
+  "imageFidelity": "auto",
+  "maxTokens": 8192,
+  "timestamp": "2026-12-22T04:17:51.379Z",
+  "status": "ok",
+  "result": {
+    "summary": "The page renders cleanly, with no obvious broken layout, overlapping text, missing images or rendering failures. I found one suspicious promotional badge and one minor legibility concern. Partially visible carousel items and the card cut off at the bottom were treated as expected behavior.",
+    "issues": [
+      {
+        "priority": "major",
+        "category": "content",
+        "description": "The badge on the pizza card reads \"−100%\", which implies the food is completely free. It is most likely a wrong discount value or a template error, for example a free-delivery offer shown as a percentage. It could mislead users about the price.",
+        "suggestion": "Check the promotion data and formatting. Show the actual discount, or a clear label that states its scope, such as \"€0 delivery\" if it applies only to the delivery fee."
+      },
+      {
+        "priority": "minor",
+        "category": "accessibility",
+        "description": "The inactive bottom navigation items (Search, Orders, Profile) use light gray icons and small labels on white. They are faint and can look disabled.",
+        "suggestion": "Use a darker gray for inactive icons and labels, with at least 4.5:1 contrast for the label text."
+      }
+    ]
+  },
+  "usage": {
+    "inputTokens": 2089,
+    "outputTokens": 630,
+    "cachedInputTokens": 0,
+    "estimatedCost": 0.010478000000000001,
+    "durationSeconds": 5.293609666000004
+  }
+}

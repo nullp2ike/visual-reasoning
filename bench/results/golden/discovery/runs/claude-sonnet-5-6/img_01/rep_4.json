@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "model": "claude-sonnet-5-6",
+  "provider": "anthropic",
+  "imageId": "img_01",
+  "rep": 4,
+  "promptHash": "eb5cd65bcbb75ec155d3cf4ddaa2190b4e967d27e85b3d948f8bc90812282571",
+  "reasoningEffort": "medium",
+  "imageFidelity": "auto",
+  "maxTokens": 8192,
+  "timestamp": "2026-12-22T04:16:06.552Z",
+  "status": "ok",
+  "result": {
+    "summary": "Found 1 clear defect: a raw localization key is shown in place of a section heading. The rest of the screen appears to render correctly.",
+    "issues": [
+      {
+        "priority": "major",
+        "category": "content",
+        "description": "The section heading above the Tokumaru Ramen Bar card shows the raw translation key \"home_feed.popular_title\" instead of readable text. It is prominent on the home screen and makes the app look broken.",
+        "suggestion": "Add the missing translation for \"home_feed.popular_title\" (for example, \"Popular near you\") in all supported locales and check that the string lookup resolves. Configure a fallback to the default language and add a build or test check for missing keys."
+      }
+    ]
+  },
+  "usage": {
+    "inputTokens": 2089,
+    "outputTokens": 399,
+    "cachedInputTokens": 0,
+    "estimatedCost": 0.008168,
+    "durationSeconds": 4.065644166
+  }
+}

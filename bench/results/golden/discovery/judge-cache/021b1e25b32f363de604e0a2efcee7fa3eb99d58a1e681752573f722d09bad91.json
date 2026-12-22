@@ -1,0 +1,30 @@
+{
+  "judgeModel": "claude-haiku-5-5",
+  "judgePromptVersion": "v1",
+  "expectedIssues": [
+    "Discount badge shows −0%"
+  ],
+  "reportedIssues": [
+    "The badge on the second card under \"Popular right now\" (the pizza) reads \"−0%\". A zero discount is meaningless and looks like a missing or wrongly rounded value, or a promo badge rendered when no discount exists. It could mislead users about pricing.",
+    "In the Smash Bros Burgers thumbnail, there is a visible dark gap between the top bun and the fillings, so the bun appears to float. This looks like misaligned illustration layers or a faulty image asset.",
+    "The Tokumaru Ramen Bar card shows \"€0 delivery\" twice, in the image badge and again in the details line directly below.",
+    "The inactive bottom navigation items (Search, Orders, Profile) and the search placeholder use light grey on white or near-white backgrounds, which makes them harder to read, especially the small navigation labels."
+  ],
+  "verdict": {
+    "expected": [
+      {
+        "expectedIndex": 0,
+        "found": true,
+        "matchedReportedIndexes": [
+          0
+        ],
+        "reasoning": "Reported issue 0 describes the same pizza card badge reading −0%, a meaningless zero discount."
+      }
+    ],
+    "extraReportedIndexes": [
+      1,
+      2,
+      3
+    ]
+  }
+}

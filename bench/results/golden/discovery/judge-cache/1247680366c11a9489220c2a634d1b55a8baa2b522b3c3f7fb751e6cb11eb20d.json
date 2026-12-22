@@ -1,0 +1,26 @@
+{
+  "judgeModel": "claude-haiku-5-5",
+  "judgePromptVersion": "v1",
+  "expectedIssues": [
+    "Pizza category is selected but the feed still shows all cuisines"
+  ],
+  "reportedIssues": [
+    "The 'Pizza' category chip appears selected, but the lists below show a poké bowl, burgers and ramen. The filter may not be applied, unless these sections are intentionally unaffected by it. A static screenshot cannot confirm which.",
+    "The inactive bottom navigation items (Search, Orders, Profile) use light gray icons and small labels on white, which may be hard to read."
+  ],
+  "verdict": {
+    "expected": [
+      {
+        "expectedIndex": 0,
+        "found": true,
+        "matchedReportedIndexes": [
+          0
+        ],
+        "reasoning": "Reported issue 0 describes the Pizza chip appearing selected while the feed shows non-pizza items, matching the expected filter defect, though it hedges about intent."
+      }
+    ],
+    "extraReportedIndexes": [
+      1
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "judgeModel": "claude-haiku-5-5",
+  "judgePromptVersion": "v1",
+  "expectedIssues": [
+    "The \"Tokumaru Ramen Bar\" heading is cut off mid-word, rendering as \"Tokumaru Ramei\" with no ellipsis"
+  ],
+  "reportedIssues": [
+    "The restaurant title 'Tokumaru Ramen' in the 'Popular right now' section is cut off mid-glyph. The final 'n' is only half drawn, so it reads like 'Tokumaru Rameı'. There is plenty of empty space between the title and the rating, and there is no ellipsis, which suggests the text box is too narrow or has a wrongly calculated fixed width."
+  ],
+  "verdict": {
+    "expected": [
+      {
+        "expectedIndex": 0,
+        "found": true,
+        "matchedReportedIndexes": [
+          0
+        ],
+        "reasoning": "Reported issue describes the same restaurant title being clipped at the end with no ellipsis, though it says the final 'n' is half-drawn rather than 'Ramei', which is the same defect on the same element."
+      }
+    ],
+    "extraReportedIndexes": []
+  }
+}

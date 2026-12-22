@@ -20,6 +20,18 @@ describe("calculateCost", () => {
     expect(cost).toBeCloseTo(0.035, 10);
   });
 
+  it("calculates cost for anthropic claude-opus-5-6", () => {
+    const cost = calculateCost("anthropic", "claude-opus-5-6", 1000, 500);
+    // 1000 * (4/1M) + 500 * (20/1M) = 0.004 + 0.01 = 0.014
+    expect(cost).toBeCloseTo(0.014, 10);
+  });
+
+  it("calculates cost for anthropic claude-sonnet-5-6", () => {
+    const cost = calculateCost("anthropic", "claude-sonnet-5-6", 1000, 500);
+    // 1000 * (2/1M) + 500 * (10/1M) = 0.002 + 0.005 = 0.007
+    expect(cost).toBeCloseTo(0.007, 10);
+  });
+
   it("calculates cost for anthropic claude-opus-5-5", () => {
     const cost = calculateCost("anthropic", "claude-opus-5-5", 1000, 500);
     // 1000 * (4/1M) + 500 * (20/1M) = 0.004 + 0.01 = 0.014

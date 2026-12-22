@@ -650,14 +650,14 @@ Set `VISUAL_AI_REASONING_EFFORT` to apply one without touching code; an explicit
 
 When omitted, each provider uses its default behavior. The `"xhigh"` level enables maximum reasoning depth. `"minimal"` is **not portable** — several OpenAI models reject it with HTTP 400 (including the `gpt-6.1-terra` default), and Google/OpenRouter clamp it to `low` rather than send it; use `"low"` as the floor unless you know the model accepts it.
 
-| Provider                                                                 | Native Parameter                                      | `"xhigh"` maps to    |
-| ------------------------------------------------------------------------ | ----------------------------------------------------- | -------------------- |
-| Anthropic (Fable 5.2/5.1/5, Opus 5.5/5/4.8/4.7, Sonnet 5.5/5, Haiku 5.5) | `thinking.type: "adaptive"` + `output_config.effort`  | `effort: "xhigh"`    |
-| Anthropic (Opus 4.6, Sonnet 4.6)                                         | `thinking.type: "adaptive"` + `output_config.effort`  | `effort: "max"`      |
-| Anthropic (Haiku 4.5)                                                    | budget-based extended thinking (token budget)         | 16384-token budget   |
-| OpenAI                                                                   | `reasoning.effort` (Responses API)                    | `effort: "xhigh"`    |
-| Google                                                                   | `thinkingConfig.thinkingLevel` (1:1: low/medium/high) | `"high"` (max level) |
-| OpenRouter                                                               | `reasoning.effort` (normalized low/medium/high)       | `effort: "high"`     |
+| Provider                                                                         | Native Parameter                                      | `"xhigh"` maps to    |
+| -------------------------------------------------------------------------------- | ----------------------------------------------------- | -------------------- |
+| Anthropic (Fable 5.2/5.1/5, Opus 5.6/5.5/5/4.8/4.7, Sonnet 5.6/5.5/5, Haiku 5.5) | `thinking.type: "adaptive"` + `output_config.effort`  | `effort: "xhigh"`    |
+| Anthropic (Opus 4.6, Sonnet 4.6)                                                 | `thinking.type: "adaptive"` + `output_config.effort`  | `effort: "max"`      |
+| Anthropic (Haiku 4.5)                                                            | budget-based extended thinking (token budget)         | 16384-token budget   |
+| OpenAI                                                                           | `reasoning.effort` (Responses API)                    | `effort: "xhigh"`    |
+| Google                                                                           | `thinkingConfig.thinkingLevel` (1:1: low/medium/high) | `"high"` (max level) |
+| OpenRouter                                                                       | `reasoning.effort` (normalized low/medium/high)       | `effort: "high"`     |
 
 ## Supported Models
 
@@ -670,18 +670,22 @@ All listed models support image/vision input. Pass any model ID to the `model` c
 | Claude Fable 5.2  | `claude-fable-5-2`  | $8           | $40           | Most capable; long-horizon agentic work           |
 | Claude Fable 5.1  | `claude-fable-5-1`  | $10          | $50           | Predecessor to Fable 5.2                          |
 | Claude Fable 5    | `claude-fable-5`    | $10          | $50           | Predecessor to Fable 5.1, same price              |
-| Claude Opus 5.5   | `claude-opus-5-5`   | $4           | $20           | Newest Opus; >30% faster output than Opus 5       |
+| Claude Opus 5.6   | `claude-opus-5-6`   | $4           | $20           | Newest Opus; thinking always on ‡                 |
+| Claude Opus 5.5   | `claude-opus-5-5`   | $4           | $20           | Previous Opus; >30% faster output than Opus 5     |
 | Claude Opus 5     | `claude-opus-5`     | $5           | $25           | Previous Opus flagship; supports `xhigh`          |
 | Claude Opus 4.8   | `claude-opus-4-8`   | $5           | $25           | Prior Opus tier; supports `xhigh`                 |
 | Claude Opus 4.7   | `claude-opus-4-7`   | $5           | $25           | Previous Opus; supports `xhigh` effort tier       |
 | Claude Opus 4.6   | `claude-opus-4-6`   | $5           | $25           | Previous flagship, 128K max output                |
-| Claude Sonnet 5.5 | `claude-sonnet-5-5` | $2           | $10           | **Default** — newest Sonnet; supports `xhigh`     |
+| Claude Sonnet 5.6 | `claude-sonnet-5-6` | $2           | $10           | Newest Sonnet; thinking always on ‡               |
+| Claude Sonnet 5.5 | `claude-sonnet-5-5` | $2           | $10           | **Default** — previous Sonnet; supports `xhigh`   |
 | Claude Sonnet 5   | `claude-sonnet-5`   | $3           | $15           | Near-Opus quality on coding/agentic work          |
 | Claude Sonnet 4.6 | `claude-sonnet-4-6` | $3           | $15           | Prior default; best value in its generation       |
 | Claude Haiku 5.5  | `claude-haiku-5-5`  | $0.10        | $0.50         | Newest Haiku; cheapest Claude; supports `xhigh` † |
 | Claude Haiku 4.5  | `claude-haiku-4-5`  | $1           | $5            | Fastest, budget-friendly                          |
 
 † Haiku 5.5 prices apply to prompts up to 100K tokens; longer prompts bill at $0.50 / $2.50, far beyond screenshot-sized calls. Unlike Haiku 4.5 it uses adaptive thinking like the other current Claude models, and it thinks even when `reasoningEffort` is not set.
+
+‡ Opus 5.6 and Sonnet 5.6 always think, even when `reasoningEffort` is not set, and support `xhigh`. On the Claude API they require 30-day data retention unless your organization is eligible for zero data retention; otherwise every call fails with HTTP 400.
 
 ### OpenAI
 
@@ -810,8 +814,8 @@ is noise someone has to triage. The prompt names two out-of-scope non-defects
 (edge-clipped carousel items, content cut off by the viewport bottom) so models
 are not penalised for reporting framing as breakage.
 
-Current coverage, at `medium` effort with 5 repeats per cell: 52 models over
-4,680 graded runs, judged by `claude-haiku-5-5`. Six other judges have graded
+Current coverage, at `medium` effort with 5 repeats per cell: 54 models over
+4,860 graded runs, judged by `claude-haiku-5-5`. Six other judges have graded
 most of the same runs, so you can see where the grading itself is contested; a
 newly added model is scored by the default judge only.
 
@@ -822,10 +826,12 @@ A few results worth knowing before you choose a default:
 | `claude-fable-5-2`                        | 100%             | 0.00         | $0.028     |
 | `gemini-4-neon`                           | 100%             | 0.00         | $0.022     |
 | `gemini-4-helium`                         | 100%             | 0.06         | $0.010     |
+| `claude-sonnet-5-6`                       | 100%             | 0.44         | $0.0095    |
 | `claude-opus-5-5`                         | 100%             | 0.53         | $0.023     |
 | `claude-sonnet-5-5` _(Anthropic default)_ | 94%              | 2.81         | $0.011     |
 | `gemini-4-argon`                          | 94%              | 0.00         | $0.0058    |
 | `gpt-6.1-terra` _(OpenAI default)_        | 93%              | 0.46         | $0.0034    |
+| `claude-opus-5-6`                         | 93%              | 0.01         | $0.015     |
 | `gpt-6.1-sol`                             | 91%              | 0.04         | $0.0055    |
 | `gemini-3.8-flash` _(Google default)_     | 86%              | 0.36         | $0.0050    |
 
@@ -835,7 +841,10 @@ discovery that is a lot of noise to triage. Speed differs
 too: `gemini-4-neon` matches `claude-fable-5-2` on recall and noise but takes a
 median 31 seconds per call against 4.5. `gemini-4-helium` also finds every
 defect at under half Neon's cost and a 5.2-second median, with one invented
-issue every 18 runs.
+issue every 18 runs. The two newest Claude models split the same way:
+`claude-sonnet-5-6` finds every defect but reports a non-defect on the clean
+control screenshot every time, while `claude-opus-5-6` invents almost nothing
+but missed the Pizza filter showing every cuisine in all five runs.
 
 ### Assertion accuracy
 

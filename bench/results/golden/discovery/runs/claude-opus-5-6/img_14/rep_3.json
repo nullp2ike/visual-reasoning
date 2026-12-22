@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "model": "claude-opus-5-6",
+  "provider": "anthropic",
+  "imageId": "img_14",
+  "rep": 3,
+  "promptHash": "eb5cd65bcbb75ec155d3cf4ddaa2190b4e967d27e85b3d948f8bc90812282571",
+  "reasoningEffort": "medium",
+  "imageFidelity": "auto",
+  "maxTokens": 8192,
+  "timestamp": "2026-12-22T04:16:56.586Z",
+  "status": "ok",
+  "result": {
+    "summary": "Found 1 visual defect: the 'Smash Bros Burgers' card in the 'Fastest near you' carousel is shifted down and out of line with its neighbouring cards. The rest of the page looks visually consistent.",
+    "issues": [
+      {
+        "priority": "major",
+        "category": "layout",
+        "description": "In the 'Fastest near you' carousel, the second card ('Smash Bros Burgers') sits noticeably lower than the cards on either side. Its image starts about 27px below the tops of the 'Green Bowl Poké' and 'Trattoria Piccola' images, and its time badge, title and '€2.40 delivery' text are offset by the same amount. This breaks the row's shared top edge and text baselines, and reduces the gap to the 'Popular right now' heading below.",
+        "suggestion": "Align all carousel cards to the same top edge. Remove any stray top margin, padding or vertical transform on the 'Smash Bros Burgers' card, and set the row container to top alignment (e.g. align-items: flex-start) so images, badges, titles and delivery fees line up."
+      }
+    ]
+  },
+  "usage": {
+    "inputTokens": 2089,
+    "outputTokens": 383,
+    "cachedInputTokens": 0,
+    "estimatedCost": 0.016016,
+    "durationSeconds": 3.895609166000002
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "model": "claude-sonnet-5-6",
+  "provider": "anthropic",
+  "imageId": "img_17",
+  "rep": 2,
+  "promptHash": "eb5cd65bcbb75ec155d3cf4ddaa2190b4e967d27e85b3d948f8bc90812282571",
+  "reasoningEffort": "medium",
+  "imageFidelity": "auto",
+  "maxTokens": 8192,
+  "timestamp": "2026-12-22T04:18:14.866Z",
+  "status": "ok",
+  "result": {
+    "summary": "The layout renders cleanly, with no broken images, overlapping text or misaligned components. The main defect is that the bottom navigation highlights the wrong tab for this screen. There is also a minor legibility concern with the inactive tabs.",
+    "issues": [
+      {
+        "priority": "major",
+        "category": "functionality",
+        "description": "The bottom navigation shows 'Profile' as the active tab, but the screen is clearly the Home feed (delivery address, search, categories, promo and restaurant lists). 'Home' appears inactive, which misleads users about where they are.",
+        "suggestion": "Bind the active tab state to the current route so that 'Home' is highlighted on this screen. Check that the state stays in sync after back navigation and deep links."
+      },
+      {
+        "priority": "minor",
+        "category": "accessibility",
+        "description": "The inactive bottom navigation icons and labels (Home, Search, Orders) are light gray on white. The small label text is hard to read and looks almost disabled.",
+        "suggestion": "Use a darker gray for inactive items, with at least 4.5:1 contrast for the labels and 3:1 for the icons."
+      }
+    ]
+  },
+  "usage": {
+    "inputTokens": 2089,
+    "outputTokens": 631,
+    "cachedInputTokens": 0,
+    "estimatedCost": 0.010488,
+    "durationSeconds": 5.693745791000008
+  }
+}

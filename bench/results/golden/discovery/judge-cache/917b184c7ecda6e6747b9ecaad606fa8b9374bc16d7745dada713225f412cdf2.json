@@ -1,0 +1,26 @@
+{
+  "judgeModel": "claude-haiku-5-5",
+  "judgePromptVersion": "v1",
+  "expectedIssues": [
+    "Pizza category is selected but the feed still shows all cuisines"
+  ],
+  "reportedIssues": [
+    "The 'Pizza' category chip is shown as selected, but the listings include a poké bowl place, a burger place and a ramen bar. The filter appears not to be applied, unless these chips are not meant to filter the home feed. This can't be confirmed from a static screenshot.",
+    "The Tokumaru Ramen Bar card shows '€0 delivery' twice: in the image badge and again in the details line directly below."
+  ],
+  "verdict": {
+    "expected": [
+      {
+        "expectedIndex": 0,
+        "found": true,
+        "matchedReportedIndexes": [
+          0
+        ],
+        "reasoning": "Reported issue 0 describes the Pizza chip being selected while the feed shows non-pizza places like poké, burger, and ramen, which is the same defect."
+      }
+    ],
+    "extraReportedIndexes": [
+      1
+    ]
+  }
+}

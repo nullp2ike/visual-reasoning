@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "model": "claude-sonnet-5-6",
+  "provider": "anthropic",
+  "imageId": "img_10",
+  "rep": 1,
+  "promptHash": "eb5cd65bcbb75ec155d3cf4ddaa2190b4e967d27e85b3d948f8bc90812282571",
+  "reasoningEffort": "medium",
+  "imageFidelity": "auto",
+  "maxTokens": 8192,
+  "timestamp": "2026-12-22T04:17:46.130Z",
+  "status": "ok",
+  "result": {
+    "summary": "The layout renders cleanly, with no broken images, overlapping text or misalignment. The one clear defect is a duplicated restaurant card in 'Fastest near you'. There is also a minor legibility concern in the bottom navigation.",
+    "issues": [
+      {
+        "priority": "major",
+        "category": "content",
+        "description": "'Green Bowl Poké' appears twice in a row in the 'Fastest near you' carousel, with the same image, delivery time (15–25 min) and delivery fee (€0.90). It looks like a data or rendering error.",
+        "suggestion": "Deduplicate the restaurant list by restaurant ID before rendering, and check the feed API or pagination logic for repeated entries. If these are two separate branches, label each with its location."
+      },
+      {
+        "priority": "minor",
+        "category": "accessibility",
+        "description": "The inactive bottom navigation items (Search, Orders, Profile) use light gray icons and small labels on white. They are hard to read and can look disabled.",
+        "suggestion": "Use a darker gray for inactive icons and labels, with at least 4.5:1 contrast for the label text and 3:1 for the icons."
+      }
+    ]
+  },
+  "usage": {
+    "inputTokens": 2089,
+    "outputTokens": 560,
+    "cachedInputTokens": 0,
+    "estimatedCost": 0.009778,
+    "durationSeconds": 4.630598833999989
+  }
+}

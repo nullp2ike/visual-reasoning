@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "model": "claude-sonnet-5-6",
+  "provider": "anthropic",
+  "imageId": "img_15",
+  "rep": 2,
+  "promptHash": "eb5cd65bcbb75ec155d3cf4ddaa2190b4e967d27e85b3d948f8bc90812282571",
+  "reasoningEffort": "medium",
+  "imageFidelity": "auto",
+  "maxTokens": 8192,
+  "timestamp": "2026-12-22T04:18:05.807Z",
+  "status": "ok",
+  "result": {
+    "summary": "The main visual breakage is in the bottom navigation bar. It sits too low, so the system home indicator is drawn across the tab icons and the bottom of the bar runs off the screen. The rest of the page renders cleanly.",
+    "issues": [
+      {
+        "priority": "major",
+        "category": "layout",
+        "description": "The system home indicator (the dark horizontal bar) overlaps the bottom navigation and strikes through the Search and Orders icons. This obscures them and may cause taps to conflict with the system home gesture.",
+        "suggestion": "Apply the bottom safe-area inset to the tab bar (e.g. env(safe-area-inset-bottom), SafeAreaView or WindowInsets) so the icons sit fully above the home indicator."
+      },
+      {
+        "priority": "major",
+        "category": "layout",
+        "description": "The fixed bottom navigation bar is clipped by the bottom edge of the screen. The tab icons touch or run past the edge, and no tab labels are visible, which suggests they are pushed off-screen if the design includes them.",
+        "suggestion": "Size the tab bar to fit its icons, any labels and padding plus the safe-area inset, anchor it within the visible viewport, and add matching bottom padding to the scrollable content."
+      }
+    ]
+  },
+  "usage": {
+    "inputTokens": 2089,
+    "outputTokens": 748,
+    "cachedInputTokens": 0,
+    "estimatedCost": 0.011658,
+    "durationSeconds": 6.6288927919999985
+  }
+}

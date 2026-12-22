@@ -23,6 +23,16 @@ const PRICING_TABLE: Record<string, ModelPricing> = {
     inputPricePerToken: 10 / PER_MILLION,
     outputPricePerToken: 50 / PER_MILLION,
   },
+  // Opus 5.6 and Sonnet 5.6 keep their 5.5 predecessors' rates. Verified
+  // 2026-12-22 against https://platform.claude.com/docs/en/models/opus-5-6/overview.
+  [`${Provider.ANTHROPIC}:${Model.Anthropic.OPUS_5_6}`]: {
+    inputPricePerToken: 4 / PER_MILLION,
+    outputPricePerToken: 20 / PER_MILLION,
+  },
+  [`${Provider.ANTHROPIC}:${Model.Anthropic.SONNET_5_6}`]: {
+    inputPricePerToken: 2 / PER_MILLION,
+    outputPricePerToken: 10 / PER_MILLION,
+  },
   [`${Provider.ANTHROPIC}:${Model.Anthropic.OPUS_5_5}`]: {
     inputPricePerToken: 4 / PER_MILLION,
     outputPricePerToken: 20 / PER_MILLION,

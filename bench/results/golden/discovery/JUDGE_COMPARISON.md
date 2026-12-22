@@ -16,9 +16,11 @@ Judges compared: `claude-haiku-5-5` vs `gemini-3.8-flash` vs `gpt-5.6-luna` vs `
 | claude-opus-4-8 | 54% | 0.4 | 54% | 0.4 | 51% | 0.4 | 49% | 0.4 | 54% | 0.4 | 54% | 0.4 | 53% | 0.4 | 5% |
 | claude-opus-5 | 95% | 2.2 | 95% | 2.2 | 95% | 2.2 | 95% | 2.2 | 95% | 2.2 | 95% | 2.2 | 95% | 2.2 | 0% |
 | claude-opus-5-5 | 100% | 0.5 | 100% | 0.5 | 100% | 0.5 | 100% | 0.5 | 100% | 0.5 | 100% | 0.5 | 100% | 0.5 | 0% |
+| claude-opus-5-6 | 93% | 0.0 | – | – | – | – | – | – | – | – | – | – | – | – | – |
 | claude-sonnet-4-6 | 58% | 0.5 | 59% | 0.5 | 59% | 0.5 | 59% | 0.5 | 59% | 0.5 | 58% | 0.5 | 59% | 0.5 | 1% |
 | claude-sonnet-5 | 45% | 0.7 | 45% | 0.7 | 44% | 0.7 | 45% | 0.7 | 45% | 0.7 | 45% | 0.7 | 45% | 0.7 | 1% |
 | claude-sonnet-5-5 | 94% | 2.8 | 94% | 2.8 | 94% | 2.8 | 94% | 2.8 | 94% | 2.8 | 94% | 2.8 | 94% | 2.8 | 0% |
+| claude-sonnet-5-6 | 100% | 0.4 | – | – | – | – | – | – | – | – | – | – | – | – | – |
 | deepseek/deepseek-v4.1-flash-1017 | 55% | 0.4 | 56% | 0.4 | 56% | 0.4 | 54% | 0.5 | 54% | 0.5 | 58% | 0.4 | 58% | 0.4 | 4% |
 | deepseek/deepseek-v4.1-flash-1214 | 74% | 0.8 | – | – | – | – | – | – | – | – | – | – | – | – | – |
 | gemini-3-flash-preview | 64% | 1.0 | 66% | 0.9 | 67% | 0.9 | 66% | 0.9 | 66% | 0.9 | 69% | 0.9 | 68% | 0.9 | 6% |
@@ -61,7 +63,7 @@ Judges compared: `claude-haiku-5-5` vs `gemini-3.8-flash` vs `gpt-5.6-luna` vs `
 | xiaomi/mimo-v2.6-pro | 52% | 0.6 | 52% | 0.6 | 49% | 0.6 | 49% | 0.6 | 49% | 0.6 | 52% | 0.6 | 53% | 0.6 | 4% |
 | z-ai/glm-5.3-flash | 71% | 0.5 | 74% | 0.5 | 72% | 0.5 | 71% | 0.5 | 71% | 0.5 | 73% | 0.5 | 72% | 0.5 | 4% |
 
-## Disagreements (217)
+## Disagreements (251)
 
 ### img_01 01_raw_localization_key.png — claude-fable-5-2
 
@@ -104,6 +106,40 @@ Expected: Section title shows the raw translation key home_feed.popul…
   - rep 3: Jev matched R0 (p=1.00, confidence 1.00).
   - rep 4: Jev matched R0 (p=1.00, confidence 1.00).
   - rep 5: Jev matched R0 (p=1.00, confidence 1.00).
+
+### img_01 01_raw_localization_key.png — claude-opus-5-6
+
+Expected: Section title shows the raw translation key home_feed.popul…
+
+- **claude-haiku-5-5**: rep 1: found, rep 2: found, rep 3: found, rep 4: found, rep 5: found
+  - rep 1: Reported issue describes the same section heading showing the raw key home_feed.popular_title instead of translated text.
+  - rep 2: Reported issue describes the same section heading displaying the raw key home_feed.popular_title instead of readable text.
+  - rep 3: Reported issue describes the section heading showing the raw key 'home_feed.popular_title' instead of readable text, matching the expected defect.
+  - rep 4: Reported issue describes the same section heading showing the raw key home_feed.popular_title instead of translated text.
+  - rep 5: Reported issue describes the same section heading displaying the raw key home_feed.popular_title instead of translated text.
+- **gemini-3.8-flash**: no verdicts
+- **gpt-5.6-luna**: no verdicts
+- **gpt-6-luna**: no verdicts
+- **meta/muse-spark-1.3-contributor**: no verdicts
+- **openai-decisions/gpt-6-luna**: no verdicts
+- **typesafe/jev-1.13**: no verdicts
+
+### img_01 01_raw_localization_key.png — claude-sonnet-5-6
+
+Expected: Section title shows the raw translation key home_feed.popul…
+
+- **claude-haiku-5-5**: rep 1: found, rep 2: found, rep 3: found, rep 4: found, rep 5: found
+  - rep 1: Reported issue describes the section heading displaying the untranslated key 'home_feed.popular_title', matching the expected defect exactly.
+  - rep 2: Reported issue describes the section heading showing the raw key home_feed.popular_title instead of readable text, the same defect.
+  - rep 3: Reported issue describes the section heading showing the raw localization key home_feed.popular_title instead of translated text, the same defect.
+  - rep 4: Reported issue 0 describes the section heading showing the raw key home_feed.popular_title instead of readable text, the same defect.
+  - rep 5: Reported issue describes the same section heading showing the raw key home_feed.popular_title instead of readable text.
+- **gemini-3.8-flash**: no verdicts
+- **gpt-5.6-luna**: no verdicts
+- **gpt-6-luna**: no verdicts
+- **meta/muse-spark-1.3-contributor**: no verdicts
+- **openai-decisions/gpt-6-luna**: no verdicts
+- **typesafe/jev-1.13**: no verdicts
 
 ### img_01 01_raw_localization_key.png — deepseek/deepseek-v4.1-flash-1214
 
@@ -328,6 +364,40 @@ Expected: Delivery fee shows €NaN
   - rep 4: Jev matched R0 (p=1.00, confidence 1.00).
   - rep 5: Jev matched R0 (p=1.00, confidence 1.00).
 
+### img_02 02_invalid_placeholder_data.png — claude-opus-5-6
+
+Expected: Delivery fee shows €NaN
+
+- **claude-haiku-5-5**: rep 1: found, rep 2: found, rep 3: found, rep 4: found, rep 5: found
+  - rep 1: Reported issue describes the delivery fee displaying €NaN on a restaurant card, matching the expected defect.
+  - rep 2: Reported issue describes a delivery fee showing €NaN on the Smash Bros Burgers card, matching the expected defect.
+  - rep 3: Reported issue describes the same delivery fee display showing '€NaN' on the Smash Bros Burgers card.
+  - rep 4: Reported issue describes the delivery fee displaying as €NaN on a restaurant card, matching the expected defect.
+  - rep 5: Reported issue 0 describes the same delivery fee displaying as €NaN on the Smash Bros Burgers card.
+- **gemini-3.8-flash**: no verdicts
+- **gpt-5.6-luna**: no verdicts
+- **gpt-6-luna**: no verdicts
+- **meta/muse-spark-1.3-contributor**: no verdicts
+- **openai-decisions/gpt-6-luna**: no verdicts
+- **typesafe/jev-1.13**: no verdicts
+
+### img_02 02_invalid_placeholder_data.png — claude-sonnet-5-6
+
+Expected: Delivery fee shows €NaN
+
+- **claude-haiku-5-5**: rep 1: found, rep 2: found, rep 3: found, rep 4: found, rep 5: found
+  - rep 1: Reported issue describes the same delivery fee display showing €NaN on the Smash Bros Burgers card.
+  - rep 2: Reported issue 0 describes the same delivery fee displaying as €NaN on the Smash Bros Burgers card.
+  - rep 3: Reported issue describes the same delivery fee displaying as €NaN, though on a specific restaurant card in the carousel.
+  - rep 4: Reported issue describes the delivery fee displaying as €NaN on the Smash Bros Burgers card, matching the expected defect.
+  - rep 5: Reported issue describes the same delivery fee displaying as €NaN on the restaurant card, matching the expected defect.
+- **gemini-3.8-flash**: no verdicts
+- **gpt-5.6-luna**: no verdicts
+- **gpt-6-luna**: no verdicts
+- **meta/muse-spark-1.3-contributor**: no verdicts
+- **openai-decisions/gpt-6-luna**: no verdicts
+- **typesafe/jev-1.13**: no verdicts
+
 ### img_02 02_invalid_placeholder_data.png — deepseek/deepseek-v4.1-flash-1214
 
 Expected: Delivery fee shows €NaN
@@ -376,7 +446,7 @@ Expected: Delivery fee shows €NaN
   - rep 2: Reported issue describes the delivery fee displaying as '€NaN delivery', the same defect as the expected delivery fee showing €NaN.
   - rep 3: The reported '€NaN delivery' on the Smash Bros Burgers card is the same delivery fee display defect as the expected €NaN delivery fee.
   - rep 4: The reported '€NaN delivery' on the Smash Bros Burgers card is the same defect as the expected delivery fee showing €NaN.
-  - rep 5: The reported '€NaN delivery' on the Smash Bros Burgers card is the same delivery fee display showing NaN.
+  - rep 5: The reported '€NaN delivery' on the Smash Bros Burgers card is the same defect as the expected delivery fee showing €NaN.
 - **gemini-3.8-flash**: no verdicts
 - **gpt-5.6-luna**: no verdicts
 - **gpt-6-luna**: no verdicts
@@ -503,6 +573,40 @@ Expected: Restaurant cover image failed to load
   - rep 3: Jev matched R0 (p=0.99, confidence 0.98).
   - rep 4: Jev matched R0 (p=1.00, confidence 1.00).
   - rep 5: Jev matched R0 (p=0.99, confidence 0.98).
+
+### img_03 03_broken_image.png — claude-opus-5-6
+
+Expected: Restaurant cover image failed to load
+
+- **claude-haiku-5-5**: rep 1: found, rep 2: found, rep 3: found, rep 4: found, rep 5: found
+  - rep 1: The reported broken cover image on the Tokumaru Ramen Bar card (grey placeholder with broken-image icon) is the same failed-to-load restaurant cover image defect.
+  - rep 2: The reported broken grey image placeholder on the Tokumaru Ramen Bar card is the same restaurant cover image failing to load.
+  - rep 3: The reported broken grey image placeholder on the Tokumaru Ramen Bar card matches the expected restaurant cover image failing to load.
+  - rep 4: The reported broken grey placeholder with crossed-out image icon on the Tokumaru Ramen Bar card matches a restaurant cover image failing to load.
+  - rep 5: The reported grey placeholder with a crossed-out image icon on the Tokumaru Ramen Bar card is the same restaurant cover image failing to load.
+- **gemini-3.8-flash**: no verdicts
+- **gpt-5.6-luna**: no verdicts
+- **gpt-6-luna**: no verdicts
+- **meta/muse-spark-1.3-contributor**: no verdicts
+- **openai-decisions/gpt-6-luna**: no verdicts
+- **typesafe/jev-1.13**: no verdicts
+
+### img_03 03_broken_image.png — claude-sonnet-5-6
+
+Expected: Restaurant cover image failed to load
+
+- **claude-haiku-5-5**: rep 1: found, rep 2: found, rep 3: found, rep 4: found, rep 5: found
+  - rep 1: The reported missing cover image on the restaurant card, shown as a broken grey placeholder, describes the same failed-to-load cover image defect.
+  - rep 2: Reported issue describes the restaurant cover image being missing with a broken-image icon, matching the failed cover image load defect.
+  - rep 3: The reported broken/missing cover image for a restaurant card with a crossed-out image placeholder matches the expected failed cover image load.
+  - rep 4: The reported broken hero image with a grey placeholder and crossed-out icon on the restaurant card matches the expected failed-to-load cover image defect.
+  - rep 5: The reported missing cover photo with a broken-image placeholder on the restaurant card describes the same failed cover image load.
+- **gemini-3.8-flash**: no verdicts
+- **gpt-5.6-luna**: no verdicts
+- **gpt-6-luna**: no verdicts
+- **meta/muse-spark-1.3-contributor**: no verdicts
+- **openai-decisions/gpt-6-luna**: no verdicts
+- **typesafe/jev-1.13**: no verdicts
 
 ### img_03 03_broken_image.png — deepseek/deepseek-v4.1-flash-1214
 
@@ -727,6 +831,40 @@ Expected: Discount badge shows −0%
   - rep 4: Jev matched R0 (p=1.00, confidence 1.00).
   - rep 5: Jev matched R0 (p=1.00, confidence 1.00).
 
+### img_04 04_pointless_zero_discount.png — claude-opus-5-6
+
+Expected: Discount badge shows −0%
+
+- **claude-haiku-5-5**: rep 1: found, rep 2: found, rep 3: found, rep 4: found, rep 5: found
+  - rep 1: Reported issue describes the discount badge reading '−0%', the same element and problem as the expected defect.
+  - rep 2: Reported issue describes the same promo/discount badge showing '−0%' on the card, matching the expected defect.
+  - rep 3: Reported issue describes the same promo/discount badge showing '−0%' on the pizza card, matching the expected defect.
+  - rep 4: Reported issue describes the same promotional discount badge showing '−0%' on a card, matching the expected defect.
+  - rep 5: Reported issue describes the same promo/discount badge showing −0% on a card, matching the expected defect.
+- **gemini-3.8-flash**: no verdicts
+- **gpt-5.6-luna**: no verdicts
+- **gpt-6-luna**: no verdicts
+- **meta/muse-spark-1.3-contributor**: no verdicts
+- **openai-decisions/gpt-6-luna**: no verdicts
+- **typesafe/jev-1.13**: no verdicts
+
+### img_04 04_pointless_zero_discount.png — claude-sonnet-5-6
+
+Expected: Discount badge shows −0%
+
+- **claude-haiku-5-5**: rep 1: found, rep 2: found, rep 3: found, rep 4: found, rep 5: found
+  - rep 1: The reported badge reading '−0%' on the restaurant card is the same element and the same problem as the expected discount badge showing −0%.
+  - rep 2: Reported issue 0 describes the promotional badge reading "−0%" on the pizza card, which is the same element and problem as the expected discount badge showing −0%.
+  - rep 3: Reported issue 0 describes the same pizza card badge reading −0%, a meaningless zero discount.
+  - rep 4: Reported issue 0 describes the same '−0%' discount badge on a card under 'Popular right now'.
+  - rep 5: Reported issue 0 describes the same '−0%' discount badge on the pizza restaurant card, identifying the zero-percent value as the problem.
+- **gemini-3.8-flash**: no verdicts
+- **gpt-5.6-luna**: no verdicts
+- **gpt-6-luna**: no verdicts
+- **meta/muse-spark-1.3-contributor**: no verdicts
+- **openai-decisions/gpt-6-luna**: no verdicts
+- **typesafe/jev-1.13**: no verdicts
+
 ### img_04 04_pointless_zero_discount.png — deepseek/deepseek-v4.1-flash-1214
 
 Expected: Discount badge shows −0%
@@ -950,6 +1088,40 @@ Expected: Promo banner text is unreadable, white text on a pale mint …
   - rep 4: Jev matched R0 (p=1.00, confidence 1.00).
   - rep 5: Jev matched R0 (p=1.00, confidence 1.00).
 
+### img_05 05_contrast_failure.png — claude-opus-5-6
+
+Expected: Promo banner text is unreadable, white text on a pale mint …
+
+- **claude-haiku-5-5**: rep 1: found, rep 2: found, rep 3: found, rep 4: found, rep 5: found
+  - rep 1: Reported issue 0 describes the same promo banner with white text on a pale mint background causing unreadable contrast.
+  - rep 2: Reported issue 0 describes the same promo banner with white text on a very light mint background causing unreadable contrast.
+  - rep 3: Reported issue describes the same promo banner with white text on a pale mint background and the resulting low contrast.
+  - rep 4: Reported issue describes the same promo banner text being white on a pale mint background with unreadable contrast.
+  - rep 5: Reported issue 0 describes the same promo banner with white text on a very light mint background causing illegible contrast.
+- **gemini-3.8-flash**: no verdicts
+- **gpt-5.6-luna**: no verdicts
+- **gpt-6-luna**: no verdicts
+- **meta/muse-spark-1.3-contributor**: no verdicts
+- **openai-decisions/gpt-6-luna**: no verdicts
+- **typesafe/jev-1.13**: no verdicts
+
+### img_05 05_contrast_failure.png — claude-sonnet-5-6
+
+Expected: Promo banner text is unreadable, white text on a pale mint …
+
+- **claude-haiku-5-5**: rep 1: found, rep 2: found, rep 3: found, rep 4: found, rep 5: found
+  - rep 1: Reported issue describes the same promo banner with white text on a very light mint background being nearly invisible.
+  - rep 2: Reported issue describes the same promo banner text being nearly unreadable white text on a pale mint background.
+  - rep 3: Reported issue 0 describes the same promo banner with white text on a very light mint background being nearly unreadable.
+  - rep 4: Reported issue describes the promo banner's white text on a very light mint background being barely legible, which is the same defect.
+  - rep 5: Reported issue 0 describes the same promo banner with white text on a very light mint background being unreadable.
+- **gemini-3.8-flash**: no verdicts
+- **gpt-5.6-luna**: no verdicts
+- **gpt-6-luna**: no verdicts
+- **meta/muse-spark-1.3-contributor**: no verdicts
+- **openai-decisions/gpt-6-luna**: no verdicts
+- **typesafe/jev-1.13**: no verdicts
+
 ### img_05 05_contrast_failure.png — deepseek/deepseek-v4.1-flash-1214
 
 Expected: Promo banner text is unreadable, white text on a pale mint …
@@ -1125,6 +1297,40 @@ Expected: Orders icon is missing from the bottom nav bar
   - rep 3: Jev matched R0 (p=1.00, confidence 1.00).
   - rep 4: Jev matched R0 (p=1.00, confidence 1.00).
   - rep 5: Jev matched R0 (p=1.00, confidence 1.00).
+
+### img_06 06_missing_nav_icon.png — claude-opus-5-6
+
+Expected: Orders icon is missing from the bottom nav bar
+
+- **claude-haiku-5-5**: rep 1: found, rep 2: found, rep 3: found, rep 4: found, rep 5: found
+  - rep 1: Reported issue describes the Orders tab in the bottom nav bar having no icon, matching the expected defect exactly.
+  - rep 2: Reported issue describes the missing icon on the Orders tab in the bottom navigation bar, matching the expected defect exactly.
+  - rep 3: Reported issue describes the same missing icon on the Orders tab in the bottom navigation bar, with empty space above its label.
+  - rep 4: Reported issue describes the blank icon space above the 'Orders' tab in the bottom nav, matching the missing Orders icon defect.
+  - rep 5: Reported issue describes the same missing icon on the Orders tab in the bottom navigation bar.
+- **gemini-3.8-flash**: no verdicts
+- **gpt-5.6-luna**: no verdicts
+- **gpt-6-luna**: no verdicts
+- **meta/muse-spark-1.3-contributor**: no verdicts
+- **openai-decisions/gpt-6-luna**: no verdicts
+- **typesafe/jev-1.13**: no verdicts
+
+### img_06 06_missing_nav_icon.png — claude-sonnet-5-6
+
+Expected: Orders icon is missing from the bottom nav bar
+
+- **claude-haiku-5-5**: rep 1: found, rep 2: found, rep 3: found, rep 4: found, rep 5: found
+  - rep 1: Reported issue describes the Orders tab in the bottom navigation bar lacking an icon, which is the same defect.
+  - rep 2: Reported issue describes the Orders tab in the bottom nav bar missing its icon, matching the expected defect exactly.
+  - rep 3: Reported issue describes the Orders tab in the bottom nav lacking an icon while other tabs have icons, matching the expected defect.
+  - rep 4: The reported issue describes the Orders tab in the bottom nav missing its icon, matching the expected defect exactly.
+  - rep 5: Reported issue describes the same missing icon on the Orders tab in the bottom navigation bar, with blank space above its label.
+- **gemini-3.8-flash**: no verdicts
+- **gpt-5.6-luna**: no verdicts
+- **gpt-6-luna**: no verdicts
+- **meta/muse-spark-1.3-contributor**: no verdicts
+- **openai-decisions/gpt-6-luna**: no verdicts
+- **typesafe/jev-1.13**: no verdicts
 
 ### img_06 06_missing_nav_icon.png — deepseek/deepseek-v4.1-flash-1214
 
@@ -1396,6 +1602,23 @@ Expected: Loading spinner is shown on top of already loaded content
   - rep 4: Jev matched R0 (p=0.89, confidence 0.79).
   - rep 5: Jev matched no reported issue; closest was R0 (p=0.49).
 
+### img_07 07_state_inconsistency.png — claude-opus-5-6
+
+Expected: Loading spinner is shown on top of already loaded content
+
+- **claude-haiku-5-5**: rep 1: found, rep 2: found, rep 3: found, rep 4: found, rep 5: found
+  - rep 1: Reported issue describes a loading spinner stuck over an already loaded restaurant card image, matching the expected defect.
+  - rep 2: Reported issue describes a circular loading spinner shown over an already loaded card photo with all details loaded, matching the spinner-over-loaded-content defect.
+  - rep 3: Reported issue describes a loading spinner covering already-loaded card content (food photo, title, rating), matching the expected defect.
+  - rep 4: Reported spinner overlays the already-loaded ramen card image while content is fully loaded, matching the spinner-over-loaded-content defect.
+  - rep 5: Reported issue describes a loading spinner overlaying the already fully loaded Tokumaru Ramen Bar card image, matching the expected defect.
+- **gemini-3.8-flash**: no verdicts
+- **gpt-5.6-luna**: no verdicts
+- **gpt-6-luna**: no verdicts
+- **meta/muse-spark-1.3-contributor**: no verdicts
+- **openai-decisions/gpt-6-luna**: no verdicts
+- **typesafe/jev-1.13**: no verdicts
+
 ### img_07 07_state_inconsistency.png — claude-sonnet-4-6
 
 Expected: Loading spinner is shown on top of already loaded content
@@ -1489,6 +1712,23 @@ Expected: Loading spinner is shown on top of already loaded content
   - rep 3: Jev matched R0 (p=0.91, confidence 0.82).
   - rep 4: Jev matched R0 (p=1.00, confidence 1.00).
   - rep 5: Jev matched R0 (p=0.97, confidence 0.93).
+
+### img_07 07_state_inconsistency.png — claude-sonnet-5-6
+
+Expected: Loading spinner is shown on top of already loaded content
+
+- **claude-haiku-5-5**: rep 1: found, rep 2: found, rep 3: found, rep 4: found, rep 5: found
+  - rep 1: The reported spinner sitting over an already loaded card photo matches the expected defect of a loading spinner shown on top of loaded content.
+  - rep 2: The reported spinner sits over an already fully rendered card image, matching the expected defect of a loading indicator shown on top of loaded content.
+  - rep 3: Reported issue describes a loading spinner overlaying an already-appearing loaded card image, matching the expected defect of a spinner shown on top of loaded content.
+  - rep 4: Reported issue 0 describes the same spinner overlaid on the already-rendered Tokumaru Ramen Bar image, obscuring it despite the content being loaded.
+  - rep 5: The reported spinner overlaid on the card image while content is already rendered matches the expected defect of a loading spinner shown over loaded content.
+- **gemini-3.8-flash**: no verdicts
+- **gpt-5.6-luna**: no verdicts
+- **gpt-6-luna**: no verdicts
+- **meta/muse-spark-1.3-contributor**: no verdicts
+- **openai-decisions/gpt-6-luna**: no verdicts
+- **typesafe/jev-1.13**: no verdicts
 
 ### img_07 07_state_inconsistency.png — deepseek/deepseek-v4.1-flash-1017
 
@@ -2136,6 +2376,40 @@ Expected: The word Restaurants is misspelled Restarants
   - rep 4: Jev matched R0 (p=0.99, confidence 0.98).
   - rep 5: Jev matched R0 (p=0.99, confidence 0.98).
 
+### img_08 08_typo_in_text.png — claude-opus-5-6
+
+Expected: The word Restaurants is misspelled Restarants
+
+- **claude-haiku-5-5**: rep 1: found, rep 2: found, rep 3: found, rep 4: found, rep 5: found
+  - rep 1: Reported issue identifies the same misspelling of 'Restaurants' as 'Restarants' in the search bar placeholder.
+  - rep 2: Reported issue identifies the same misspelling of 'Restaurants' as 'Restarants' in the search placeholder text.
+  - rep 3: Reported issue 0 identifies the same misspelling of 'Restaurants' as 'Restarants' in the search placeholder text.
+  - rep 4: Reported issue identifies the same misspelling of 'Restaurants' as 'Restarants' in the search placeholder text.
+  - rep 5: Reported issue describes the same misspelling of 'Restaurants' as 'Restarants' in the search bar placeholder.
+- **gemini-3.8-flash**: no verdicts
+- **gpt-5.6-luna**: no verdicts
+- **gpt-6-luna**: no verdicts
+- **meta/muse-spark-1.3-contributor**: no verdicts
+- **openai-decisions/gpt-6-luna**: no verdicts
+- **typesafe/jev-1.13**: no verdicts
+
+### img_08 08_typo_in_text.png — claude-sonnet-5-6
+
+Expected: The word Restaurants is misspelled Restarants
+
+- **claude-haiku-5-5**: rep 1: found, rep 2: found, rep 3: found, rep 4: found, rep 5: found
+  - rep 1: Reported issue identifies the same misspelling 'Restarants' in the search placeholder text, matching the expected misspelled word Restaurants.
+  - rep 2: Reported issue 0 identifies the misspelling of 'Restaurants' as 'Restarants' in the search placeholder, the same defect.
+  - rep 3: Reported issue 0 identifies the same misspelling of Restaurants as Restarants in the search bar placeholder text.
+  - rep 4: Reported issue 0 identifies the same misspelling of 'Restaurants' as 'Restarants' in the search bar placeholder.
+  - rep 5: Reported issue identifies the same misspelling of 'Restaurants' as 'Restarants' in the search placeholder text.
+- **gemini-3.8-flash**: no verdicts
+- **gpt-5.6-luna**: no verdicts
+- **gpt-6-luna**: no verdicts
+- **meta/muse-spark-1.3-contributor**: no verdicts
+- **openai-decisions/gpt-6-luna**: no verdicts
+- **typesafe/jev-1.13**: no verdicts
+
 ### img_08 08_typo_in_text.png — deepseek/deepseek-v4.1-flash-1214
 
 Expected: The word Restaurants is misspelled Restarants
@@ -2358,6 +2632,40 @@ Expected: The "Tokumaru Ramen Bar" heading is cut off mid-word, rende…
   - rep 3: Jev matched no reported issue; closest was R0 (p=0.40).
   - rep 4: Jev matched R0 (p=0.53, confidence 0.06).
   - rep 5: Jev matched R0 (p=0.57, confidence 0.13).
+
+### img_09 09_text_truncation.png — claude-opus-5-6
+
+Expected: The "Tokumaru Ramen Bar" heading is cut off mid-word, rende…
+
+- **claude-haiku-5-5**: rep 1: found, rep 2: found, rep 3: found, rep 4: missed, rep 5: found
+  - rep 1: Reported issue 0 describes the same restaurant title being cut off mid-word at the card's right edge with no ellipsis, just with a slightly different rendered string.
+  - rep 2: Reported issue 0 describes the restaurant name in the first card being clipped mid-word at the right edge with no ellipsis, the same defect as the expected heading.
+  - rep 3: Report 0 describes the same Tokumaru restaurant name being clipped mid-word with no ellipsis, though it cites the name as 'Tokumaru Ramen' in a card and a different cut-off letter.
+  - rep 4: Report 0 describes the card title 'Tokumaru Ramen' in the Popular section being clipped to 'Ramer', not the 'Tokumaru Ramen Bar' heading clipped to 'Ramei'.
+  - rep 5: Both describe the Tokumaru Ramen name being clipped mid-letter with no ellipsis, though the report calls it a card title rather than a heading.
+- **gemini-3.8-flash**: no verdicts
+- **gpt-5.6-luna**: no verdicts
+- **gpt-6-luna**: no verdicts
+- **meta/muse-spark-1.3-contributor**: no verdicts
+- **openai-decisions/gpt-6-luna**: no verdicts
+- **typesafe/jev-1.13**: no verdicts
+
+### img_09 09_text_truncation.png — claude-sonnet-5-6
+
+Expected: The "Tokumaru Ramen Bar" heading is cut off mid-word, rende…
+
+- **claude-haiku-5-5**: rep 1: found, rep 2: found, rep 3: found, rep 4: found, rep 5: found
+  - rep 1: Reported issue 0 describes the same restaurant title being clipped mid-word so the final 'n' is cut off, rendering as 'Rameı'.
+  - rep 2: Reported issue describes the same restaurant title being clipped at the end with no ellipsis, though it says the final 'n' is half-drawn rather than 'Ramei', which is the same defect on the same element.
+  - rep 3: Both describe the Tokumaru restaurant title being clipped mid-letter at the end of 'Ramen', with the final letter partly drawn, though the report omits the 'Bar' suffix.
+  - rep 4: Reported issue describes the same restaurant title being clipped at the end with no ellipsis, matching the cut-off 'Tokumaru Ramei' defect.
+  - rep 5: Reported issue 0 describes the same restaurant name being clipped mid-word in the Popular right now section, with no ellipsis, matching the expected truncated heading.
+- **gemini-3.8-flash**: no verdicts
+- **gpt-5.6-luna**: no verdicts
+- **gpt-6-luna**: no verdicts
+- **meta/muse-spark-1.3-contributor**: no verdicts
+- **openai-decisions/gpt-6-luna**: no verdicts
+- **typesafe/jev-1.13**: no verdicts
 
 ### img_09 09_text_truncation.png — deepseek/deepseek-v4.1-flash-1214
 
@@ -3240,6 +3548,40 @@ Expected: Green Bowl Poké card appears twice in the carousel
   - rep 4: Jev matched R0 (p=0.93, confidence 0.86).
   - rep 5: Jev matched R0 (p=1.00, confidence 1.00).
 
+### img_10 10_duplicate_elements.png — claude-opus-5-6
+
+Expected: Green Bowl Poké card appears twice in the carousel
+
+- **claude-haiku-5-5**: rep 1: found, rep 2: found, rep 3: found, rep 4: found, rep 5: found
+  - rep 1: Reported issue describes the first two identical Green Bowl Poké cards in the carousel, matching the duplicate card defect.
+  - rep 2: Reported issue describes the Green Bowl Poké card appearing as identical duplicates in the carousel, matching the expected defect.
+  - rep 3: The reported issue describes the same Green Bowl Poké card appearing duplicated in the carousel with identical details.
+  - rep 4: Reported issue describes the same Green Bowl Poké card appearing twice as identical adjacent cards in the carousel.
+  - rep 5: Reported issue describes the same Green Bowl Poké card appearing twice in the carousel, matching the expected defect.
+- **gemini-3.8-flash**: no verdicts
+- **gpt-5.6-luna**: no verdicts
+- **gpt-6-luna**: no verdicts
+- **meta/muse-spark-1.3-contributor**: no verdicts
+- **openai-decisions/gpt-6-luna**: no verdicts
+- **typesafe/jev-1.13**: no verdicts
+
+### img_10 10_duplicate_elements.png — claude-sonnet-5-6
+
+Expected: Green Bowl Poké card appears twice in the carousel
+
+- **claude-haiku-5-5**: rep 1: found, rep 2: found, rep 3: found, rep 4: found, rep 5: found
+  - rep 1: Reported issue 0 describes the same Green Bowl Poké card appearing twice in a row in the carousel.
+  - rep 2: Reported issue describes the Green Bowl Poké card appearing twice in the carousel, matching the expected duplicate-card defect.
+  - rep 3: Reported issue 0 describes the same Green Bowl Poké card appearing twice in a row in the Fastest near you carousel.
+  - rep 4: Reported issue 0 describes Green Bowl Poké appearing twice in a row in the 'Fastest near you' carousel, which is the same defect.
+  - rep 5: Reported issue 0 describes the Green Bowl Poké card appearing twice in a row in the carousel with identical details, matching the expected defect.
+- **gemini-3.8-flash**: no verdicts
+- **gpt-5.6-luna**: no verdicts
+- **gpt-6-luna**: no verdicts
+- **meta/muse-spark-1.3-contributor**: no verdicts
+- **openai-decisions/gpt-6-luna**: no verdicts
+- **typesafe/jev-1.13**: no verdicts
+
 ### img_10 10_duplicate_elements.png — deepseek/deepseek-v4.1-flash-1214
 
 Expected: Green Bowl Poké card appears twice in the carousel
@@ -3603,6 +3945,40 @@ Expected: Discount badge shows −100%
   - rep 3: Jev matched R2 (p=0.74, confidence 0.48).
   - rep 4: Jev matched R1 (p=0.65, confidence 0.30).
   - rep 5: Jev matched R1 (p=1.00, confidence 0.99).
+
+### img_11 11_impossible_discount_value.png — claude-opus-5-6
+
+Expected: Discount badge shows −100%
+
+- **claude-haiku-5-5**: rep 1: found, rep 2: found, rep 3: found, rep 4: found, rep 5: found
+  - rep 1: Reported issue describes the promo badge reading −100% on a card, the same discount badge defect.
+  - rep 2: Reported issue describes the same discount badge reading −100% on a card, implying a miscalculated discount.
+  - rep 3: Reported issue describes the same promo badge showing '−100%' on a card, identifying the same implausible discount value.
+  - rep 4: Reported issue describes the same promo badge reading −100% on the restaurant card, implying a wrong discount value.
+  - rep 5: Reported issue describes the same discount badge showing −100% on the pizza card, implying the item is free.
+- **gemini-3.8-flash**: no verdicts
+- **gpt-5.6-luna**: no verdicts
+- **gpt-6-luna**: no verdicts
+- **meta/muse-spark-1.3-contributor**: no verdicts
+- **openai-decisions/gpt-6-luna**: no verdicts
+- **typesafe/jev-1.13**: no verdicts
+
+### img_11 11_impossible_discount_value.png — claude-sonnet-5-6
+
+Expected: Discount badge shows −100%
+
+- **claude-haiku-5-5**: rep 1: found, rep 2: found, rep 3: found, rep 4: found, rep 5: found
+  - rep 1: Reported issue describes the same badge showing '−100%' on the pizza card, implying a miscalculated discount.
+  - rep 2: Reported issue 0 describes the same discount badge reading −100% on the pizza card, implying a free order.
+  - rep 3: Reported issue describes the same '−100%' discount badge on the pizza card, implying a calculation error, matching the expected defect.
+  - rep 4: Reported issue 0 describes the same discount badge reading −100% on the pizza card and identifies it as a wrong discount value.
+  - rep 5: Reported issue describes the same '−100%' discount badge on the pizza card, identifying it as a calculation/data error.
+- **gemini-3.8-flash**: no verdicts
+- **gpt-5.6-luna**: no verdicts
+- **gpt-6-luna**: no verdicts
+- **meta/muse-spark-1.3-contributor**: no verdicts
+- **openai-decisions/gpt-6-luna**: no verdicts
+- **typesafe/jev-1.13**: no verdicts
 
 ### img_11 11_impossible_discount_value.png — deepseek/deepseek-v4.1-flash-1214
 
@@ -3968,6 +4344,23 @@ Expected: Tokumaru Ramen Bar Delivery fee text overlaps the delivery …
   - rep 4: Jev matched no reported issue; closest was R0 (p=0.12).
   - rep 5: Jev matched no reported issue; closest was R0 (p=0.02).
 
+### img_12 12_overlapping_elements.png — claude-opus-5-6
+
+Expected: Tokumaru Ramen Bar Delivery fee text overlaps the delivery …
+
+- **claude-haiku-5-5**: rep 1: found, rep 2: found, rep 3: found, rep 4: found, rep 5: found
+  - rep 1: Reported issue describes the same Tokumaru Ramen Bar card where the delivery time and delivery fee text are drawn on top of each other and become illegible.
+  - rep 2: Reported issue describes the same Tokumaru Ramen Bar metadata row where delivery time and delivery fee text overlap into an illegible jumble.
+  - rep 3: Reported issue describes the delivery time and delivery fee overlapping on the Tokumaru Ramen Bar card, matching the expected overlap defect.
+  - rep 4: Reported issue describes the Tokumaru Ramen Bar metadata row where delivery time and delivery fee text are drawn on top of each other, matching the expected overlap defect.
+  - rep 5: Reported issue describes the Tokumaru Ramen Bar metadata row where delivery time and delivery fee text overlap, matching the expected defect.
+- **gemini-3.8-flash**: no verdicts
+- **gpt-5.6-luna**: no verdicts
+- **gpt-6-luna**: no verdicts
+- **meta/muse-spark-1.3-contributor**: no verdicts
+- **openai-decisions/gpt-6-luna**: no verdicts
+- **typesafe/jev-1.13**: no verdicts
+
 ### img_12 12_overlapping_elements.png — claude-sonnet-4-6
 
 Expected: Tokumaru Ramen Bar Delivery fee text overlaps the delivery …
@@ -4014,6 +4407,23 @@ Expected: Tokumaru Ramen Bar Delivery fee text overlaps the delivery …
   - rep 3: Jev matched R0 (p=0.98, confidence 0.97).
   - rep 4: Jev matched R0 (p=0.56, confidence 0.12).
   - rep 5: Jev matched R0 (p=1.00, confidence 0.99).
+
+### img_12 12_overlapping_elements.png — claude-sonnet-5-6
+
+Expected: Tokumaru Ramen Bar Delivery fee text overlaps the delivery …
+
+- **claude-haiku-5-5**: rep 1: found, rep 2: found, rep 3: found, rep 4: found, rep 5: found
+  - rep 1: Reported issue describes the Tokumaru Ramen Bar metadata line where the delivery time and delivery fee text overlap, matching the expected defect.
+  - rep 2: Reported issue describes the Tokumaru Ramen Bar card where the delivery time and delivery fee text are drawn on top of each other, matching the expected overlap defect.
+  - rep 3: Reported issue describes the Tokumaru Ramen Bar card's metadata line where delivery time and delivery fee overlap, matching the expected defect.
+  - rep 4: Reported issue describes the delivery time and delivery fee text overlapping in the Tokumaru Ramen Bar card, matching the expected defect.
+  - rep 5: Reported issue describes the same Tokumaru Ramen Bar card where delivery time and delivery fee text overlap and are garbled.
+- **gemini-3.8-flash**: no verdicts
+- **gpt-5.6-luna**: no verdicts
+- **gpt-6-luna**: no verdicts
+- **meta/muse-spark-1.3-contributor**: no verdicts
+- **openai-decisions/gpt-6-luna**: no verdicts
+- **typesafe/jev-1.13**: no verdicts
 
 ### img_12 12_overlapping_elements.png — deepseek/deepseek-v4.1-flash-1214
 
@@ -4896,6 +5306,40 @@ Expected: An icon is missing from the top right corner, only a red do…
   - rep 4: Jev matched R0 (p=1.00, confidence 1.00).
   - rep 5: Jev matched R0 (p=1.00, confidence 1.00).
 
+### img_13 13_orphaned_notification_badge.png — claude-opus-5-6
+
+Expected: An icon is missing from the top right corner, only a red do…
+
+- **claude-haiku-5-5**: rep 1: found, rep 2: found, rep 3: found, rep 4: found, rep 5: found
+  - rep 1: Reported issue describes the top-right circular header button with its icon missing and only the red dot visible, matching the expected defect.
+  - rep 2: Reported issue describes the top-right header button with its icon missing and only the red dot visible, matching the expected defect.
+  - rep 3: Reported issue describes the top-right header button with its icon missing and only the red dot visible, matching the expected defect.
+  - rep 4: Reported issue describes the same top-right header button with no icon, showing only a red badge dot, matching the expected defect.
+  - rep 5: Reported issue describes the same top-right header button missing its icon with only a red dot visible.
+- **gemini-3.8-flash**: no verdicts
+- **gpt-5.6-luna**: no verdicts
+- **gpt-6-luna**: no verdicts
+- **meta/muse-spark-1.3-contributor**: no verdicts
+- **openai-decisions/gpt-6-luna**: no verdicts
+- **typesafe/jev-1.13**: no verdicts
+
+### img_13 13_orphaned_notification_badge.png — claude-sonnet-5-6
+
+Expected: An icon is missing from the top right corner, only a red do…
+
+- **claude-haiku-5-5**: rep 1: found, rep 2: found, rep 3: found, rep 4: found, rep 5: found
+  - rep 1: The reported header button on the right with a missing icon and only a red dot visible describes the same top-right missing-icon defect.
+  - rep 2: Reported issue 0 describes the top-right header button with its icon missing and only the red badge dot visible, which is the same defect.
+  - rep 3: Reported issue describes the top-right circular button with its icon not rendered and only a red dot visible, matching the expected missing icon defect.
+  - rep 4: Reported issue 0 describes the top right header button with a missing icon showing only a red dot, matching the expected defect.
+  - rep 5: Reported issue 0 describes the top-right header button with its icon not rendering, leaving only the red dot visible, which is the same defect.
+- **gemini-3.8-flash**: no verdicts
+- **gpt-5.6-luna**: no verdicts
+- **gpt-6-luna**: no verdicts
+- **meta/muse-spark-1.3-contributor**: no verdicts
+- **openai-decisions/gpt-6-luna**: no verdicts
+- **typesafe/jev-1.13**: no verdicts
+
 ### img_13 13_orphaned_notification_badge.png — deepseek/deepseek-v4.1-flash-1214
 
 Expected: An icon is missing from the top right corner, only a red do…
@@ -5400,6 +5844,40 @@ Expected: Fastest near you carousel card heights are misaligned with …
   - rep 3: Jev matched R0 (p=1.00, confidence 1.00).
   - rep 4: Jev matched R0 (p=1.00, confidence 1.00).
   - rep 5: Jev matched R0 (p=1.00, confidence 1.00).
+
+### img_14 14_misalignment.png — claude-opus-5-6
+
+Expected: Fastest near you carousel card heights are misaligned with …
+
+- **claude-haiku-5-5**: rep 1: found, rep 2: found, rep 3: found, rep 4: found, rep 5: found
+  - rep 1: Reported issue describes the 'Smash Bros Burgers' card in the Fastest near you carousel sitting lower than its neighbors, breaking the shared top edge, which is the same card-misalignment defect.
+  - rep 2: The reported vertical misalignment of the second 'Fastest near you' carousel card matches the expected misaligned card heights/positions in that carousel.
+  - rep 3: Reported issue describes the second card in the 'Fastest near you' carousel being vertically offset from its neighbors, matching the misaligned card heights/positions defect.
+  - rep 4: Reported issue describes the second card in the 'Fastest near you' carousel being vertically offset from the others, which is the same misalignment of card heights/positions.
+  - rep 5: Reported issue describes the Fastest near you carousel's cards being misaligned vertically, with the middle card shifted down relative to its neighbors, matching the card height/alignment defect.
+- **gemini-3.8-flash**: no verdicts
+- **gpt-5.6-luna**: no verdicts
+- **gpt-6-luna**: no verdicts
+- **meta/muse-spark-1.3-contributor**: no verdicts
+- **openai-decisions/gpt-6-luna**: no verdicts
+- **typesafe/jev-1.13**: no verdicts
+
+### img_14 14_misalignment.png — claude-sonnet-5-6
+
+Expected: Fastest near you carousel card heights are misaligned with …
+
+- **claude-haiku-5-5**: rep 1: found, rep 2: found, rep 3: found, rep 4: found, rep 5: found
+  - rep 1: Reported issue describes the Fastest near you carousel cards being vertically misaligned (one card shifted down), matching the expected height/alignment defect.
+  - rep 2: The reported issue describes the Fastest near you carousel with one card misaligned vertically relative to the others, matching the expected card height/alignment defect.
+  - rep 3: Reported issue describes one carousel card in the 'Fastest near you' row sitting lower than the others, which is the same misalignment of card heights/positions.
+  - rep 4: Reported issue describes the Smash Bros Burgers card in the Fastest near you carousel sitting lower than the other cards, misaligning the row, which matches the misaligned card heights defect.
+  - rep 5: Reported issue describes one carousel card sitting lower than the others in the 'Fastest near you' row, which is the same misalignment of card heights/top edges.
+- **gemini-3.8-flash**: no verdicts
+- **gpt-5.6-luna**: no verdicts
+- **gpt-6-luna**: no verdicts
+- **meta/muse-spark-1.3-contributor**: no verdicts
+- **openai-decisions/gpt-6-luna**: no verdicts
+- **typesafe/jev-1.13**: no verdicts
 
 ### img_14 14_misalignment.png — deepseek/deepseek-v4.1-flash-1017
 
@@ -5952,6 +6430,40 @@ Expected: Bottom nav labels are cut off below the screen edge and a b…
   - rep 3: Jev matched R0 (p=1.00, confidence 1.00).
   - rep 4: Jev matched R0 (p=1.00, confidence 1.00).
   - rep 5: Jev matched R0 (p=0.97, confidence 0.94).
+
+### img_15 15_safe_area_violation.png — claude-opus-5-6
+
+Expected: Bottom nav labels are cut off below the screen edge and a b…
+
+- **claude-haiku-5-5**: rep 1: found, rep 2: found, rep 3: found, rep 4: found, rep 5: found
+  - rep 1: Reported issue describes the bottom tab bar with labels pushed off-screen and the dark home indicator bar overlapping the icons, matching the expected defect.
+  - rep 2: Reported issue 0 describes the same bottom nav bar problems: a dark indicator bar drawn across the icons and no visible labels due to the bar sitting at the screen's bottom edge.
+  - rep 3: The report describes the same bottom nav bar being pushed to the screen edge, with a dark indicator bar overlapping the icons and no room left for labels.
+  - rep 4: Reported issue 0 describes the bottom tab bar sitting too low, a dark indicator bar drawn across the icons, and no room for labels, matching the expected overlap and cut-off defect.
+  - rep 5: Reported issue 0 describes the bottom tab bar sitting too low, with the dark horizontal bar overlapping the icons and tab labels pushed off-screen, which matches the expected defect.
+- **gemini-3.8-flash**: no verdicts
+- **gpt-5.6-luna**: no verdicts
+- **gpt-6-luna**: no verdicts
+- **meta/muse-spark-1.3-contributor**: no verdicts
+- **openai-decisions/gpt-6-luna**: no verdicts
+- **typesafe/jev-1.13**: no verdicts
+
+### img_15 15_safe_area_violation.png — claude-sonnet-5-6
+
+Expected: Bottom nav labels are cut off below the screen edge and a b…
+
+- **claude-haiku-5-5**: rep 1: found, rep 2: found, rep 3: found, rep 4: found, rep 5: found
+  - rep 1: Reported issue describes the bottom nav being cut off by the screen edge with a dark home indicator bar running through the icons, matching the expected cut-off labels and black bar overlap.
+  - rep 2: Report 0 describes the black home indicator bar overlapping the bottom nav icons, and report 1 describes the bottom nav clipped by the screen edge with its labels pushed off-screen, together covering both parts of the expected defect.
+  - rep 3: The reported bottom nav clipping, home indicator line crossing the icons, and missing labels match the expected cut-off labels and overlapping black bar.
+  - rep 4: Reported issue describes the bottom nav bar being cut off at the bottom edge with the home indicator drawn across the icons, matching the expected labels cut off and black bar overlapping icons.
+  - rep 5: Reported issue describes the bottom nav tab labels being invisible/clipped at the bottom edge and the home indicator bar striking through the icons, matching the expected defect.
+- **gemini-3.8-flash**: no verdicts
+- **gpt-5.6-luna**: no verdicts
+- **gpt-6-luna**: no verdicts
+- **meta/muse-spark-1.3-contributor**: no verdicts
+- **openai-decisions/gpt-6-luna**: no verdicts
+- **typesafe/jev-1.13**: no verdicts
 
 ### img_15 15_safe_area_violation.png — deepseek/deepseek-v4.1-flash-1017
 
@@ -6552,6 +7064,40 @@ Expected: Pizza category is selected but the feed still shows all cui…
   - rep 4: Jev matched R0 (p=1.00, confidence 1.00).
   - rep 5: Jev matched R0 (p=1.00, confidence 1.00).
 
+### img_16 16_filter_content_mismatch.png — claude-opus-5-6
+
+Expected: Pizza category is selected but the feed still shows all cui…
+
+- **claude-haiku-5-5**: rep 1: missed, rep 2: missed, rep 3: missed, rep 4: missed, rep 5: missed
+  - rep 1: No issues were reported.
+  - rep 2: No issues were reported.
+  - rep 3: No issues were reported.
+  - rep 4: No issues were reported.
+  - rep 5: No issues were reported.
+- **gemini-3.8-flash**: no verdicts
+- **gpt-5.6-luna**: no verdicts
+- **gpt-6-luna**: no verdicts
+- **meta/muse-spark-1.3-contributor**: no verdicts
+- **openai-decisions/gpt-6-luna**: no verdicts
+- **typesafe/jev-1.13**: no verdicts
+
+### img_16 16_filter_content_mismatch.png — claude-sonnet-5-6
+
+Expected: Pizza category is selected but the feed still shows all cui…
+
+- **claude-haiku-5-5**: rep 1: found, rep 2: found, rep 3: found, rep 4: found, rep 5: found
+  - rep 1: Reported issue 0 describes the Pizza chip appearing selected while the feed shows non-pizza items, matching the expected filter defect, though it hedges about intent.
+  - rep 2: Reported issue 0 describes the Pizza chip appearing selected while the feed still shows non-pizza cuisines, the same defect.
+  - rep 3: Reported issue 0 describes the Pizza chip being selected while the feed shows poké, burgers and ramen, the same filter-not-applied problem.
+  - rep 4: Reported issue 0 describes the Pizza chip being selected while the feed shows non-pizza places like poké, burger, and ramen, which is the same defect.
+  - rep 5: Reported issue describes the Pizza chip being selected while the lists below show other cuisines, matching the expected defect.
+- **gemini-3.8-flash**: no verdicts
+- **gpt-5.6-luna**: no verdicts
+- **gpt-6-luna**: no verdicts
+- **meta/muse-spark-1.3-contributor**: no verdicts
+- **openai-decisions/gpt-6-luna**: no verdicts
+- **typesafe/jev-1.13**: no verdicts
+
 ### img_16 16_filter_content_mismatch.png — deepseek/deepseek-v4.1-flash-1214
 
 Expected: Pizza category is selected but the feed still shows all cui…
@@ -6727,6 +7273,40 @@ Expected: Profile is highlighted in the bottom nav bar while the home…
   - rep 3: Jev matched R0 (p=1.00, confidence 1.00).
   - rep 4: Jev matched R0 (p=1.00, confidence 1.00).
   - rep 5: Jev matched R0 (p=1.00, confidence 1.00).
+
+### img_17 17_wrong_active_nav_state.png — claude-opus-5-6
+
+Expected: Profile is highlighted in the bottom nav bar while the home…
+
+- **claude-haiku-5-5**: rep 1: found, rep 2: found, rep 3: found, rep 4: found, rep 5: found
+  - rep 1: Reported issue describes the bottom nav showing Profile as active while the home feed content is displayed, which is the same defect.
+  - rep 2: Reported issue describes Profile being highlighted in the bottom nav while the Home feed content is shown, matching the expected defect.
+  - rep 3: Reported issue states Profile is highlighted in the bottom nav while the home feed content is shown, matching the expected defect exactly.
+  - rep 4: Reported issue describes the bottom nav bar highlighting Profile instead of Home while the home feed is displayed, matching the expected defect.
+  - rep 5: Reported issue describes Profile highlighted in the bottom nav while Home content is displayed, the same defect.
+- **gemini-3.8-flash**: no verdicts
+- **gpt-5.6-luna**: no verdicts
+- **gpt-6-luna**: no verdicts
+- **meta/muse-spark-1.3-contributor**: no verdicts
+- **openai-decisions/gpt-6-luna**: no verdicts
+- **typesafe/jev-1.13**: no verdicts
+
+### img_17 17_wrong_active_nav_state.png — claude-sonnet-5-6
+
+Expected: Profile is highlighted in the bottom nav bar while the home…
+
+- **claude-haiku-5-5**: rep 1: found, rep 2: found, rep 3: found, rep 4: found, rep 5: found
+  - rep 1: Reported issue 0 says Profile is highlighted as the active bottom-nav tab while the home feed is displayed, which is the same defect.
+  - rep 2: Reported issue 0 says the bottom nav marks Profile as active while the Home feed is displayed, matching the expected defect exactly.
+  - rep 3: Reported issue 0 describes the bottom nav showing Profile as active while the Home feed is displayed, the same defect.
+  - rep 4: Reported issue 0 describes the same defect: Profile shown as the active bottom nav tab while the Home feed is displayed.
+  - rep 5: Reported issue describes the same bottom nav bar problem: Profile tab is active while the Home feed is displayed.
+- **gemini-3.8-flash**: no verdicts
+- **gpt-5.6-luna**: no verdicts
+- **gpt-6-luna**: no verdicts
+- **meta/muse-spark-1.3-contributor**: no verdicts
+- **openai-decisions/gpt-6-luna**: no verdicts
+- **typesafe/jev-1.13**: no verdicts
 
 ### img_17 17_wrong_active_nav_state.png — deepseek/deepseek-v4.1-flash-1214
 

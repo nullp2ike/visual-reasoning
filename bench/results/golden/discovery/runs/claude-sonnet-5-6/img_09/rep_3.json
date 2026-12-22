@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "model": "claude-sonnet-5-6",
+  "provider": "anthropic",
+  "imageId": "img_09",
+  "rep": 3,
+  "promptHash": "eb5cd65bcbb75ec155d3cf4ddaa2190b4e967d27e85b3d948f8bc90812282571",
+  "reasoningEffort": "medium",
+  "imageFidelity": "auto",
+  "maxTokens": 8192,
+  "timestamp": "2026-12-22T04:17:43.123Z",
+  "status": "ok",
+  "result": {
+    "summary": "Found 1 visible defect: the name of the first restaurant under 'Popular right now' is clipped. The rest of the screen appears to render correctly.",
+    "issues": [
+      {
+        "priority": "major",
+        "category": "layout",
+        "description": "The restaurant title 'Tokumaru Ramen' under the first 'Popular right now' card is cut off mid-letter. The final 'n' is only partly drawn, so it reads like 'Tokumaru Rameı'. There is plenty of free space between the title and the rating, so this is not an intentional truncation.",
+        "suggestion": "Remove the fixed or too-narrow width on the title element and let it flex to fill the space left of the rating (for example, flex: 1 with min-width: 0). If a name really is too long, truncate it with an ellipsis. Also check that text measurement happens after the custom font has loaded."
+      }
+    ]
+  },
+  "usage": {
+    "inputTokens": 2089,
+    "outputTokens": 528,
+    "cachedInputTokens": 0,
+    "estimatedCost": 0.009458000000000001,
+    "durationSeconds": 4.7090642910000025
+  }
+}

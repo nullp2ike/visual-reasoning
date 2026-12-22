@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "model": "claude-opus-5-6",
+  "provider": "anthropic",
+  "imageId": "img_09",
+  "rep": 4,
+  "promptHash": "eb5cd65bcbb75ec155d3cf4ddaa2190b4e967d27e85b3d948f8bc90812282571",
+  "reasoningEffort": "medium",
+  "imageFidelity": "auto",
+  "maxTokens": 8192,
+  "timestamp": "2026-12-22T04:16:40.203Z",
+  "status": "ok",
+  "result": {
+    "summary": "Found 1 visual defect: the restaurant title 'Tokumaru Ramen' in the 'Popular right now' section is clipped on its last letter. The rest of the page renders cleanly.",
+    "issues": [
+      {
+        "priority": "major",
+        "category": "layout",
+        "description": "In the 'Popular right now' section, the title of the first card, 'Tokumaru Ramen', is cut off at its right edge. The final 'n' is sliced partway through, so it reads like 'Tokumaru Ramer'. There is no ellipsis, and there is plenty of empty space between the title and the 4.8 rating, so the clipping is not caused by lack of room.",
+        "suggestion": "Remove the fixed or too-narrow width on the title container and let it grow into the available space (e.g. flex: 1; min-width: 0). Use text-overflow: ellipsis only when a name really exceeds the row width."
+      }
+    ]
+  },
+  "usage": {
+    "inputTokens": 2089,
+    "outputTokens": 320,
+    "cachedInputTokens": 0,
+    "estimatedCost": 0.014755999999999998,
+    "durationSeconds": 3.3668674580000006
+  }
+}

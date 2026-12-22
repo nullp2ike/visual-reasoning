@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "model": "claude-opus-5-6",
+  "provider": "anthropic",
+  "imageId": "img_12",
+  "rep": 4,
+  "promptHash": "eb5cd65bcbb75ec155d3cf4ddaa2190b4e967d27e85b3d948f8bc90812282571",
+  "reasoningEffort": "medium",
+  "imageFidelity": "auto",
+  "maxTokens": 8192,
+  "timestamp": "2026-12-22T04:16:49.945Z",
+  "status": "ok",
+  "result": {
+    "summary": "Found 1 clear visual defect: overlapping text in the metadata line of the Tokumaru Ramen Bar card in 'Popular right now'. The rest of the visible page renders cleanly.",
+    "issues": [
+      {
+        "priority": "major",
+        "category": "layout",
+        "description": "In the 'Popular right now' section, the metadata row under 'Tokumaru Ramen Bar' has overlapping text. The delivery time ('25–35 min') and the delivery fee ('€0 delivery') are drawn on top of each other, along with the dot separator between them, so both values are garbled and hard to read. Only 'Ramen' at the end of the row is clear.",
+        "suggestion": "Lay out the metadata items in normal inline or flex flow with a consistent gap, so the row reads '25–35 min • €0 delivery • Ramen'. Check for a negative margin, absolute positioning, or a fixed or collapsed width on the delivery time element, and prevent it from shrinking below its content width."
+      }
+    ]
+  },
+  "usage": {
+    "inputTokens": 2089,
+    "outputTokens": 352,
+    "cachedInputTokens": 0,
+    "estimatedCost": 0.015396,
+    "durationSeconds": 3.608238124999996
+  }
+}

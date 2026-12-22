@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "model": "claude-sonnet-5-6",
+  "provider": "anthropic",
+  "imageId": "img_15",
+  "rep": 3,
+  "promptHash": "eb5cd65bcbb75ec155d3cf4ddaa2190b4e967d27e85b3d948f8bc90812282571",
+  "reasoningEffort": "medium",
+  "imageFidelity": "auto",
+  "maxTokens": 8192,
+  "timestamp": "2026-12-22T04:18:06.878Z",
+  "status": "ok",
+  "result": {
+    "summary": "The main visual defect is at the bottom of the screen: the tab bar is pushed partly off-screen and the home indicator is drawn over its icons. The rest of the page renders cleanly. The partially visible carousel items, category chips and lower pizza card are expected scroll behaviour.",
+    "issues": [
+      {
+        "priority": "major",
+        "category": "layout",
+        "description": "The bottom navigation bar is clipped and collides with the system home indicator. The indicator line runs straight through the Search and Orders icons, the icons sit against the bottom edge and are partly cut off, and no tab labels are visible. This makes the navigation look broken and could cause taps to conflict with the system home gesture.",
+        "suggestion": "Anchor the tab bar above the bottom safe-area inset, for example with env(safe-area-inset-bottom) or the platform's SafeArea or window insets. Give the bar enough height to show full icons and any labels, and add matching bottom padding to the scroll content."
+      }
+    ]
+  },
+  "usage": {
+    "inputTokens": 2089,
+    "outputTokens": 499,
+    "cachedInputTokens": 0,
+    "estimatedCost": 0.009167999999999999,
+    "durationSeconds": 5.0625441250000005
+  }
+}

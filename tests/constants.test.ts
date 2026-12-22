@@ -29,11 +29,13 @@ describe("Model", () => {
     expect(Model.Anthropic.FABLE_5_2).toBe("claude-fable-5-2");
     expect(Model.Anthropic.FABLE_5_1).toBe("claude-fable-5-1");
     expect(Model.Anthropic.FABLE_5).toBe("claude-fable-5");
+    expect(Model.Anthropic.OPUS_5_6).toBe("claude-opus-5-6");
     expect(Model.Anthropic.OPUS_5_5).toBe("claude-opus-5-5");
     expect(Model.Anthropic.OPUS_5).toBe("claude-opus-5");
     expect(Model.Anthropic.OPUS_4_8).toBe("claude-opus-4-8");
     expect(Model.Anthropic.OPUS_4_7).toBe("claude-opus-4-7");
     expect(Model.Anthropic.OPUS_4_6).toBe("claude-opus-4-6");
+    expect(Model.Anthropic.SONNET_5_6).toBe("claude-sonnet-5-6");
     expect(Model.Anthropic.SONNET_5_5).toBe("claude-sonnet-5-5");
     expect(Model.Anthropic.SONNET_5).toBe("claude-sonnet-5");
     expect(Model.Anthropic.SONNET_4_6).toBe("claude-sonnet-4-6");
