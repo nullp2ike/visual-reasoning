@@ -111,7 +111,9 @@ export function buildJudgeComparison(
     return { model: series, byJudge, recallDelta };
   });
 
-  // Disagreements: per (model, image, expectedIndex) where found vectors differ.
+  // Disagreements: per (model, image, expectedIndex) where judges split on a rep.
+  // Only judges with a verdict for that rep vote: newer models are scored by the
+  // default judge alone, and a judge that never graded a run cannot disagree.
   // A rep overridden under any judge is excluded from every judge's vector —
   // overrides are judge-independent ground truth and would fake (dis)agreement.
   const disagreements: Disagreement[] = [];
@@ -139,15 +141,12 @@ export function buildJudgeComparison(
             overriddenKeys,
           );
         }
-        const vectors = judges.map((j) =>
-          (perJudge[j] ?? []).map((v) => `${v.rep}:${v.found ? 1 : 0}`).join(","),
-        );
-        if (new Set(vectors).size > 1) {
-          // Every judge scored the same run records, so any judge's cells carry the reports.
+        if (outvotedByRep({ perJudge }).size > 0) {
+          // Judges that scored a rep saw the same run record, so any of them carries its report.
           const reportedByRep: Record<string, string[]> = {};
-          for (const c of scoresList[0]?.cells ?? []) {
+          for (const c of scoresList.flatMap((s) => s.cells)) {
             if (c.series === series && c.imageId === entry.imageId) {
-              reportedByRep[String(c.rep)] = c.reportedIssues.map((i) => i.description);
+              reportedByRep[String(c.rep)] ??= c.reportedIssues.map((i) => i.description);
             }
           }
           disagreements.push({
@@ -244,7 +243,7 @@ export function buildComparisonMarkdown(comparison: JudgeComparison): string {
  * vote. A 4-1 split counts 1 and a 3-2 split counts 2, so closer splits weigh
  * more; a unanimous rep counts 0 and is left out.
  */
-export function outvotedByRep(d: Disagreement): Map<number, number> {
+export function outvotedByRep(d: Pick<Disagreement, "perJudge">): Map<number, number> {
   const votes = new Map<number, { found: number; total: number }>();
   for (const verdicts of Object.values(d.perJudge)) {
     for (const v of verdicts) {
