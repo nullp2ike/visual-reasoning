@@ -749,6 +749,7 @@ Any [OpenRouter](https://openrouter.ai/models) model slug (always `vendor/model`
 | Grok 4.7                 | `x-ai/grok-4.7`                     | $1.60        | $4.80         | Newest xAI flagship                 |
 | Grok 4.6                 | `x-ai/grok-4.6`                     | $2           | $6            | Previous xAI flagship, 500K context |
 | Grok 4.5                 | `x-ai/grok-4.5`                     | $2           | $6            | Prior xAI flagship, 500K context    |
+| Kimi K3.2 Flash          | `moonshotai/kimi-k3.2-flash`        | $0.30        | $1.20         | First Kimi Flash tier, 1M context⁹  |
 | Kimi K3                  | `moonshotai/kimi-k3`                | $3           | $15           | Moonshot flagship, 1M context       |
 | Kimi K2.7 Code           | `moonshotai/kimi-k2.7-code`         | $0.82        | $3.75         | Agentic/coding tier with vision⁵    |
 | Qwen4 Max                | `qwen/qwen4-max`                    | $1.425       | $4.275        | Qwen flagship; image + video input  |
@@ -777,6 +778,8 @@ Any [OpenRouter](https://openrouter.ai/models) model slug (always `vendor/model`
 ⁷ DeepSeek V4.1 Flash 1214 and 1017 are dated snapshots; `deepseek/deepseek-v4.1-flash` is the moving alias. The listed rate is off-peak: DeepSeek doubles it to $0.30 / $1.20 on weekdays during 01:00–04:00 and 06:00–10:00 UTC, which cost estimates do not follow. Both list DeepSeek's own endpoint rate; OpenRouter may route to a cheaper third-party host. Both deliberate in prose before answering, past the 4096-token default on a sizeable share of calls, so **they get a 32768-token output budget automatically** at every reasoning effort, as the Qwen models above do.
 
 ⁸ Nemotron 3.5 Super VL also reasons long on open-ended prompts (up to about 7,900 reasoning tokens on the discovery bench, often ending with no issues reported), so it gets the same automatic 32768-token budget.
+
+⁹ Kimi K3.2 Flash always reasons, and with no `reasoningEffort` set it runs at its own `max` effort. In live testing, `ask()` calls then used a median of about 700 output tokens (up to 3,180) and took 6–7s, against about 130 tokens and under 3s at `medium`. Set `reasoningEffort` explicitly to keep it fast and cheap. No call truncated at the 4096-token default either way.
 
 Meta also publishes `meta/muse-spark-1.3-contributor`, the same model at $0.10 / $0.20 per MTok — about 12x cheaper — because Meta uses everything submitted through it for product improvement. It has **no named constant** (`Model.OpenRouter` does not expose it) and never appears by default anywhere in this library, so using it takes a deliberate, explicit choice: pass the slug directly as a plain string, `visualAI({ model: "meta/muse-spark-1.3-contributor" })`. Any OpenRouter slug works this way — see the note above the table — and cost tracking works correctly once you opt in. OpenRouter itself blocks it with HTTP 404 (`paid-model-training-violation-by-account`) until the account's privacy settings allow training endpoints, at [openrouter.ai/settings/privacy](https://openrouter.ai/settings/privacy). Only use it if sending your screenshots to Meta for training is a trade you've deliberately made.
 
@@ -814,8 +817,8 @@ is noise someone has to triage. The prompt names two out-of-scope non-defects
 (edge-clipped carousel items, content cut off by the viewport bottom) so models
 are not penalised for reporting framing as breakage.
 
-Current coverage, at `medium` effort with 5 repeats per cell: 54 models over
-4,860 graded runs, judged by `claude-haiku-5-5`. Six other judges have graded
+Current coverage, at `medium` effort with 5 repeats per cell: 55 models over
+4,950 graded runs, judged by `claude-haiku-5-5`. Six other judges have graded
 most of the same runs, so you can see where the grading itself is contested; a
 newly added model is scored by the default judge only.
 

@@ -53,6 +53,7 @@ Judges compared: `claude-haiku-5-5` vs `gemini-3.8-flash` vs `gpt-5.6-luna` vs `
 | minimax/minimax-m3.1-flash | 42% | 1.3 | 44% | 1.3 | 44% | 1.3 | 44% | 1.3 | 42% | 1.3 | 42% | 1.3 | 45% | 1.3 | 2% |
 | moonshotai/kimi-k2.7-code | 66% | 0.2 | 72% | 0.1 | 71% | 0.1 | 69% | 0.1 | 69% | 0.1 | 68% | 0.1 | 68% | 0.1 | 6% |
 | moonshotai/kimi-k3 | 75% | 0.2 | 75% | 0.2 | 74% | 0.2 | 74% | 0.2 | 75% | 0.2 | 75% | 0.2 | 75% | 0.2 | 1% |
+| moonshotai/kimi-k3.2-flash | 76% | 0.0 | – | – | – | – | – | – | – | – | – | – | – | – | – |
 | nvidia/nemotron-3.5-super-vl | 24% | 0.1 | 27% | 0.1 | 25% | 0.1 | 27% | 0.1 | 25% | 0.1 | 27% | 0.1 | 25% | 0.1 | 4% |
 | qwen/qwen3.7-plus | 49% | 0.2 | 55% | 0.1 | 54% | 0.1 | 51% | 0.2 | 53% | 0.2 | 55% | 0.1 | 54% | 0.1 | 6% |
 | qwen/qwen3.8-max | 86% | 1.0 | 86% | 1.0 | 86% | 0.9 | 85% | 0.9 | 86% | 1.0 | 86% | 0.9 | 86% | 0.9 | 1% |
@@ -63,7 +64,7 @@ Judges compared: `claude-haiku-5-5` vs `gemini-3.8-flash` vs `gpt-5.6-luna` vs `
 | xiaomi/mimo-v2.6-pro | 52% | 0.6 | 52% | 0.6 | 49% | 0.6 | 49% | 0.6 | 49% | 0.6 | 52% | 0.6 | 53% | 0.6 | 4% |
 | z-ai/glm-5.3-flash | 71% | 0.5 | 74% | 0.5 | 72% | 0.5 | 71% | 0.5 | 71% | 0.5 | 73% | 0.5 | 72% | 0.5 | 4% |
 
-## Disagreements (251)
+## Disagreements (268)
 
 ### img_01 01_raw_localization_key.png — claude-fable-5-2
 
@@ -300,6 +301,23 @@ Expected: Section title shows the raw translation key home_feed.popul…
 - **openai-decisions/gpt-6-luna**: no verdicts
 - **typesafe/jev-1.13**: no verdicts
 
+### img_01 01_raw_localization_key.png — moonshotai/kimi-k3.2-flash
+
+Expected: Section title shows the raw translation key home_feed.popul…
+
+- **claude-haiku-5-5**: rep 1: found, rep 2: found, rep 3: found, rep 4: found, rep 5: found
+  - rep 1: Reported issue describes the section heading showing the untranslated key home_feed.popular_title, matching the expected defect exactly.
+  - rep 2: The reported section heading showing the raw key home_feed.popular_title matches the expected section title displaying the untranslated key.
+  - rep 3: Reported issue describes the same section title displaying the raw localization key 'home_feed.popular_title' instead of translated text.
+  - rep 4: Reported issue describes the section heading showing the raw localization key home_feed.popular_title, the same defect as the expected untranslated title.
+  - rep 5: Reported issue describes the section heading showing the untranslated key home_feed.popular_title, which is the same defect as the expected raw translation key title.
+- **gemini-3.8-flash**: no verdicts
+- **gpt-5.6-luna**: no verdicts
+- **gpt-6-luna**: no verdicts
+- **meta/muse-spark-1.3-contributor**: no verdicts
+- **openai-decisions/gpt-6-luna**: no verdicts
+- **typesafe/jev-1.13**: no verdicts
+
 ### img_01 01_raw_localization_key.png — qwen/qwen4-max
 
 Expected: Section title shows the raw translation key home_feed.popul…
@@ -503,6 +521,23 @@ Expected: Delivery fee shows €NaN
   - rep 3: Reported issue describes the delivery fee rendering as €NaN on a specific card, matching the expected defect.
   - rep 4: Reported issue describes the delivery fee displaying as '€NaN delivery' on a restaurant card, matching the expected defect of delivery fee showing €NaN.
   - rep 5: Reported issue describes the delivery fee displaying '€NaN delivery' instead of a numeric price, which is the same defect.
+- **gemini-3.8-flash**: no verdicts
+- **gpt-5.6-luna**: no verdicts
+- **gpt-6-luna**: no verdicts
+- **meta/muse-spark-1.3-contributor**: no verdicts
+- **openai-decisions/gpt-6-luna**: no verdicts
+- **typesafe/jev-1.13**: no verdicts
+
+### img_02 02_invalid_placeholder_data.png — moonshotai/kimi-k3.2-flash
+
+Expected: Delivery fee shows €NaN
+
+- **claude-haiku-5-5**: rep 1: found, rep 2: found, rep 3: found, rep 4: found, rep 5: found
+  - rep 1: Reported issue describes the delivery fee displaying '€NaN' instead of a valid value, the same defect as expected.
+  - rep 2: Reported issue describes the delivery fee displaying '€NaN' on the restaurant card, matching the expected defect.
+  - rep 3: Reported issue describes the same delivery fee display showing €NaN instead of a valid value on the same restaurant card.
+  - rep 4: The reported issue describes the delivery fee displaying as '€NaN', the same element and problem as the expected defect.
+  - rep 5: Reported issue describes the delivery fee displaying as '€NaN delivery', the same defect as the expected €NaN delivery fee.
 - **gemini-3.8-flash**: no verdicts
 - **gpt-5.6-luna**: no verdicts
 - **gpt-6-luna**: no verdicts
@@ -767,6 +802,23 @@ Expected: Restaurant cover image failed to load
 - **openai-decisions/gpt-6-luna**: no verdicts
 - **typesafe/jev-1.13**: no verdicts
 
+### img_03 03_broken_image.png — moonshotai/kimi-k3.2-flash
+
+Expected: Restaurant cover image failed to load
+
+- **claude-haiku-5-5**: rep 1: found, rep 2: found, rep 3: found, rep 4: found, rep 5: found
+  - rep 1: The reported broken main image on the restaurant card matches the expected cover image failing to load.
+  - rep 2: Reported issue describes the restaurant cover image failing to load with a broken placeholder, the same defect as expected.
+  - rep 3: Reported issue describes the restaurant image failing to load with a broken-image placeholder, matching the expected cover image load failure.
+  - rep 4: The reported broken-image gray placeholder on the restaurant card matches the expected failed-to-load cover image defect.
+  - rep 5: The reported broken/placeholder image on the Tokumaru Ramen Bar banner describes the same restaurant cover image failing to load.
+- **gemini-3.8-flash**: no verdicts
+- **gpt-5.6-luna**: no verdicts
+- **gpt-6-luna**: no verdicts
+- **meta/muse-spark-1.3-contributor**: no verdicts
+- **openai-decisions/gpt-6-luna**: no verdicts
+- **typesafe/jev-1.13**: no verdicts
+
 ### img_03 03_broken_image.png — qwen/qwen4-max
 
 Expected: Restaurant cover image failed to load
@@ -970,6 +1022,23 @@ Expected: Discount badge shows −0%
   - rep 3: Reported issue describes the same discount badge showing -0% on a card, matching the expected defect.
   - rep 4: Reported issue describes the same discount badge showing '-0%' on a card, matching the expected defect.
   - rep 5: Reported issue describes the same discount badge showing '-0%' on the pizza card, matching the expected defect in meaning.
+- **gemini-3.8-flash**: no verdicts
+- **gpt-5.6-luna**: no verdicts
+- **gpt-6-luna**: no verdicts
+- **meta/muse-spark-1.3-contributor**: no verdicts
+- **openai-decisions/gpt-6-luna**: no verdicts
+- **typesafe/jev-1.13**: no verdicts
+
+### img_04 04_pointless_zero_discount.png — moonshotai/kimi-k3.2-flash
+
+Expected: Discount badge shows −0%
+
+- **claude-haiku-5-5**: rep 1: found, rep 2: found, rep 3: found, rep 4: found, rep 5: found
+  - rep 1: Reported issue describes the promotional/discount badge on the restaurant card showing an invalid '-0%' value, the same element and problem.
+  - rep 2: Reported issue describes the same discount badge showing an invalid '−0%' label, matching the expected defect.
+  - rep 3: Reported issue describes the promotion/discount badge on the pizza card showing '-0%', the same element and problem.
+  - rep 4: The reported '-0%' discount badge on the promotion card is the same UI element and the same defect as the expected −0% discount badge.
+  - rep 5: Reported issue describes the same '−0%' discount badge on the pizza card as a broken, meaningless value, matching the expected defect.
 - **gemini-3.8-flash**: no verdicts
 - **gpt-5.6-luna**: no verdicts
 - **gpt-6-luna**: no verdicts
@@ -1234,6 +1303,23 @@ Expected: Promo banner text is unreadable, white text on a pale mint …
 - **openai-decisions/gpt-6-luna**: no verdicts
 - **typesafe/jev-1.13**: no verdicts
 
+### img_05 05_contrast_failure.png — moonshotai/kimi-k3.2-flash
+
+Expected: Promo banner text is unreadable, white text on a pale mint …
+
+- **claude-haiku-5-5**: rep 1: found, rep 2: found, rep 3: found, rep 4: found, rep 5: found
+  - rep 1: Reported issue describes the same promo banner with nearly white text on a pale mint background, making it unreadable.
+  - rep 2: The reported low-contrast white text on the pale mint-green promo banner describes the same element and the same readability problem as the expected defect.
+  - rep 3: The reported low-contrast, barely legible headline and subtitle in the promo banner describes the same unreadable promo banner text problem, though the exact colors are not specified.
+  - rep 4: Reported issue describes the same promo banner with white text on pale mint background causing poor readability.
+  - rep 5: Reported issue describes the same promo banner's white heading and subtitle being illegible against the light mint-green background.
+- **gemini-3.8-flash**: no verdicts
+- **gpt-5.6-luna**: no verdicts
+- **gpt-6-luna**: no verdicts
+- **meta/muse-spark-1.3-contributor**: no verdicts
+- **openai-decisions/gpt-6-luna**: no verdicts
+- **typesafe/jev-1.13**: no verdicts
+
 ### img_05 05_contrast_failure.png — qwen/qwen4-max
 
 Expected: Promo banner text is unreadable, white text on a pale mint …
@@ -1484,6 +1570,23 @@ Expected: Orders icon is missing from the bottom nav bar
   - rep 3: Reported issue 0 describes the missing icon on the Orders tab in the bottom navigation bar, matching the expected defect exactly.
   - rep 4: Reported issue describes the same missing icon on the Orders tab in the bottom navigation bar.
   - rep 5: Reported issue 0 describes the Orders tab in the bottom nav lacking an icon while other tabs have one, matching the expected defect.
+- **gemini-3.8-flash**: no verdicts
+- **gpt-5.6-luna**: no verdicts
+- **gpt-6-luna**: no verdicts
+- **meta/muse-spark-1.3-contributor**: no verdicts
+- **openai-decisions/gpt-6-luna**: no verdicts
+- **typesafe/jev-1.13**: no verdicts
+
+### img_06 06_missing_nav_icon.png — moonshotai/kimi-k3.2-flash
+
+Expected: Orders icon is missing from the bottom nav bar
+
+- **claude-haiku-5-5**: rep 1: missed, rep 2: missed, rep 3: missed, rep 4: found, rep 5: missed
+  - rep 1: No issues were reported.
+  - rep 2: No issues were reported.
+  - rep 3: No issues were reported.
+  - rep 4: Reported issue describes the Orders item in the bottom nav bar lacking an icon, matching the expected defect.
+  - rep 5: No issues were reported.
 - **gemini-3.8-flash**: no verdicts
 - **gpt-5.6-luna**: no verdicts
 - **gpt-6-luna**: no verdicts
@@ -2171,6 +2274,23 @@ Expected: Loading spinner is shown on top of already loaded content
   - rep 4: Jev matched R0 (p=0.97, confidence 0.94).
   - rep 5: Jev matched R0 (p=1.00, confidence 1.00).
 
+### img_07 07_state_inconsistency.png — moonshotai/kimi-k3.2-flash
+
+Expected: Loading spinner is shown on top of already loaded content
+
+- **claude-haiku-5-5**: rep 1: found, rep 2: found, rep 3: found, rep 4: found, rep 5: found
+  - rep 1: Reported issue describes a loading spinner displayed over already loaded hero image content, matching the expected defect.
+  - rep 2: The reported spinner overlaying the already-displayed card image matches the expected spinner shown on top of loaded content.
+  - rep 3: The reported large spinner overlaying the already-displayed banner image matches the expected spinner shown on top of loaded content.
+  - rep 4: Reported issue describes a loading spinner displayed over an already-visible card image, matching the spinner-over-loaded-content defect.
+  - rep 5: Reported issue describes a loading spinner overlaid on already visible content, matching the expected defect.
+- **gemini-3.8-flash**: no verdicts
+- **gpt-5.6-luna**: no verdicts
+- **gpt-6-luna**: no verdicts
+- **meta/muse-spark-1.3-contributor**: no verdicts
+- **openai-decisions/gpt-6-luna**: no verdicts
+- **typesafe/jev-1.13**: no verdicts
+
 ### img_07 07_state_inconsistency.png — nvidia/nemotron-3.5-super-vl
 
 Expected: Loading spinner is shown on top of already loaded content
@@ -2515,6 +2635,23 @@ Expected: The word Restaurants is misspelled Restarants
   - rep 3: Reported issue 0 identifies the same misspelling of 'Restaurants' as 'Restarants' in the search bar placeholder text.
   - rep 4: Reported issue 0 identifies the same misspelling of 'Restaurants' as 'Restarants' in the search bar placeholder text.
   - rep 5: Reported issue 0 describes the same misspelling of 'Restaurants' as 'Restarants' in the search bar placeholder.
+- **gemini-3.8-flash**: no verdicts
+- **gpt-5.6-luna**: no verdicts
+- **gpt-6-luna**: no verdicts
+- **meta/muse-spark-1.3-contributor**: no verdicts
+- **openai-decisions/gpt-6-luna**: no verdicts
+- **typesafe/jev-1.13**: no verdicts
+
+### img_08 08_typo_in_text.png — moonshotai/kimi-k3.2-flash
+
+Expected: The word Restaurants is misspelled Restarants
+
+- **claude-haiku-5-5**: rep 1: found, rep 2: found, rep 3: missed, rep 4: found, rep 5: missed
+  - rep 1: Reported issue identifies the same misspelling of 'Restaurants' as 'Restarants' in the search bar placeholder.
+  - rep 2: Reported issue describes the same misspelling of 'Restaurants' as 'Restarants' in the search placeholder.
+  - rep 3: No issues were reported.
+  - rep 4: Reported issue 0 describes the same misspelling 'Restarants' instead of 'Restaurants', in the search bar placeholder which is the same text element.
+  - rep 5: No issues were reported.
 - **gemini-3.8-flash**: no verdicts
 - **gpt-5.6-luna**: no verdicts
 - **gpt-6-luna**: no verdicts
@@ -3249,6 +3386,23 @@ Expected: The "Tokumaru Ramen Bar" heading is cut off mid-word, rende…
   - rep 4: No issues were reported.
   - rep 5: No issues were reported.
 
+### img_09 09_text_truncation.png — moonshotai/kimi-k3.2-flash
+
+Expected: The "Tokumaru Ramen Bar" heading is cut off mid-word, rende…
+
+- **claude-haiku-5-5**: rep 1: missed, rep 2: missed, rep 3: missed, rep 4: missed, rep 5: missed
+  - rep 1: No issues were reported.
+  - rep 2: No issues were reported.
+  - rep 3: No issues were reported.
+  - rep 4: No issues were reported.
+  - rep 5: No issues were reported.
+- **gemini-3.8-flash**: no verdicts
+- **gpt-5.6-luna**: no verdicts
+- **gpt-6-luna**: no verdicts
+- **meta/muse-spark-1.3-contributor**: no verdicts
+- **openai-decisions/gpt-6-luna**: no verdicts
+- **typesafe/jev-1.13**: no verdicts
+
 ### img_09 09_text_truncation.png — qwen/qwen3.7-plus
 
 Expected: The "Tokumaru Ramen Bar" heading is cut off mid-word, rende…
@@ -3835,6 +3989,23 @@ Expected: Green Bowl Poké card appears twice in the carousel
 - **openai-decisions/gpt-6-luna**: no verdicts
 - **typesafe/jev-1.13**: no verdicts
 
+### img_10 10_duplicate_elements.png — moonshotai/kimi-k3.2-flash
+
+Expected: Green Bowl Poké card appears twice in the carousel
+
+- **claude-haiku-5-5**: rep 1: missed, rep 2: found, rep 3: found, rep 4: found, rep 5: found
+  - rep 1: No issues were reported.
+  - rep 2: Reported issue describes the same Green Bowl Poké duplicate appearing twice in the carousel with identical details.
+  - rep 3: The reported duplicate 'Green Bowl Poké' entries in the 'Fastest near you' row match the expected duplicate card in the carousel.
+  - rep 4: The reported issue describes the same two identical Green Bowl Poké cards appearing side by side in the carousel, which is the duplicate defect.
+  - rep 5: Reported issue describes two identical adjacent Green Bowl Poké cards in the carousel, matching the duplicated card defect.
+- **gemini-3.8-flash**: no verdicts
+- **gpt-5.6-luna**: no verdicts
+- **gpt-6-luna**: no verdicts
+- **meta/muse-spark-1.3-contributor**: no verdicts
+- **openai-decisions/gpt-6-luna**: no verdicts
+- **typesafe/jev-1.13**: no verdicts
+
 ### img_10 10_duplicate_elements.png — qwen/qwen4-max
 
 Expected: Green Bowl Poké card appears twice in the carousel
@@ -4226,6 +4397,23 @@ Expected: Discount badge shows −100%
   - rep 3: No issues were reported.
   - rep 4: Reported issue 0 describes the same '-100%' discount badge on the second Popular right now card as implausible, matching the expected defect.
   - rep 5: No issues were reported.
+- **gemini-3.8-flash**: no verdicts
+- **gpt-5.6-luna**: no verdicts
+- **gpt-6-luna**: no verdicts
+- **meta/muse-spark-1.3-contributor**: no verdicts
+- **openai-decisions/gpt-6-luna**: no verdicts
+- **typesafe/jev-1.13**: no verdicts
+
+### img_11 11_impossible_discount_value.png — moonshotai/kimi-k3.2-flash
+
+Expected: Discount badge shows −100%
+
+- **claude-haiku-5-5**: rep 1: found, rep 2: found, rep 3: found, rep 4: found, rep 5: found
+  - rep 1: The reported promotional badge reading −100% on the restaurant card is the same element and the same invalid discount value as the expected defect.
+  - rep 2: The reported '-100%' badge on a restaurant card is the same discount badge defect as the expected 'Discount badge shows −100%'.
+  - rep 3: The reported promotional badge reading '-100%' is the same discount badge element showing the same broken value.
+  - rep 4: The reported '-100%' badge on the lower restaurant card is the same discount badge showing the −100% value, described as malformed.
+  - rep 5: The reported '-100%' promotion badge on the restaurant card is the same discount badge element showing the same erroneous -100% value.
 - **gemini-3.8-flash**: no verdicts
 - **gpt-5.6-luna**: no verdicts
 - **gpt-6-luna**: no verdicts
@@ -4960,6 +5148,23 @@ Expected: Tokumaru Ramen Bar Delivery fee text overlaps the delivery …
   - rep 4: Jev matched R0 (p=0.89, confidence 0.79).
   - rep 5: Jev matched no reported issue; closest was R0 (p=0.01).
 
+### img_12 12_overlapping_elements.png — moonshotai/kimi-k3.2-flash
+
+Expected: Tokumaru Ramen Bar Delivery fee text overlaps the delivery …
+
+- **claude-haiku-5-5**: rep 1: found, rep 2: found, rep 3: found, rep 4: found, rep 5: found
+  - rep 1: Reported issue 0 describes the delivery time and delivery fee text overlapping under the Tokumaru Ramen Bar title, which is the same defect.
+  - rep 2: The reported overlap between the delivery time text and the delivery fee text under the Tokumaru Ramen Bar title is the same defect.
+  - rep 3: The reported overlapping text in the Tokumaru Ramen Bar metadata line, including the 25–35 min delivery time and delivery information, describes the same element and overlap defect.
+  - rep 4: The reported overlap of the delivery-time and delivery-fee lines under Tokumaru Ramen Bar matches the expected overlapping delivery fee and delivery time text.
+  - rep 5: Reported issue 0 describes the same overlap of delivery time and delivery fee text below the restaurant name, though it does not name Tokumaru Ramen Bar.
+- **gemini-3.8-flash**: no verdicts
+- **gpt-5.6-luna**: no verdicts
+- **gpt-6-luna**: no verdicts
+- **meta/muse-spark-1.3-contributor**: no verdicts
+- **openai-decisions/gpt-6-luna**: no verdicts
+- **typesafe/jev-1.13**: no verdicts
+
 ### img_12 12_overlapping_elements.png — nvidia/nemotron-3.5-super-vl
 
 Expected: Tokumaru Ramen Bar Delivery fee text overlaps the delivery …
@@ -5687,6 +5892,23 @@ Expected: An icon is missing from the top right corner, only a red do…
 - **openai-decisions/gpt-6-luna**: no verdicts
 - **typesafe/jev-1.13**: no verdicts
 
+### img_13 13_orphaned_notification_badge.png — moonshotai/kimi-k3.2-flash
+
+Expected: An icon is missing from the top right corner, only a red do…
+
+- **claude-haiku-5-5**: rep 1: missed, rep 2: missed, rep 3: missed, rep 4: missed, rep 5: found
+  - rep 1: No issues were reported.
+  - rep 2: No issues were reported.
+  - rep 3: No issues were reported.
+  - rep 4: No issues were reported.
+  - rep 5: Reported issue describes the top-right notification button showing only a red dot with the icon missing, which is the same element and problem.
+- **gemini-3.8-flash**: no verdicts
+- **gpt-5.6-luna**: no verdicts
+- **gpt-6-luna**: no verdicts
+- **meta/muse-spark-1.3-contributor**: no verdicts
+- **openai-decisions/gpt-6-luna**: no verdicts
+- **typesafe/jev-1.13**: no verdicts
+
 ### img_13 13_orphaned_notification_badge.png — qwen/qwen3.7-plus
 
 Expected: An icon is missing from the top right corner, only a red do…
@@ -6273,6 +6495,23 @@ Expected: Fastest near you carousel card heights are misaligned with …
   - rep 4: Jev matched R2 (p=0.72, confidence 0.44).
   - rep 5: Jev matched no reported issue; closest was R0 (p=0.00).
 
+### img_14 14_misalignment.png — moonshotai/kimi-k3.2-flash
+
+Expected: Fastest near you carousel card heights are misaligned with …
+
+- **claude-haiku-5-5**: rep 1: missed, rep 2: found, rep 3: found, rep 4: found, rep 5: found
+  - rep 1: No issues were reported.
+  - rep 2: Reported issue describes the 'Fastest near you' cards being vertically misaligned relative to neighboring cards, matching the expected card height/alignment defect.
+  - rep 3: Both describe the Fastest near you carousel cards being misaligned vertically relative to each other, with the middle card out of line with its neighbors.
+  - rep 4: The reported issue describes the Fastest near you carousel with one card vertically offset from the others, breaking row alignment, which matches the misaligned card heights defect.
+  - rep 5: Reported issue describes the 'Fastest near you' cards being misaligned with inconsistent heights and staggered vertical positions, matching the expected card height misalignment.
+- **gemini-3.8-flash**: no verdicts
+- **gpt-5.6-luna**: no verdicts
+- **gpt-6-luna**: no verdicts
+- **meta/muse-spark-1.3-contributor**: no verdicts
+- **openai-decisions/gpt-6-luna**: no verdicts
+- **typesafe/jev-1.13**: no verdicts
+
 ### img_14 14_misalignment.png — qwen/qwen4-max
 
 Expected: Fastest near you carousel card heights are misaligned with …
@@ -6812,6 +7051,23 @@ Expected: Bottom nav labels are cut off below the screen edge and a b…
   - rep 4: Jev matched no reported issue; closest was R0 (p=0.20).
   - rep 5: Jev matched no reported issue; closest was R0 (p=0.39).
 
+### img_15 15_safe_area_violation.png — moonshotai/kimi-k3.2-flash
+
+Expected: Bottom nav labels are cut off below the screen edge and a b…
+
+- **claude-haiku-5-5**: rep 1: found, rep 2: found, rep 3: found, rep 4: found, rep 5: found
+  - rep 1: Reported issue 0 describes the same bottom nav bar with an overlapping black horizontal line over the icons, though it does not mention the labels being cut off below the screen edge.
+  - rep 2: Reported issue 0 describes the same black horizontal bar overlapping the bottom navigation icons, though it does not mention the cut-off labels.
+  - rep 3: Reported issue 0 describes the same bottom nav bar being overlaid by a black horizontal bar, though it does not mention the labels being cut off.
+  - rep 4: Reported issue describes the bottom nav icons overlapping the thick black home-indicator bar, matching the expected black-bar overlap, though it doesn't mention the cut-off labels.
+  - rep 5: Reported issue describes the same bottom navigation bar with a dark horizontal bar overlapping the icons and labels, though it does not explicitly mention the labels being cut off at the screen edge.
+- **gemini-3.8-flash**: no verdicts
+- **gpt-5.6-luna**: no verdicts
+- **gpt-6-luna**: no verdicts
+- **meta/muse-spark-1.3-contributor**: no verdicts
+- **openai-decisions/gpt-6-luna**: no verdicts
+- **typesafe/jev-1.13**: no verdicts
+
 ### img_15 15_safe_area_violation.png — qwen/qwen3.7-plus
 
 Expected: Bottom nav labels are cut off below the screen edge and a b…
@@ -7210,6 +7466,23 @@ Expected: Pizza category is selected but the feed still shows all cui…
 - **openai-decisions/gpt-6-luna**: no verdicts
 - **typesafe/jev-1.13**: no verdicts
 
+### img_16 16_filter_content_mismatch.png — moonshotai/kimi-k3.2-flash
+
+Expected: Pizza category is selected but the feed still shows all cui…
+
+- **claude-haiku-5-5**: rep 1: found, rep 2: found, rep 3: missed, rep 4: missed, rep 5: missed
+  - rep 1: The reported issue describes the Pizza category being selected while the feed shows poké, burger, and ramen results, matching the unfiltered feed defect.
+  - rep 2: Reported issue describes the selected Pizza chip with feed sections still showing non-pizza restaurants, matching the unfiltered feed defect.
+  - rep 3: No issues were reported.
+  - rep 4: No issues were reported.
+  - rep 5: No issues were reported.
+- **gemini-3.8-flash**: no verdicts
+- **gpt-5.6-luna**: no verdicts
+- **gpt-6-luna**: no verdicts
+- **meta/muse-spark-1.3-contributor**: no verdicts
+- **openai-decisions/gpt-6-luna**: no verdicts
+- **typesafe/jev-1.13**: no verdicts
+
 ### img_16 16_filter_content_mismatch.png — qwen/qwen4-max
 
 Expected: Pizza category is selected but the feed still shows all cui…
@@ -7413,6 +7686,23 @@ Expected: Profile is highlighted in the bottom nav bar while the home…
   - rep 3: Reported issue describes the bottom nav highlighting Profile as active while the Home feed is displayed, matching the expected defect exactly.
   - rep 4: Reported issue describes the bottom nav highlighting Profile as active while the Home feed is displayed, matching the expected defect exactly.
   - rep 5: Reported issue states the bottom nav highlights Profile as active while the Home feed is displayed, matching the expected defect.
+- **gemini-3.8-flash**: no verdicts
+- **gpt-5.6-luna**: no verdicts
+- **gpt-6-luna**: no verdicts
+- **meta/muse-spark-1.3-contributor**: no verdicts
+- **openai-decisions/gpt-6-luna**: no verdicts
+- **typesafe/jev-1.13**: no verdicts
+
+### img_17 17_wrong_active_nav_state.png — moonshotai/kimi-k3.2-flash
+
+Expected: Profile is highlighted in the bottom nav bar while the home…
+
+- **claude-haiku-5-5**: rep 1: found, rep 2: found, rep 3: found, rep 4: found, rep 5: found
+  - rep 1: Reported issue describes the Profile tab being highlighted in the bottom navigation while the home feed is displayed, matching the expected defect.
+  - rep 2: Reported issue describes the same bottom nav 'Profile' tab being selected while the home screen content is shown.
+  - rep 3: Reported issue describes the Profile tab being highlighted in the bottom navigation while the Home feed is displayed, the same defect.
+  - rep 4: Reported issue describes the Profile tab being highlighted as active while the Home feed is displayed, the same defect as expected.
+  - rep 5: Reported issue states Profile is highlighted as active in the bottom nav while the home-like restaurant discovery screen is shown, matching the expected defect.
 - **gemini-3.8-flash**: no verdicts
 - **gpt-5.6-luna**: no verdicts
 - **gpt-6-luna**: no verdicts

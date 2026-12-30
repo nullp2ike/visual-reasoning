@@ -302,6 +302,12 @@ describe("calculateCost", () => {
     expect(cost).toBeCloseTo(0.005, 10);
   });
 
+  it("calculates cost for openrouter moonshotai/kimi-k3.2-flash", () => {
+    const cost = calculateCost("openrouter", "moonshotai/kimi-k3.2-flash", 1000, 500);
+    // 1000 * (0.3/1M) + 500 * (1.2/1M) = 0.0003 + 0.0006 = 0.0009
+    expect(cost).toBeCloseTo(0.0009, 10);
+  });
+
   it("calculates cost for openrouter moonshotai/kimi-k3", () => {
     const cost = calculateCost("openrouter", "moonshotai/kimi-k3", 1000, 500);
     // 1000 * (3/1M) + 500 * (15/1M) = 0.003 + 0.0075 = 0.0105

@@ -309,6 +309,13 @@ const PRICING_TABLE: Record<string, ModelPricing> = {
     inputPricePerToken: 0.3 / PER_MILLION,
     outputPricePerToken: 1.2 / PER_MILLION,
   },
+  // Verified 2026-12-30: both hosts (Moonshot AI, Modal) charge the same rate.
+  // Cached input is $0.006/MTok, not modelled (no provider gets a cache
+  // discount here).
+  [`${Provider.OPENROUTER}:${Model.OpenRouter.KIMI_K3_2_FLASH}`]: {
+    inputPricePerToken: 0.3 / PER_MILLION,
+    outputPricePerToken: 1.2 / PER_MILLION,
+  },
   [`${Provider.OPENROUTER}:${Model.OpenRouter.MINIMAX_M3_1_FLASH}`]: {
     inputPricePerToken: 0.15 / PER_MILLION,
     outputPricePerToken: 0.6 / PER_MILLION,

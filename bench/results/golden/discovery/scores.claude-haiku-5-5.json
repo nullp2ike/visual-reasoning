@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-22T04:18:57.268Z",
+  "generatedAt": "2026-12-30T06:01:44.984Z",
   "prompt": "What looks visually broken on this page?\n\nDo not report the following (treat these as features, not defects):\n- A horizontally scrollable row (restaurant carousels, category filter chips) whose last item is only partially visible at the right screen edge, including that item's title being clipped by the edge.\n- Content cut off by the bottom of the viewport, such as a partially visible card at the end of a vertical list.",
   "promptHash": "eb5cd65bcbb75ec155d3cf4ddaa2190b4e967d27e85b3d948f8bc90812282571",
   "reasoningEffort": "medium",
@@ -491,6 +491,27 @@
       "meanOutputTokens": 941.4888888888889,
       "meanReasoningTokens": 873.3888888888889,
       "cacheHitRate": null
+    },
+    {
+      "series": "moonshotai/kimi-k3.2-flash",
+      "model": "moonshotai/kimi-k3.2-flash",
+      "provider": "openrouter",
+      "reasoningEffort": "medium",
+      "okRuns": 90,
+      "failedRuns": 0,
+      "meanRecall": 0.7647058823529411,
+      "anyRecall": 0.9411764705882353,
+      "flakiness": 0.35294117647058826,
+      "extrasPerRun": 0,
+      "noBugsCleanRate": 1,
+      "latencyMedianSeconds": 2.733198293499999,
+      "latencyP95Seconds": 4.989927863999999,
+      "meanCostPerRun": 0.0004770863999999999,
+      "totalCost": 0.04293777599999999,
+      "meanInputTokens": 1348,
+      "meanOutputTokens": 128.34444444444443,
+      "meanReasoningTokens": 38.644444444444446,
+      "cacheHitRate": 0.20520936366633696
     },
     {
       "series": "meta/muse-spark-1.3",
@@ -147405,6 +147426,3161 @@
         "estimatedCost": 0.010179,
         "reportedCost": 0.0046494,
         "durationSeconds": 33.192822416
+      }
+    },
+    {
+      "model": "moonshotai/kimi-k3.2-flash",
+      "series": "moonshotai/kimi-k3.2-flash",
+      "imageId": "img_01",
+      "rep": 1,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "minor",
+          "category": "content",
+          "description": "The section heading displays the untranslated localization key 'home_feed.popular_title' instead of human-readable text.",
+          "suggestion": "Map the key to the appropriate localized string, such as 'Popular near you', and add a fallback to prevent raw keys from appearing in the UI."
+        }
+      ],
+      "summary": "Found 1 issue: a raw localization key is displayed instead of a section title.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "Reported issue describes the section heading showing the untranslated key home_feed.popular_title, matching the expected defect exactly.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1348,
+        "outputTokens": 128,
+        "reasoningTokens": 22,
+        "cachedInputTokens": 0,
+        "estimatedCost": 0.0005579999999999999,
+        "reportedCost": 0.000558,
+        "durationSeconds": 4.0911280539999995
+      }
+    },
+    {
+      "model": "moonshotai/kimi-k3.2-flash",
+      "series": "moonshotai/kimi-k3.2-flash",
+      "imageId": "img_01",
+      "rep": 2,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "major",
+          "category": "content",
+          "description": "The section heading displays the raw localization key \"home_feed.popular_title\" instead of user-facing text.",
+          "suggestion": "Replace the key with the localized string, such as \"Popular near you\" or \"Popular restaurants\", and verify the translation lookup."
+        }
+      ],
+      "summary": "Found 1 content issue: an untranslated localization key is displayed as a section heading.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "The reported section heading showing the raw key home_feed.popular_title matches the expected section title displaying the untranslated key.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1348,
+        "outputTokens": 117,
+        "reasoningTokens": 15,
+        "cachedInputTokens": 0,
+        "estimatedCost": 0.0005448,
+        "reportedCost": 0.0005448,
+        "durationSeconds": 4.259802591000001
+      }
+    },
+    {
+      "model": "moonshotai/kimi-k3.2-flash",
+      "series": "moonshotai/kimi-k3.2-flash",
+      "imageId": "img_01",
+      "rep": 3,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "major",
+          "category": "content",
+          "description": "The section title above the Tokumaru Ramen Bar card reads 'home_feed.popular_title', exposing a raw localization key to users.",
+          "suggestion": "Provide the correct localized string, such as 'Popular near you', and ensure missing translation keys are handled gracefully."
+        }
+      ],
+      "summary": "The page displays an untranslated localization key instead of a user-friendly section heading.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "Reported issue describes the same section title displaying the raw localization key 'home_feed.popular_title' instead of translated text.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1348,
+        "outputTokens": 125,
+        "reasoningTokens": 22,
+        "cachedInputTokens": 0,
+        "estimatedCost": 0.0005543999999999999,
+        "reportedCost": 0.0005544,
+        "durationSeconds": 4.9578271869999995
+      }
+    },
+    {
+      "model": "moonshotai/kimi-k3.2-flash",
+      "series": "moonshotai/kimi-k3.2-flash",
+      "imageId": "img_01",
+      "rep": 4,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "minor",
+          "category": "content",
+          "description": "The section heading displays the raw localization key \"home_feed.popular_title\" instead of a user-friendly label.",
+          "suggestion": "Add the missing translation for \"home_feed.popular_title\" and render the localized text, such as \"Popular near you\"."
+        }
+      ],
+      "summary": "Found 1 visible content issue: an untranslated localization key is displayed as a section heading.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "Reported issue describes the section heading showing the raw localization key home_feed.popular_title, the same defect as the expected untranslated title.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1348,
+        "outputTokens": 169,
+        "reasoningTokens": 65,
+        "cachedInputTokens": 0,
+        "estimatedCost": 0.0006072,
+        "reportedCost": 0.0006072,
+        "durationSeconds": 4.608783011000001
+      }
+    },
+    {
+      "model": "moonshotai/kimi-k3.2-flash",
+      "series": "moonshotai/kimi-k3.2-flash",
+      "imageId": "img_01",
+      "rep": 5,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "minor",
+          "category": "content",
+          "description": "The section heading displays the untranslated localization key \"home_feed.popular_title\" instead of human-readable text.",
+          "suggestion": "Fix the localization lookup and render the intended translated heading, such as \"Popular\" or \"Popular near you\"."
+        }
+      ],
+      "summary": "The main visual defect is an untranslated localization key displayed as a section title; the other clipped content is consistent with normal horizontal scrolling or viewport cut-off.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "Reported issue describes the section heading showing the untranslated key home_feed.popular_title, which is the same defect as the expected raw translation key title.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1348,
+        "outputTokens": 131,
+        "reasoningTokens": 30,
+        "cachedInputTokens": 64,
+        "estimatedCost": 0.0005616,
+        "reportedCost": 0.000542784,
+        "durationSeconds": 2.468553062
+      }
+    },
+    {
+      "model": "moonshotai/kimi-k3.2-flash",
+      "series": "moonshotai/kimi-k3.2-flash",
+      "imageId": "img_02",
+      "rep": 1,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "major",
+          "category": "content",
+          "description": "Smash Bros Burgers shows '€NaN delivery' instead of a valid delivery fee.",
+          "suggestion": "Ensure the delivery fee is properly formatted and falls back to a sensible value or 'Free' when missing."
+        }
+      ],
+      "summary": "One visibly broken content value: a delivery fee renders as '€NaN delivery'.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "Reported issue describes the delivery fee displaying '€NaN' instead of a valid value, the same defect as expected.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1348,
+        "outputTokens": 114,
+        "reasoningTokens": 21,
+        "cachedInputTokens": 64,
+        "estimatedCost": 0.0005411999999999999,
+        "reportedCost": 0.000522384,
+        "durationSeconds": 1.731436522
+      }
+    },
+    {
+      "model": "moonshotai/kimi-k3.2-flash",
+      "series": "moonshotai/kimi-k3.2-flash",
+      "imageId": "img_02",
+      "rep": 2,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "major",
+          "category": "content",
+          "description": "The Smash Bros Burgers card shows '€NaN delivery' instead of a valid delivery fee, indicating a missing or unparsed numeric value.",
+          "suggestion": "Ensure the delivery fee is present and parsed as a number before rendering, format it as currency (for example '€0.90 delivery'), and provide a sensible fallback when data is unavailable."
+        }
+      ],
+      "summary": "One clear content defect is visible: a restaurant delivery fee renders as '€NaN'.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "Reported issue describes the delivery fee displaying '€NaN' on the restaurant card, matching the expected defect.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1348,
+        "outputTokens": 123,
+        "reasoningTokens": 14,
+        "cachedInputTokens": 1344,
+        "estimatedCost": 0.000552,
+        "reportedCost": 0.000156864,
+        "durationSeconds": 1.7982732530000003
+      }
+    },
+    {
+      "model": "moonshotai/kimi-k3.2-flash",
+      "series": "moonshotai/kimi-k3.2-flash",
+      "imageId": "img_02",
+      "rep": 3,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "major",
+          "category": "content",
+          "description": "The Smash Bros Burgers card displays '€NaN delivery' instead of a valid delivery fee.",
+          "suggestion": "Ensure delivery fee data is numeric and loaded correctly, and add a fallback or hide the fee label when the value is unavailable."
+        }
+      ],
+      "summary": "Found 1 content defect: a broken delivery fee value on a restaurant card.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "Reported issue describes the same delivery fee display showing €NaN instead of a valid value on the same restaurant card.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1348,
+        "outputTokens": 113,
+        "reasoningTokens": 16,
+        "cachedInputTokens": 0,
+        "estimatedCost": 0.0005399999999999999,
+        "reportedCost": 0.00054,
+        "durationSeconds": 4.454180664000001
+      }
+    },
+    {
+      "model": "moonshotai/kimi-k3.2-flash",
+      "series": "moonshotai/kimi-k3.2-flash",
+      "imageId": "img_02",
+      "rep": 4,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "major",
+          "category": "content",
+          "description": "Smash Bros Burgers displays '€NaN delivery', indicating the delivery fee is missing or not being parsed correctly.",
+          "suggestion": "Ensure the delivery fee is loaded as a valid number before formatting, and show a fallback such as 'Delivery fee unavailable' or a correctly formatted price instead of NaN."
+        }
+      ],
+      "summary": "Found one major content/data formatting issue: a restaurant card displays a NaN delivery fee instead of a valid amount.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "The reported issue describes the delivery fee displaying as '€NaN', the same element and problem as the expected defect.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1348,
+        "outputTokens": 139,
+        "reasoningTokens": 14,
+        "cachedInputTokens": 64,
+        "estimatedCost": 0.0005712,
+        "reportedCost": 0.000552384,
+        "durationSeconds": 1.5918014040000004
+      }
+    },
+    {
+      "model": "moonshotai/kimi-k3.2-flash",
+      "series": "moonshotai/kimi-k3.2-flash",
+      "imageId": "img_02",
+      "rep": 5,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "major",
+          "category": "content",
+          "description": "The delivery fee for Smash Bros Burgers is displayed as '€NaN delivery', indicating an unformatted or missing numeric value.",
+          "suggestion": "Ensure the delivery fee is a valid number before formatting and provide a fallback label such as 'Delivery fee unavailable' if the value is missing."
+        }
+      ],
+      "summary": "Found 1 visible data/content defect: a restaurant's delivery fee displays a broken value.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "Reported issue describes the delivery fee displaying as '€NaN delivery', the same defect as the expected €NaN delivery fee.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1348,
+        "outputTokens": 131,
+        "reasoningTokens": 23,
+        "cachedInputTokens": 0,
+        "estimatedCost": 0.0005616,
+        "reportedCost": 0.0005616,
+        "durationSeconds": 3.7771082860000003
+      }
+    },
+    {
+      "model": "moonshotai/kimi-k3.2-flash",
+      "series": "moonshotai/kimi-k3.2-flash",
+      "imageId": "img_03",
+      "rep": 1,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "major",
+          "category": "missing-element",
+          "description": "The main image for the 'Tokumaru Ramen Bar' card fails to load, showing an empty gray area with a broken-image placeholder icon.",
+          "suggestion": "Fix the image URL or asset delivery and add a reliable fallback image or skeleton state that does not display a broken-image icon."
+        }
+      ],
+      "summary": "Found 1 major visual defect: a restaurant card's promotional image is missing and replaced by a broken-image placeholder.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "The reported broken main image on the restaurant card matches the expected cover image failing to load.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1348,
+        "outputTokens": 123,
+        "reasoningTokens": 21,
+        "cachedInputTokens": 64,
+        "estimatedCost": 0.000552,
+        "reportedCost": 0.000533184,
+        "durationSeconds": 1.5369266440000007
+      }
+    },
+    {
+      "model": "moonshotai/kimi-k3.2-flash",
+      "series": "moonshotai/kimi-k3.2-flash",
+      "imageId": "img_03",
+      "rep": 2,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "major",
+          "category": "missing-element",
+          "description": "The restaurant cover image for Tokumaru Ramen Bar failed to load, leaving a large blank gray area with a broken-image placeholder icon.",
+          "suggestion": "Fix the image URL/loading issue, add proper fallback artwork, and reserve a styled fallback so the card does not look broken."
+        }
+      ],
+      "summary": "Found 1 issue: a prominent restaurant card image is broken and showing a placeholder.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "Reported issue describes the restaurant cover image failing to load with a broken placeholder, the same defect as expected.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1348,
+        "outputTokens": 124,
+        "reasoningTokens": 29,
+        "cachedInputTokens": 64,
+        "estimatedCost": 0.0005532,
+        "reportedCost": 0.000534384,
+        "durationSeconds": 1.8178680159999998
+      }
+    },
+    {
+      "model": "moonshotai/kimi-k3.2-flash",
+      "series": "moonshotai/kimi-k3.2-flash",
+      "imageId": "img_03",
+      "rep": 3,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "major",
+          "category": "missing-element",
+          "description": "The restaurant image for 'Tokumaru Ramen Bar' failed to load, showing a generic broken-image icon on an empty gray background.",
+          "suggestion": "Fix the image URL or asset loading and provide a properly styled fallback image so restaurant cards display meaningful visuals."
+        }
+      ],
+      "summary": "One visual defect is present: a restaurant card image failed to load and displays a placeholder icon.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "Reported issue describes the restaurant image failing to load with a broken-image placeholder, matching the expected cover image load failure.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1348,
+        "outputTokens": 121,
+        "reasoningTokens": 17,
+        "cachedInputTokens": 64,
+        "estimatedCost": 0.0005495999999999999,
+        "reportedCost": 0.000530784,
+        "durationSeconds": 1.611394504
+      }
+    },
+    {
+      "model": "moonshotai/kimi-k3.2-flash",
+      "series": "moonshotai/kimi-k3.2-flash",
+      "imageId": "img_03",
+      "rep": 4,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "major",
+          "category": "missing-element",
+          "description": "The Tokumaru Ramen Bar restaurant card has no cover photo; instead, a large blank gray area with a broken-image placeholder icon is shown.",
+          "suggestion": "Load a valid restaurant image and provide a proper fallback image if loading fails."
+        }
+      ],
+      "summary": "One major visual defect is present: a featured restaurant card is displaying a broken-image placeholder instead of its cover photo.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "The reported broken-image gray placeholder on the restaurant card matches the expected failed-to-load cover image defect.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1348,
+        "outputTokens": 126,
+        "reasoningTokens": 34,
+        "cachedInputTokens": 1344,
+        "estimatedCost": 0.0005556,
+        "reportedCost": 0.000160464,
+        "durationSeconds": 1.907707461
+      }
+    },
+    {
+      "model": "moonshotai/kimi-k3.2-flash",
+      "series": "moonshotai/kimi-k3.2-flash",
+      "imageId": "img_03",
+      "rep": 5,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "major",
+          "category": "missing-element",
+          "description": "The 'Popular right now' Tokumaru Ramen Bar banner shows a broken/placeholder image icon on an empty gray background instead of restaurant imagery.",
+          "suggestion": "Fix the image URL/loading logic and provide a graceful fallback image or branded placeholder while loading."
+        }
+      ],
+      "summary": "Found 1 visual issue: the main restaurant card image fails to load.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "The reported broken/placeholder image on the Tokumaru Ramen Bar banner describes the same restaurant cover image failing to load.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1348,
+        "outputTokens": 117,
+        "reasoningTokens": 16,
+        "cachedInputTokens": 0,
+        "estimatedCost": 0.0005448,
+        "reportedCost": 0.0005448,
+        "durationSeconds": 4.025651376999999
+      }
+    },
+    {
+      "model": "moonshotai/kimi-k3.2-flash",
+      "series": "moonshotai/kimi-k3.2-flash",
+      "imageId": "img_04",
+      "rep": 1,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "minor",
+          "category": "content",
+          "description": "The promotional badge on the lower restaurant card displays \"-0%\", an invalid and meaningless discount value.",
+          "suggestion": "Hide the badge when no discount is available or populate it with a valid non-zero discount percentage."
+        }
+      ],
+      "summary": "Found 1 content issue: an invalid \"-0%\" discount badge is displayed on the lower restaurant card.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "Reported issue describes the promotional/discount badge on the restaurant card showing an invalid '-0%' value, the same element and problem.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1348,
+        "outputTokens": 121,
+        "reasoningTokens": 35,
+        "cachedInputTokens": 64,
+        "estimatedCost": 0.0005495999999999999,
+        "reportedCost": 0.000530784,
+        "durationSeconds": 2.2264394999999997
+      }
+    },
+    {
+      "model": "moonshotai/kimi-k3.2-flash",
+      "series": "moonshotai/kimi-k3.2-flash",
+      "imageId": "img_04",
+      "rep": 2,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "minor",
+          "category": "content",
+          "description": "The discount badge on the pizza card reads '−0%', which is an invalid and meaningless promotion label.",
+          "suggestion": "Format discount values correctly and hide the badge when there is no active discount (or display a valid offer such as a positive percentage)."
+        }
+      ],
+      "summary": "Found one content issue: a broken discount badge showing '-0%'.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "Reported issue describes the same discount badge showing an invalid '−0%' label, matching the expected defect.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1348,
+        "outputTokens": 113,
+        "reasoningTokens": 29,
+        "cachedInputTokens": 64,
+        "estimatedCost": 0.0005399999999999999,
+        "reportedCost": 0.000521184,
+        "durationSeconds": 2.213565571
+      }
+    },
+    {
+      "model": "moonshotai/kimi-k3.2-flash",
+      "series": "moonshotai/kimi-k3.2-flash",
+      "imageId": "img_04",
+      "rep": 3,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "major",
+          "category": "content",
+          "description": "The promotion badge on the pizza card displays '-0%', which looks like a broken or uninitialized discount value.",
+          "suggestion": "Show a valid nonzero offer (for example '-20%'), or hide the badge when there is no promotion."
+        }
+      ],
+      "summary": "Found one content defect: a discount badge displays the nonsensical value '-0%'.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "Reported issue describes the promotion/discount badge on the pizza card showing '-0%', the same element and problem.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1348,
+        "outputTokens": 132,
+        "reasoningTokens": 48,
+        "cachedInputTokens": 64,
+        "estimatedCost": 0.0005628,
+        "reportedCost": 0.000543984,
+        "durationSeconds": 2.495967355
+      }
+    },
+    {
+      "model": "moonshotai/kimi-k3.2-flash",
+      "series": "moonshotai/kimi-k3.2-flash",
+      "imageId": "img_04",
+      "rep": 4,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "major",
+          "category": "content",
+          "description": "The discount badge on the second promotion card reads '-0%', which is nonsensical and looks like a formatting bug.",
+          "suggestion": "Format the promotion value correctly, or hide the badge when there is no discount to display."
+        }
+      ],
+      "summary": "Found 1 issue: an invalid '-0%' promotion badge on a restaurant card.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "The reported '-0%' discount badge on the promotion card is the same UI element and the same defect as the expected −0% discount badge.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1348,
+        "outputTokens": 129,
+        "reasoningTokens": 47,
+        "cachedInputTokens": 1344,
+        "estimatedCost": 0.0005591999999999999,
+        "reportedCost": 0.000164064,
+        "durationSeconds": 1.799606690999999
+      }
+    },
+    {
+      "model": "moonshotai/kimi-k3.2-flash",
+      "series": "moonshotai/kimi-k3.2-flash",
+      "imageId": "img_04",
+      "rep": 5,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "minor",
+          "category": "content",
+          "description": "The pizza card shows a '−0%' promotional badge, which is meaningless and looks like a broken discount value.",
+          "suggestion": "Hide the badge when there is no discount or display the actual promotional offer."
+        }
+      ],
+      "summary": "Found one minor content issue: an invalid discount badge on a restaurant card.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "Reported issue describes the same '−0%' discount badge on the pizza card as a broken, meaningless value, matching the expected defect.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1348,
+        "outputTokens": 110,
+        "reasoningTokens": 21,
+        "cachedInputTokens": 0,
+        "estimatedCost": 0.0005363999999999999,
+        "reportedCost": 0.0005364,
+        "durationSeconds": 3.1150100380000003
+      }
+    },
+    {
+      "model": "moonshotai/kimi-k3.2-flash",
+      "series": "moonshotai/kimi-k3.2-flash",
+      "imageId": "img_05",
+      "rep": 1,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "major",
+          "category": "accessibility",
+          "description": "Promotional banner text (“3 free deliveries for you” and the code details) is nearly white on a very pale mint background, making it extremely difficult to read.",
+          "suggestion": "Use dark text with sufficient contrast on the light banner, or darken the banner background behind light text."
+        }
+      ],
+      "summary": "The main visual defect is illegibly low-contrast text in the green promotional banner.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "Reported issue describes the same promo banner with nearly white text on a pale mint background, making it unreadable.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1348,
+        "outputTokens": 121,
+        "reasoningTokens": 27,
+        "cachedInputTokens": 64,
+        "estimatedCost": 0.0005495999999999999,
+        "reportedCost": 0.000530784,
+        "durationSeconds": 2.2268434099999994
+      }
+    },
+    {
+      "model": "moonshotai/kimi-k3.2-flash",
+      "series": "moonshotai/kimi-k3.2-flash",
+      "imageId": "img_05",
+      "rep": 2,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "major",
+          "category": "accessibility",
+          "description": "The white promotional text on the pale mint-green banner has extremely low contrast. Both the '3 free deliveries for you' heading and the promo-code instructions are barely legible.",
+          "suggestion": "Use a dark text color or a much darker banner background to achieve at least WCAG AA contrast (4.5:1 for normal text and 3:1 for large text)."
+        }
+      ],
+      "summary": "The promotional banner has severe contrast issues, making its main offer and instructions nearly unreadable.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "The reported low-contrast white text on the pale mint-green promo banner describes the same element and the same readability problem as the expected defect.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1348,
+        "outputTokens": 166,
+        "reasoningTokens": 38,
+        "cachedInputTokens": 0,
+        "estimatedCost": 0.0006035999999999999,
+        "reportedCost": 0.0006036,
+        "durationSeconds": 4.989927863999999
+      }
+    },
+    {
+      "model": "moonshotai/kimi-k3.2-flash",
+      "series": "moonshotai/kimi-k3.2-flash",
+      "imageId": "img_05",
+      "rep": 3,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "major",
+          "category": "accessibility",
+          "description": "The headline '3 free deliveries for you' and subtitle in the green promo banner have extremely low contrast and are barely legible.",
+          "suggestion": "Use dark, high-contrast text colors for the banner copy and ensure contrast meets accessibility guidelines."
+        }
+      ],
+      "summary": "The promotional banner's text is washed out and nearly unreadable against its pale background.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "The reported low-contrast, barely legible headline and subtitle in the promo banner describes the same unreadable promo banner text problem, though the exact colors are not specified.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1348,
+        "outputTokens": 109,
+        "reasoningTokens": 10,
+        "cachedInputTokens": 0,
+        "estimatedCost": 0.0005352,
+        "reportedCost": 0.0005352,
+        "durationSeconds": 3.6731694070000014
+      }
+    },
+    {
+      "model": "moonshotai/kimi-k3.2-flash",
+      "series": "moonshotai/kimi-k3.2-flash",
+      "imageId": "img_05",
+      "rep": 4,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "major",
+          "category": "accessibility",
+          "description": "The promotional banner's headline and code details are rendered in white text on a pale mint background, making them nearly invisible and very difficult to read.",
+          "suggestion": "Use dark text or a darker background so the promotional copy meets minimum contrast requirements; verify the promo code text is clearly legible."
+        }
+      ],
+      "summary": "Found one significant accessibility issue: promotional banner text has extremely poor contrast against its background.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "Reported issue describes the same promo banner with white text on pale mint background causing poor readability.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1348,
+        "outputTokens": 132,
+        "reasoningTokens": 23,
+        "cachedInputTokens": 0,
+        "estimatedCost": 0.0005628,
+        "reportedCost": 0.0005628,
+        "durationSeconds": 3.8151978029999993
+      }
+    },
+    {
+      "model": "moonshotai/kimi-k3.2-flash",
+      "series": "moonshotai/kimi-k3.2-flash",
+      "imageId": "img_05",
+      "rep": 5,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "major",
+          "category": "accessibility",
+          "description": "The white heading and subtitle in the '3 free deliveries for you' promotional banner are extremely faint and nearly illegible against the light mint-green background.",
+          "suggestion": "Use dark text or a much darker banner background so the promotional copy has sufficient contrast."
+        }
+      ],
+      "summary": "The promotional banner's text has very poor contrast against its pale background, making the offer difficult to read.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "Reported issue describes the same promo banner's white heading and subtitle being illegible against the light mint-green background.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1348,
+        "outputTokens": 148,
+        "reasoningTokens": 21,
+        "cachedInputTokens": 0,
+        "estimatedCost": 0.0005819999999999999,
+        "reportedCost": 0.000582,
+        "durationSeconds": 4.157433956000001
+      }
+    },
+    {
+      "model": "moonshotai/kimi-k3.2-flash",
+      "series": "moonshotai/kimi-k3.2-flash",
+      "imageId": "img_06",
+      "rep": 1,
+      "status": "ok",
+      "reportedIssues": [],
+      "summary": "No visually broken elements were found. Partially visible items at the right edge and bottom are expected for scrollable content.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": false,
+          "matchedReportedIndexes": [],
+          "reasoning": "No issues were reported.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1348,
+        "outputTokens": 53,
+        "reasoningTokens": 22,
+        "cachedInputTokens": 64,
+        "estimatedCost": 0.000468,
+        "reportedCost": 0.000449184,
+        "durationSeconds": 1.6354684189999988
+      }
+    },
+    {
+      "model": "moonshotai/kimi-k3.2-flash",
+      "series": "moonshotai/kimi-k3.2-flash",
+      "imageId": "img_06",
+      "rep": 2,
+      "status": "ok",
+      "reportedIssues": [],
+      "summary": "No visually broken elements are apparent. The partial items at the right edge and bottom are normal carousel and viewport clipping.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": false,
+          "matchedReportedIndexes": [],
+          "reasoning": "No issues were reported.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1348,
+        "outputTokens": 105,
+        "reasoningTokens": 60,
+        "cachedInputTokens": 0,
+        "estimatedCost": 0.0005304,
+        "reportedCost": 0.0005304,
+        "durationSeconds": 4.397777389999999
+      }
+    },
+    {
+      "model": "moonshotai/kimi-k3.2-flash",
+      "series": "moonshotai/kimi-k3.2-flash",
+      "imageId": "img_06",
+      "rep": 3,
+      "status": "ok",
+      "reportedIssues": [],
+      "summary": "No visually broken elements found; partial items at the carousel edge and bottom viewport are expected.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": false,
+          "matchedReportedIndexes": [],
+          "reasoning": "No issues were reported.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1348,
+        "outputTokens": 87,
+        "reasoningTokens": 62,
+        "cachedInputTokens": 1344,
+        "estimatedCost": 0.0005088,
+        "reportedCost": 0.000113664,
+        "durationSeconds": 1.8463283599999996
+      }
+    },
+    {
+      "model": "moonshotai/kimi-k3.2-flash",
+      "series": "moonshotai/kimi-k3.2-flash",
+      "imageId": "img_06",
+      "rep": 4,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "minor",
+          "category": "missing-element",
+          "description": "The 'Orders' item in the bottom navigation bar has no icon above its label, while Home, Search, and Profile do, leaving an uneven gap and inconsistent alignment.",
+          "suggestion": "Add the appropriate orders/receipt icon above the 'Orders' label and align it consistently with the other navigation items."
+        }
+      ],
+      "summary": "Found 1 visual defect: the Orders tab in the bottom navigation is missing its icon, unlike the other tabs.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "Reported issue describes the Orders item in the bottom nav bar lacking an icon, matching the expected defect.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1348,
+        "outputTokens": 157,
+        "reasoningTokens": 40,
+        "cachedInputTokens": 0,
+        "estimatedCost": 0.0005928,
+        "reportedCost": 0.0005928,
+        "durationSeconds": 3.144286899000001
+      }
+    },
+    {
+      "model": "moonshotai/kimi-k3.2-flash",
+      "series": "moonshotai/kimi-k3.2-flash",
+      "imageId": "img_06",
+      "rep": 5,
+      "status": "ok",
+      "reportedIssues": [],
+      "summary": "No visually broken elements are apparent. Clipped content at the right carousel edge and bottom of the viewport is expected scrollable content.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": false,
+          "matchedReportedIndexes": [],
+          "reasoning": "No issues were reported.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1348,
+        "outputTokens": 107,
+        "reasoningTokens": 59,
+        "cachedInputTokens": 1280,
+        "estimatedCost": 0.0005327999999999999,
+        "reportedCost": 0.00015648,
+        "durationSeconds": 2.6424546859999993
+      }
+    },
+    {
+      "model": "moonshotai/kimi-k3.2-flash",
+      "series": "moonshotai/kimi-k3.2-flash",
+      "imageId": "img_07",
+      "rep": 1,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "minor",
+          "category": "other",
+          "description": "A large loading spinner is displayed directly over the Tokumaru Ramen Bar hero image, obstructing the content and making the card appear stuck loading.",
+          "suggestion": "Ensure the loading indicator is only shown while content is actually loading, and hide it once the image/card is ready; if loading is required, use a less intrusive placeholder state."
+        }
+      ],
+      "summary": "The main content appears generally intact, but a prominent loading spinner overlays the featured restaurant card, making it look broken or unfinished.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "Reported issue describes a loading spinner displayed over already loaded hero image content, matching the expected defect.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1348,
+        "outputTokens": 150,
+        "reasoningTokens": 37,
+        "cachedInputTokens": 64,
+        "estimatedCost": 0.0005843999999999999,
+        "reportedCost": 0.000565584,
+        "durationSeconds": 1.727194631999999
+      }
+    },
+    {
+      "model": "moonshotai/kimi-k3.2-flash",
+      "series": "moonshotai/kimi-k3.2-flash",
+      "imageId": "img_07",
+      "rep": 2,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "minor",
+          "category": "styling",
+          "description": "A large circular loading spinner is displayed in the center of the Tokumaru Ramen Bar card image, partially obscuring the food photo and making the card appear unfinished or still loading.",
+          "suggestion": "Hide the loading indicator once the image finishes loading, or use a smaller placeholder/skeleton state that does not obstruct the card content."
+        }
+      ],
+      "summary": "Found 1 issue: a loading indicator is overlaid on a restaurant card image.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "The reported spinner overlaying the already-displayed card image matches the expected spinner shown on top of loaded content.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1348,
+        "outputTokens": 172,
+        "reasoningTokens": 33,
+        "cachedInputTokens": 0,
+        "estimatedCost": 0.0006108,
+        "reportedCost": 0.0006108,
+        "durationSeconds": 4.609372212
+      }
+    },
+    {
+      "model": "moonshotai/kimi-k3.2-flash",
+      "series": "moonshotai/kimi-k3.2-flash",
+      "imageId": "img_07",
+      "rep": 3,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "major",
+          "category": "styling",
+          "description": "A large white circular loading spinner sits centered over the Tokumaru Ramen Bar banner image, obscuring part of the food photo.",
+          "suggestion": "Ensure the image loading state completes and remove the spinner once the banner loads; add an error fallback if loading fails."
+        }
+      ],
+      "summary": "Found 1 visual issue: a loading spinner is stuck overlaying the featured restaurant card.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "The reported large spinner overlaying the already-displayed banner image matches the expected spinner shown on top of loaded content.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1348,
+        "outputTokens": 141,
+        "reasoningTokens": 36,
+        "cachedInputTokens": 0,
+        "estimatedCost": 0.0005736,
+        "reportedCost": 0.0005736,
+        "durationSeconds": 5.430085823999998
+      }
+    },
+    {
+      "model": "moonshotai/kimi-k3.2-flash",
+      "series": "moonshotai/kimi-k3.2-flash",
+      "imageId": "img_07",
+      "rep": 4,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "minor",
+          "category": "performance",
+          "description": "A loading spinner is displayed over the center of the Tokumaru Ramen Bar card image, obscuring the food photo and making the card look broken.",
+          "suggestion": "Ensure card images load and cache reliably, and hide the spinner once loading completes or fails, showing a clean fallback image on failure."
+        }
+      ],
+      "summary": "One visual issue stands out: a loading spinner is covering the restaurant card image, making it appear unfinished or stuck loading.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "Reported issue describes a loading spinner displayed over an already-visible card image, matching the spinner-over-loaded-content defect.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1348,
+        "outputTokens": 173,
+        "reasoningTokens": 56,
+        "cachedInputTokens": 0,
+        "estimatedCost": 0.0006119999999999999,
+        "reportedCost": 0.000612,
+        "durationSeconds": 3.1605238510000015
+      }
+    },
+    {
+      "model": "moonshotai/kimi-k3.2-flash",
+      "series": "moonshotai/kimi-k3.2-flash",
+      "imageId": "img_07",
+      "rep": 5,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "minor",
+          "category": "functionality",
+          "description": "A loading spinner with a large white circular backing is overlaid in the center of the Tokumaru Ramen Bar image, even though the surrounding image content is already visible.",
+          "suggestion": "Hide and remove the loading overlay once the image finishes loading, and ensure failed or cached image loads also clear the loading state."
+        }
+      ],
+      "summary": "The main defect is a loading spinner overlay still displayed on the Tokumaru Ramen Bar hero image, making the card look unfinished and obscuring the image.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "Reported issue describes a loading spinner overlaid on already visible content, matching the expected defect.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1348,
+        "outputTokens": 173,
+        "reasoningTokens": 44,
+        "cachedInputTokens": 0,
+        "estimatedCost": 0.0006119999999999999,
+        "reportedCost": 0.000612,
+        "durationSeconds": 4.205284936
+      }
+    },
+    {
+      "model": "moonshotai/kimi-k3.2-flash",
+      "series": "moonshotai/kimi-k3.2-flash",
+      "imageId": "img_08",
+      "rep": 1,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "minor",
+          "category": "content",
+          "description": "The search bar placeholder is misspelled as \"Restarants, dishes, groceries\" instead of \"Restaurants, dishes, groceries\".",
+          "suggestion": "Correct the placeholder text to \"Restaurants, dishes, groceries\"."
+        }
+      ],
+      "summary": "The page layout appears visually intact; the only clear defect is a spelling typo in the search placeholder.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "Reported issue identifies the same misspelling of 'Restaurants' as 'Restarants' in the search bar placeholder.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1348,
+        "outputTokens": 145,
+        "reasoningTokens": 38,
+        "cachedInputTokens": 64,
+        "estimatedCost": 0.0005784,
+        "reportedCost": 0.000559584,
+        "durationSeconds": 1.629774664999999
+      }
+    },
+    {
+      "model": "moonshotai/kimi-k3.2-flash",
+      "series": "moonshotai/kimi-k3.2-flash",
+      "imageId": "img_08",
+      "rep": 2,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "minor",
+          "category": "content",
+          "description": "The search placeholder contains a typo: \"Restarants\" instead of \"Restaurants\".",
+          "suggestion": "Change the placeholder text to \"Restaurants, dishes, groceries\"."
+        }
+      ],
+      "summary": "The page is visually well-structured overall; the only noticeable defect is a spelling typo in the search field placeholder.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "Reported issue describes the same misspelling of 'Restaurants' as 'Restarants' in the search placeholder.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1348,
+        "outputTokens": 120,
+        "reasoningTokens": 42,
+        "cachedInputTokens": 64,
+        "estimatedCost": 0.0005484,
+        "reportedCost": 0.000529584,
+        "durationSeconds": 2.442535775999999
+      }
+    },
+    {
+      "model": "moonshotai/kimi-k3.2-flash",
+      "series": "moonshotai/kimi-k3.2-flash",
+      "imageId": "img_08",
+      "rep": 3,
+      "status": "ok",
+      "reportedIssues": [],
+      "summary": "No visually broken elements were found. The visible clipping in the horizontal carousels and the partially visible card at the bottom are expected scrolling behavior.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": false,
+          "matchedReportedIndexes": [],
+          "reasoning": "No issues were reported.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1348,
+        "outputTokens": 120,
+        "reasoningTokens": 69,
+        "cachedInputTokens": 0,
+        "estimatedCost": 0.0005484,
+        "reportedCost": 0.0005484,
+        "durationSeconds": 4.9444786899999995
+      }
+    },
+    {
+      "model": "moonshotai/kimi-k3.2-flash",
+      "series": "moonshotai/kimi-k3.2-flash",
+      "imageId": "img_08",
+      "rep": 4,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "minor",
+          "category": "content",
+          "description": "The search bar placeholder contains a spelling error: 'Restarants' instead of 'Restaurants'.",
+          "suggestion": "Change the placeholder text to 'Restaurants, dishes, groceries'."
+        }
+      ],
+      "summary": "The page layout appears intact, with no visual defects beyond allowed carousel and viewport clipping. One text typo is visible in the search placeholder.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "Reported issue 0 describes the same misspelling 'Restarants' instead of 'Restaurants', in the search bar placeholder which is the same text element.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1348,
+        "outputTokens": 152,
+        "reasoningTokens": 68,
+        "cachedInputTokens": 1344,
+        "estimatedCost": 0.0005868,
+        "reportedCost": 0.000191664,
+        "durationSeconds": 3.276624162
+      }
+    },
+    {
+      "model": "moonshotai/kimi-k3.2-flash",
+      "series": "moonshotai/kimi-k3.2-flash",
+      "imageId": "img_08",
+      "rep": 5,
+      "status": "ok",
+      "reportedIssues": [],
+      "summary": "No visually broken elements are apparent. The partially visible items on the right and bottom are normal scrollable or viewport-truncated content and are not defects.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": false,
+          "matchedReportedIndexes": [],
+          "reasoning": "No issues were reported.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1348,
+        "outputTokens": 90,
+        "reasoningTokens": 46,
+        "cachedInputTokens": 1344,
+        "estimatedCost": 0.0005124,
+        "reportedCost": 0.000117264,
+        "durationSeconds": 2.3535732580000004
+      }
+    },
+    {
+      "model": "moonshotai/kimi-k3.2-flash",
+      "series": "moonshotai/kimi-k3.2-flash",
+      "imageId": "img_09",
+      "rep": 1,
+      "status": "ok",
+      "reportedIssues": [],
+      "summary": "No visually broken elements are apparent. The partially visible items at the right and bottom screen edges appear to be normal scrollable content.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": false,
+          "matchedReportedIndexes": [],
+          "reasoning": "No issues were reported.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1348,
+        "outputTokens": 96,
+        "reasoningTokens": 48,
+        "cachedInputTokens": 0,
+        "estimatedCost": 0.0005195999999999999,
+        "reportedCost": 0.0005196,
+        "durationSeconds": 4.043951883999998
+      }
+    },
+    {
+      "model": "moonshotai/kimi-k3.2-flash",
+      "series": "moonshotai/kimi-k3.2-flash",
+      "imageId": "img_09",
+      "rep": 2,
+      "status": "ok",
+      "reportedIssues": [],
+      "summary": "No visually broken elements are apparent; partially visible carousel items and bottom content are expected scrolling behavior.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": false,
+          "matchedReportedIndexes": [],
+          "reasoning": "No issues were reported.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1348,
+        "outputTokens": 60,
+        "reasoningTokens": 34,
+        "cachedInputTokens": 64,
+        "estimatedCost": 0.0004764,
+        "reportedCost": 0.000457584,
+        "durationSeconds": 1.4425015019999992
+      }
+    },
+    {
+      "model": "moonshotai/kimi-k3.2-flash",
+      "series": "moonshotai/kimi-k3.2-flash",
+      "imageId": "img_09",
+      "rep": 3,
+      "status": "ok",
+      "reportedIssues": [],
+      "summary": "No visually broken elements found. The partially visible restaurant card, category chip, and bottom content are consistent with scrolling or viewport cutoff.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": false,
+          "matchedReportedIndexes": [],
+          "reasoning": "No issues were reported.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1348,
+        "outputTokens": 84,
+        "reasoningTokens": 51,
+        "cachedInputTokens": 64,
+        "estimatedCost": 0.0005051999999999999,
+        "reportedCost": 0.000486384,
+        "durationSeconds": 1.4637004049999995
+      }
+    },
+    {
+      "model": "moonshotai/kimi-k3.2-flash",
+      "series": "moonshotai/kimi-k3.2-flash",
+      "imageId": "img_09",
+      "rep": 4,
+      "status": "ok",
+      "reportedIssues": [],
+      "summary": "The page appears visually intact. Excluded expected behaviors such as horizontally clipped carousel items and content cut off by the bottom viewport; no other visual defects are evident.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": false,
+          "matchedReportedIndexes": [],
+          "reasoning": "No issues were reported.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1348,
+        "outputTokens": 82,
+        "reasoningTokens": 43,
+        "cachedInputTokens": 1344,
+        "estimatedCost": 0.0005028,
+        "reportedCost": 0.000107664,
+        "durationSeconds": 1.5975441890000002
+      }
+    },
+    {
+      "model": "moonshotai/kimi-k3.2-flash",
+      "series": "moonshotai/kimi-k3.2-flash",
+      "imageId": "img_09",
+      "rep": 5,
+      "status": "ok",
+      "reportedIssues": [],
+      "summary": "No visually broken elements found; clipped edge items and bottom cutoff are expected scroll behavior.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": false,
+          "matchedReportedIndexes": [],
+          "reasoning": "No issues were reported.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1348,
+        "outputTokens": 62,
+        "reasoningTokens": 23,
+        "cachedInputTokens": 1280,
+        "estimatedCost": 0.00047879999999999993,
+        "reportedCost": 0.00010248,
+        "durationSeconds": 2.591574116
+      }
+    },
+    {
+      "model": "moonshotai/kimi-k3.2-flash",
+      "series": "moonshotai/kimi-k3.2-flash",
+      "imageId": "img_10",
+      "rep": 1,
+      "status": "ok",
+      "reportedIssues": [],
+      "summary": "No visually broken elements were found. Partially visible carousel items and bottom-of-screen content are consistent with normal scrolling and are excluded.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": false,
+          "matchedReportedIndexes": [],
+          "reasoning": "No issues were reported.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1348,
+        "outputTokens": 57,
+        "reasoningTokens": 24,
+        "cachedInputTokens": 64,
+        "estimatedCost": 0.00047279999999999995,
+        "reportedCost": 0.000453984,
+        "durationSeconds": 1.5424102249999996
+      }
+    },
+    {
+      "model": "moonshotai/kimi-k3.2-flash",
+      "series": "moonshotai/kimi-k3.2-flash",
+      "imageId": "img_10",
+      "rep": 2,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "minor",
+          "category": "content",
+          "description": "The same restaurant, \"Green Bowl Poké,\" appears twice consecutively in the \"Fastest near you\" carousel with identical images, delivery times, and fees.",
+          "suggestion": "Deduplicate the carousel results or verify that these are distinct locations and give them distinguishing names or details."
+        }
+      ],
+      "summary": "The page layout appears intact, with only a content anomaly in the restaurant carousel.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "Reported issue describes the same Green Bowl Poké duplicate appearing twice in the carousel with identical details.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1348,
+        "outputTokens": 152,
+        "reasoningTokens": 45,
+        "cachedInputTokens": 0,
+        "estimatedCost": 0.0005868,
+        "reportedCost": 0.0005868,
+        "durationSeconds": 4.711900030000001
+      }
+    },
+    {
+      "model": "moonshotai/kimi-k3.2-flash",
+      "series": "moonshotai/kimi-k3.2-flash",
+      "imageId": "img_10",
+      "rep": 3,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "minor",
+          "category": "content",
+          "description": "The 'Fastest near you' row shows two identical 'Green Bowl Poké' entries with the same image, delivery time, and delivery fee.",
+          "suggestion": "Ensure each restaurant appears only once per section and populate the row with distinct restaurant data."
+        }
+      ],
+      "summary": "Found 1 content issue: duplicate restaurant listings appear side by side.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "The reported duplicate 'Green Bowl Poké' entries in the 'Fastest near you' row match the expected duplicate card in the carousel.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1348,
+        "outputTokens": 127,
+        "reasoningTokens": 8,
+        "cachedInputTokens": 0,
+        "estimatedCost": 0.0005568,
+        "reportedCost": 0.0005568,
+        "durationSeconds": 3.062789356000001
+      }
+    },
+    {
+      "model": "moonshotai/kimi-k3.2-flash",
+      "series": "moonshotai/kimi-k3.2-flash",
+      "imageId": "img_10",
+      "rep": 4,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "minor",
+          "category": "content",
+          "description": "The 'Fastest near you' row shows two identical 'Green Bowl Poké' cards with the same image, ETA, and delivery fee side by side, suggesting duplicate entries.",
+          "suggestion": "Deduplicate restaurant listings in this section or display distinct nearby restaurants."
+        }
+      ],
+      "summary": "Found 1 minor content issue: a duplicate restaurant card appears in the 'Fastest near you' carousel.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "The reported issue describes the same two identical Green Bowl Poké cards appearing side by side in the carousel, which is the duplicate defect.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1348,
+        "outputTokens": 128,
+        "reasoningTokens": 33,
+        "cachedInputTokens": 1344,
+        "estimatedCost": 0.0005579999999999999,
+        "reportedCost": 0.000162864,
+        "durationSeconds": 1.6141491500000011
+      }
+    },
+    {
+      "model": "moonshotai/kimi-k3.2-flash",
+      "series": "moonshotai/kimi-k3.2-flash",
+      "imageId": "img_10",
+      "rep": 5,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "major",
+          "category": "content",
+          "description": "Two identical adjacent cards in the 'Fastest near you' carousel both show the same image, name 'Green Bowl Poké', delivery time, and delivery fee, making the section look duplicated.",
+          "suggestion": "Verify the data source and render unique restaurants for this section, deduplicating identical entries if needed."
+        }
+      ],
+      "summary": "Found one notable content issue: duplicate restaurant cards in 'Fastest near you'.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "Reported issue describes two identical adjacent Green Bowl Poké cards in the carousel, matching the duplicated card defect.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1348,
+        "outputTokens": 140,
+        "reasoningTokens": 41,
+        "cachedInputTokens": 1344,
+        "estimatedCost": 0.0005723999999999999,
+        "reportedCost": 0.000177264,
+        "durationSeconds": 1.856818049999998
+      }
+    },
+    {
+      "model": "moonshotai/kimi-k3.2-flash",
+      "series": "moonshotai/kimi-k3.2-flash",
+      "imageId": "img_11",
+      "rep": 1,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "major",
+          "category": "content",
+          "description": "The promotional badge on the bottom restaurant card reads “−100%”, which looks like an invalid or broken discount value and could imply a negative price.",
+          "suggestion": "Replace it with the intended offer text, such as “100% off”, a valid discount percentage, or “€0 delivery”, and validate promo badge values before display."
+        }
+      ],
+      "summary": "One promotional badge appears visually/content-wise broken; the rest of the page layout looks normal.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "The reported promotional badge reading −100% on the restaurant card is the same element and the same invalid discount value as the expected defect.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1348,
+        "outputTokens": 153,
+        "reasoningTokens": 48,
+        "cachedInputTokens": 64,
+        "estimatedCost": 0.000588,
+        "reportedCost": 0.000569184,
+        "durationSeconds": 2.249135098999999
+      }
+    },
+    {
+      "model": "moonshotai/kimi-k3.2-flash",
+      "series": "moonshotai/kimi-k3.2-flash",
+      "imageId": "img_11",
+      "rep": 2,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "major",
+          "category": "content",
+          "description": "The second restaurant card under 'Popular right now' shows a '-100%' badge, which looks like a formatting or placeholder error and implies an unclear offer.",
+          "suggestion": "Replace it with a valid promotion label such as '100% off' or a properly formatted discount, and verify that no negative percentage values can be rendered."
+        }
+      ],
+      "summary": "Found one content issue: the pizza card displays a nonsensical '-100%' promotional badge instead of a clear offer.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "The reported '-100%' badge on a restaurant card is the same discount badge defect as the expected 'Discount badge shows −100%'.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1348,
+        "outputTokens": 180,
+        "reasoningTokens": 58,
+        "cachedInputTokens": 0,
+        "estimatedCost": 0.0006203999999999999,
+        "reportedCost": 0.0006204,
+        "durationSeconds": 4.4631308390000015
+      }
+    },
+    {
+      "model": "moonshotai/kimi-k3.2-flash",
+      "series": "moonshotai/kimi-k3.2-flash",
+      "imageId": "img_11",
+      "rep": 3,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "major",
+          "category": "content",
+          "description": "The promotional badge on the bottom pizza card reads '-100%', which is an implausible, broken discount label.",
+          "suggestion": "Replace it with the intended promotion text, such as '-10%' or '€0 delivery', or hide the badge when no valid discount value is available."
+        }
+      ],
+      "summary": "Found one clear content defect: an invalid '-100%' promotion badge on the bottom restaurant card. Other clipped items are consistent with expected horizontal or vertical scrolling.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "The reported promotional badge reading '-100%' is the same discount badge element showing the same broken value.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1348,
+        "outputTokens": 152,
+        "reasoningTokens": 33,
+        "cachedInputTokens": 1344,
+        "estimatedCost": 0.0005868,
+        "reportedCost": 0.000191664,
+        "durationSeconds": 2.7861182210000006
+      }
+    },
+    {
+      "model": "moonshotai/kimi-k3.2-flash",
+      "series": "moonshotai/kimi-k3.2-flash",
+      "imageId": "img_11",
+      "rep": 4,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "major",
+          "category": "content",
+          "description": "The lower restaurant card shows a '-100%' badge, which looks like an incorrect or malformed discount value rather than a valid promotion.",
+          "suggestion": "Verify the promotion data and replace the badge with the intended offer text, such as a valid discount percentage or 'Free item'."
+        }
+      ],
+      "summary": "Found one issue: the pizza promotion badge displays a suspicious '-100%' label.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "The reported '-100%' badge on the lower restaurant card is the same discount badge showing the −100% value, described as malformed.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1348,
+        "outputTokens": 158,
+        "reasoningTokens": 32,
+        "cachedInputTokens": 0,
+        "estimatedCost": 0.0005939999999999999,
+        "reportedCost": 0.000594,
+        "durationSeconds": 4.359191898000001
+      }
+    },
+    {
+      "model": "moonshotai/kimi-k3.2-flash",
+      "series": "moonshotai/kimi-k3.2-flash",
+      "imageId": "img_11",
+      "rep": 5,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "major",
+          "category": "content",
+          "description": "The second popular restaurant card shows a promotion badge reading '-100%', which looks like a broken or erroneous discount label.",
+          "suggestion": "Replace it with the intended promotion text or discount percentage and verify promotion data formatting."
+        }
+      ],
+      "summary": "Found 1 issue: a promotion badge displays an unusual and potentially misleading '-100%' discount.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "The reported '-100%' promotion badge on the restaurant card is the same discount badge element showing the same erroneous -100% value.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1348,
+        "outputTokens": 130,
+        "reasoningTokens": 36,
+        "cachedInputTokens": 0,
+        "estimatedCost": 0.0005604,
+        "reportedCost": 0.0005604,
+        "durationSeconds": 3.3508104630000015
+      }
+    },
+    {
+      "model": "moonshotai/kimi-k3.2-flash",
+      "series": "moonshotai/kimi-k3.2-flash",
+      "imageId": "img_12",
+      "rep": 1,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "major",
+          "category": "layout",
+          "description": "Overlapping text below the Tokumaru Ramen Bar title makes the delivery time and delivery fee illegible (\"25–35 min delivery\" and \"€1.50 delivery\" appear on top of each other).",
+          "suggestion": "Correct the metadata layout so delivery time, fee, and cuisine are placed in a single properly spaced row with adequate line height and no overlapping elements."
+        }
+      ],
+      "summary": "Found 1 major visual issue: overlapping metadata text on the Tokumaru Ramen Bar card.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "Reported issue 0 describes the delivery time and delivery fee text overlapping under the Tokumaru Ramen Bar title, which is the same defect.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1348,
+        "outputTokens": 170,
+        "reasoningTokens": 32,
+        "cachedInputTokens": 64,
+        "estimatedCost": 0.0006083999999999999,
+        "reportedCost": 0.000589584,
+        "durationSeconds": 2.355347267000001
+      }
+    },
+    {
+      "model": "moonshotai/kimi-k3.2-flash",
+      "series": "moonshotai/kimi-k3.2-flash",
+      "imageId": "img_12",
+      "rep": 2,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "major",
+          "category": "layout",
+          "description": "The delivery time text ('25–35 min') overlaps with the delivery fee and cuisine text ('€0.90 delivery · Ramen') below the 'Tokumaru Ramen Bar' title, making the line garbled and unreadable.",
+          "suggestion": "Adjust the text container layout and spacing so delivery time and delivery fee/cuisine sit on separate non-overlapping lines or in properly spaced inline elements."
+        }
+      ],
+      "summary": "Found 1 major layout issue: overlapping metadata text beneath the Tokumaru Ramen Bar card title.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "The reported overlap between the delivery time text and the delivery fee text under the Tokumaru Ramen Bar title is the same defect.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1348,
+        "outputTokens": 179,
+        "reasoningTokens": 35,
+        "cachedInputTokens": 1344,
+        "estimatedCost": 0.0006192,
+        "reportedCost": 0.000224064,
+        "durationSeconds": 3.039806759000003
+      }
+    },
+    {
+      "model": "moonshotai/kimi-k3.2-flash",
+      "series": "moonshotai/kimi-k3.2-flash",
+      "imageId": "img_12",
+      "rep": 3,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "major",
+          "category": "layout",
+          "description": "The restaurant metadata line under “Tokumaru Ramen Bar” has overlapping text (“25–35 min”, delivery information, and pricing appear jumbled together), making it difficult to read.",
+          "suggestion": "Fix the layout so delivery time, delivery fee, and cuisine are separate non-overlapping items with adequate spacing."
+        }
+      ],
+      "summary": "One significant layout issue: overlapping metadata text beneath the Tokumaru Ramen Bar card.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "The reported overlapping text in the Tokumaru Ramen Bar metadata line, including the 25–35 min delivery time and delivery information, describes the same element and overlap defect.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1348,
+        "outputTokens": 131,
+        "reasoningTokens": 29,
+        "cachedInputTokens": 1344,
+        "estimatedCost": 0.0005616,
+        "reportedCost": 0.000166464,
+        "durationSeconds": 2.480903032999999
+      }
+    },
+    {
+      "model": "moonshotai/kimi-k3.2-flash",
+      "series": "moonshotai/kimi-k3.2-flash",
+      "imageId": "img_12",
+      "rep": 4,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "major",
+          "category": "layout",
+          "description": "The delivery-time and delivery-fee metadata lines below 'Tokumaru Ramen Bar' overlap each other, producing garbled text around '25–3... delivery'.",
+          "suggestion": "Fix the metadata container layout or constraints so delivery time, fee, and cuisine are displayed on a single properly spaced line (or wrapped cleanly without overlapping)."
+        }
+      ],
+      "summary": "Found 1 layout issue: overlapping metadata text beneath the featured restaurant card.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "The reported overlap of the delivery-time and delivery-fee lines under Tokumaru Ramen Bar matches the expected overlapping delivery fee and delivery time text.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1348,
+        "outputTokens": 155,
+        "reasoningTokens": 39,
+        "cachedInputTokens": 0,
+        "estimatedCost": 0.0005903999999999999,
+        "reportedCost": 0.0005904,
+        "durationSeconds": 4.300336833000001
+      }
+    },
+    {
+      "model": "moonshotai/kimi-k3.2-flash",
+      "series": "moonshotai/kimi-k3.2-flash",
+      "imageId": "img_12",
+      "rep": 5,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "major",
+          "category": "layout",
+          "description": "In the 'Popular right now' section, the delivery time text ('25–35 min') and delivery fee text ('€1.90 delivery') overlap each other below the restaurant name, making both difficult to read.",
+          "suggestion": "Fix the metadata row layout by placing delivery time, fee, separator, and cuisine on a single non-overlapping flex row with proper spacing, or allow clean wrapping without overlapping text."
+        }
+      ],
+      "summary": "Found 1 visual defect: overlapping delivery metadata text on the Tokumaru Ramen Bar listing.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "Reported issue 0 describes the same overlap of delivery time and delivery fee text below the restaurant name, though it does not name Tokumaru Ramen Bar.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1348,
+        "outputTokens": 152,
+        "reasoningTokens": 28,
+        "cachedInputTokens": 64,
+        "estimatedCost": 0.0005868,
+        "reportedCost": 0.000567984,
+        "durationSeconds": 1.9052175950000019
+      }
+    },
+    {
+      "model": "moonshotai/kimi-k3.2-flash",
+      "series": "moonshotai/kimi-k3.2-flash",
+      "imageId": "img_13",
+      "rep": 1,
+      "status": "ok",
+      "reportedIssues": [],
+      "summary": "No visually broken elements were found; the partially visible carousel items and bottom card are expected scrollable content.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": false,
+          "matchedReportedIndexes": [],
+          "reasoning": "No issues were reported.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1348,
+        "outputTokens": 62,
+        "reasoningTokens": 34,
+        "cachedInputTokens": 64,
+        "estimatedCost": 0.00047879999999999993,
+        "reportedCost": 0.000459984,
+        "durationSeconds": 1.4122454060000018
+      }
+    },
+    {
+      "model": "moonshotai/kimi-k3.2-flash",
+      "series": "moonshotai/kimi-k3.2-flash",
+      "imageId": "img_13",
+      "rep": 2,
+      "status": "ok",
+      "reportedIssues": [],
+      "summary": "No visually broken elements are apparent. The partially visible right-edge carousel content and bottom-clipped card are expected scroll behavior, and the rest of the layout, typography, and imagery appear intact.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": false,
+          "matchedReportedIndexes": [],
+          "reasoning": "No issues were reported.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1348,
+        "outputTokens": 98,
+        "reasoningTokens": 53,
+        "cachedInputTokens": 64,
+        "estimatedCost": 0.000522,
+        "reportedCost": 0.000503184,
+        "durationSeconds": 2.276889956000003
+      }
+    },
+    {
+      "model": "moonshotai/kimi-k3.2-flash",
+      "series": "moonshotai/kimi-k3.2-flash",
+      "imageId": "img_13",
+      "rep": 3,
+      "status": "ok",
+      "reportedIssues": [],
+      "summary": "The page appears visually intact. The partially visible carousel items and bottom card are expected viewport or horizontal-scrolling behavior, and no broken layout, missing elements, or rendering defects are evident.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": false,
+          "matchedReportedIndexes": [],
+          "reasoning": "No issues were reported.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1348,
+        "outputTokens": 73,
+        "reasoningTokens": 29,
+        "cachedInputTokens": 64,
+        "estimatedCost": 0.0004919999999999999,
+        "reportedCost": 0.000473184,
+        "durationSeconds": 1.9215159380000004
+      }
+    },
+    {
+      "model": "moonshotai/kimi-k3.2-flash",
+      "series": "moonshotai/kimi-k3.2-flash",
+      "imageId": "img_13",
+      "rep": 4,
+      "status": "ok",
+      "reportedIssues": [],
+      "summary": "No visually broken elements found. The partially visible items at the right and bottom edges are normal scrollable content.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": false,
+          "matchedReportedIndexes": [],
+          "reasoning": "No issues were reported.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1348,
+        "outputTokens": 74,
+        "reasoningTokens": 45,
+        "cachedInputTokens": 1344,
+        "estimatedCost": 0.0004932,
+        "reportedCost": 0.000098064,
+        "durationSeconds": 1.7460788309999988
+      }
+    },
+    {
+      "model": "moonshotai/kimi-k3.2-flash",
+      "series": "moonshotai/kimi-k3.2-flash",
+      "imageId": "img_13",
+      "rep": 5,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "minor",
+          "category": "missing-element",
+          "description": "The circular notification button in the top-right shows only a red notification dot, with no visible notification/bell icon inside it.",
+          "suggestion": "Render the notification icon inside the button with sufficient contrast, keeping the unread badge overlaid on it."
+        }
+      ],
+      "summary": "The page otherwise looks intact; the clipped carousel and category items are expected horizontal scrolling behavior. One minor visual issue is an apparently empty notification button.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "Reported issue describes the top-right notification button showing only a red dot with the icon missing, which is the same element and problem.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1348,
+        "outputTokens": 214,
+        "reasoningTokens": 104,
+        "cachedInputTokens": 1344,
+        "estimatedCost": 0.0006612,
+        "reportedCost": 0.000266064,
+        "durationSeconds": 2.880630600999997
+      }
+    },
+    {
+      "model": "moonshotai/kimi-k3.2-flash",
+      "series": "moonshotai/kimi-k3.2-flash",
+      "imageId": "img_14",
+      "rep": 1,
+      "status": "ok",
+      "reportedIssues": [],
+      "summary": "The page looks visually intact. The partially visible restaurant card and category chip at the right edge, and the card cut off at the bottom, are consistent with scrollable content and the viewport boundary.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": false,
+          "matchedReportedIndexes": [],
+          "reasoning": "No issues were reported.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1348,
+        "outputTokens": 70,
+        "reasoningTokens": 24,
+        "cachedInputTokens": 64,
+        "estimatedCost": 0.0004883999999999999,
+        "reportedCost": 0.000469584,
+        "durationSeconds": 2.121398222
+      }
+    },
+    {
+      "model": "moonshotai/kimi-k3.2-flash",
+      "series": "moonshotai/kimi-k3.2-flash",
+      "imageId": "img_14",
+      "rep": 2,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "major",
+          "category": "layout",
+          "description": "The cards in the 'Fastest near you' row are vertically misaligned: the Smash Bros Burgers image and its title, delivery time badge, and delivery fee all sit lower than those of the neighboring cards.",
+          "suggestion": "Align all carousel cards to a common top edge and use consistent image and text container heights so titles, badges, and metadata line up across the row."
+        }
+      ],
+      "summary": "One clear layout defect: the restaurant cards in the 'Fastest near you' carousel are vertically staggered instead of aligned.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "Reported issue describes the 'Fastest near you' cards being vertically misaligned relative to neighboring cards, matching the expected card height/alignment defect.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1348,
+        "outputTokens": 186,
+        "reasoningTokens": 53,
+        "cachedInputTokens": 1344,
+        "estimatedCost": 0.0006276,
+        "reportedCost": 0.000232464,
+        "durationSeconds": 2.9442586219999978
+      }
+    },
+    {
+      "model": "moonshotai/kimi-k3.2-flash",
+      "series": "moonshotai/kimi-k3.2-flash",
+      "imageId": "img_14",
+      "rep": 3,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "major",
+          "category": "layout",
+          "description": "The middle restaurant card ('Smash Bros Burgers') is vertically offset lower than the adjacent cards, causing its image, time badge, title, and delivery text to be misaligned with the row.",
+          "suggestion": "Give all carousel items a consistent top alignment and fixed image/text container dimensions so cards align on a shared horizontal baseline."
+        }
+      ],
+      "summary": "Found 1 layout issue in the 'Fastest near you' carousel.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "Both describe the Fastest near you carousel cards being misaligned vertically relative to each other, with the middle card out of line with its neighbors.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1348,
+        "outputTokens": 159,
+        "reasoningTokens": 45,
+        "cachedInputTokens": 0,
+        "estimatedCost": 0.0005951999999999999,
+        "reportedCost": 0.0005952,
+        "durationSeconds": 5.07751152
+      }
+    },
+    {
+      "model": "moonshotai/kimi-k3.2-flash",
+      "series": "moonshotai/kimi-k3.2-flash",
+      "imageId": "img_14",
+      "rep": 4,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "major",
+          "category": "layout",
+          "description": "The 'Smash Bros Burgers' card in the 'Fastest near you' carousel is vertically offset from the other cards, with its image, title, and delivery price sitting noticeably lower and disrupting the row alignment.",
+          "suggestion": "Give all cards in the carousel a consistent top alignment, image height, and text layout so titles and delivery details align horizontally."
+        }
+      ],
+      "summary": "Found 1 layout issue in the 'Fastest near you' section.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "The reported issue describes the Fastest near you carousel with one card vertically offset from the others, breaking row alignment, which matches the misaligned card heights defect.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1348,
+        "outputTokens": 201,
+        "reasoningTokens": 81,
+        "cachedInputTokens": 0,
+        "estimatedCost": 0.0006456,
+        "reportedCost": 0.0006456,
+        "durationSeconds": 5.386535775000004
+      }
+    },
+    {
+      "model": "moonshotai/kimi-k3.2-flash",
+      "series": "moonshotai/kimi-k3.2-flash",
+      "imageId": "img_14",
+      "rep": 5,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "major",
+          "category": "layout",
+          "description": "The cards in 'Fastest near you' are misaligned: their images have inconsistent heights and start at different vertical positions, making the titles and delivery prices unevenly staggered.",
+          "suggestion": "Use a consistent card container height and fixed image aspect ratio, with aligned image, title, and metadata baselines across all carousel items."
+        }
+      ],
+      "summary": "Found 1 layout issue in the restaurant carousel.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "Reported issue describes the 'Fastest near you' cards being misaligned with inconsistent heights and staggered vertical positions, matching the expected card height misalignment.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1348,
+        "outputTokens": 150,
+        "reasoningTokens": 41,
+        "cachedInputTokens": 0,
+        "estimatedCost": 0.0005843999999999999,
+        "reportedCost": 0.0005844,
+        "durationSeconds": 3.766338336000001
+      }
+    },
+    {
+      "model": "moonshotai/kimi-k3.2-flash",
+      "series": "moonshotai/kimi-k3.2-flash",
+      "imageId": "img_15",
+      "rep": 1,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "major",
+          "category": "layout",
+          "description": "The bottom navigation bar's center area has an overlapping, stretched black horizontal line and distorted search/orders icons, making it look broken.",
+          "suggestion": "Fix the bottom navigation item layout and icon sizing so each icon renders cleanly and aligns consistently within the tab bar."
+        }
+      ],
+      "summary": "Found 1 major layout issue in the bottom navigation bar.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "Reported issue 0 describes the same bottom nav bar with an overlapping black horizontal line over the icons, though it does not mention the labels being cut off below the screen edge.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1348,
+        "outputTokens": 113,
+        "reasoningTokens": 16,
+        "cachedInputTokens": 0,
+        "estimatedCost": 0.0005399999999999999,
+        "reportedCost": 0.00054,
+        "durationSeconds": 4.339474814999997
+      }
+    },
+    {
+      "model": "moonshotai/kimi-k3.2-flash",
+      "series": "moonshotai/kimi-k3.2-flash",
+      "imageId": "img_15",
+      "rep": 2,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "major",
+          "category": "layout",
+          "description": "A thick black horizontal bar stretches across the bottom navigation bar and overlaps the central search/bookmark icons, making that area appear corrupted and hard to use.",
+          "suggestion": "Fix the bottom navigation container and icon layout so no oversized or misplaced element overlaps the navigation items; ensure icons and labels are cleanly aligned and unobstructed."
+        }
+      ],
+      "summary": "Found one visual defect in the bottom navigation bar, where a large black bar overlaps the navigation icons and labels.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "Reported issue 0 describes the same black horizontal bar overlapping the bottom navigation icons, though it does not mention the cut-off labels.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1348,
+        "outputTokens": 148,
+        "reasoningTokens": 30,
+        "cachedInputTokens": 0,
+        "estimatedCost": 0.0005819999999999999,
+        "reportedCost": 0.000582,
+        "durationSeconds": 4.071875647999997
+      }
+    },
+    {
+      "model": "moonshotai/kimi-k3.2-flash",
+      "series": "moonshotai/kimi-k3.2-flash",
+      "imageId": "img_15",
+      "rep": 3,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "major",
+          "category": "layout",
+          "description": "The bottom navigation bar is visually broken: a thick dark horizontal bar (appearing to be the device home indicator) overlaps and cuts across the search and bookmarks icons, making them look merged and distorted.",
+          "suggestion": "Add proper bottom safe-area padding/inset so the home indicator sits below the navigation icons without overlapping them, and verify the navigation item spacing and icon alignment."
+        }
+      ],
+      "summary": "One visual layout issue found in the bottom navigation area; the horizontally clipped carousel items and bottom-cut content are expected and were not treated as defects.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "Reported issue 0 describes the same bottom nav bar being overlaid by a black horizontal bar, though it does not mention the labels being cut off.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1348,
+        "outputTokens": 189,
+        "reasoningTokens": 54,
+        "cachedInputTokens": 64,
+        "estimatedCost": 0.0006312,
+        "reportedCost": 0.000612384,
+        "durationSeconds": 2.094136185000003
+      }
+    },
+    {
+      "model": "moonshotai/kimi-k3.2-flash",
+      "series": "moonshotai/kimi-k3.2-flash",
+      "imageId": "img_15",
+      "rep": 4,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "major",
+          "category": "layout",
+          "description": "The bottom navigation bar's search and receipt icons overlap the thick black home-indicator bar, making the controls look garbled and difficult to distinguish.",
+          "suggestion": "Reposition the bottom navigation bar with proper spacing above the home indicator and add sufficient bottom safe-area padding so icons never intersect it."
+        }
+      ],
+      "summary": "Found 1 major layout issue in the bottom navigation area; the rest of the page appears visually intact.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "Reported issue describes the bottom nav icons overlapping the thick black home-indicator bar, matching the expected black-bar overlap, though it doesn't mention the cut-off labels.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1348,
+        "outputTokens": 138,
+        "reasoningTokens": 40,
+        "cachedInputTokens": 64,
+        "estimatedCost": 0.00057,
+        "reportedCost": 0.000551184,
+        "durationSeconds": 1.796879719999997
+      }
+    },
+    {
+      "model": "moonshotai/kimi-k3.2-flash",
+      "series": "moonshotai/kimi-k3.2-flash",
+      "imageId": "img_15",
+      "rep": 5,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "major",
+          "category": "layout",
+          "description": "The bottom navigation bar appears visually broken: a thick dark horizontal bar overlaps the navigation icons and labels, obscuring the center items and making the controls look corrupted.",
+          "suggestion": "Fix the bottom navigation bar's rendering and layering so icons and labels are displayed cleanly without overlap; reserve separate space for any system gesture indicator."
+        }
+      ],
+      "summary": "Found one visual issue: overlapping elements in the bottom navigation bar make it appear broken.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "Reported issue describes the same bottom navigation bar with a dark horizontal bar overlapping the icons and labels, though it does not explicitly mention the labels being cut off at the screen edge.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1348,
+        "outputTokens": 183,
+        "reasoningTokens": 71,
+        "cachedInputTokens": 64,
+        "estimatedCost": 0.000624,
+        "reportedCost": 0.000605184,
+        "durationSeconds": 2.684409706999999
+      }
+    },
+    {
+      "model": "moonshotai/kimi-k3.2-flash",
+      "series": "moonshotai/kimi-k3.2-flash",
+      "imageId": "img_16",
+      "rep": 1,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "major",
+          "category": "content",
+          "description": "The 'Pizza' category chip is selected, yet the visible results are a poké restaurant, a burger restaurant, and a ramen bar, with only an unlabelled pizza card partly visible lower down. This makes the filter appear broken or ineffective.",
+          "suggestion": "Filter and re-query the restaurant listings when 'Pizza' is selected so the visible results match pizza restaurants, or remove the selected state from the chip if no filtering is applied."
+        }
+      ],
+      "summary": "The Pizza filter is shown as selected, but the restaurant results below do not match that category, indicating a filtering/content inconsistency.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "The reported issue describes the Pizza category being selected while the feed shows poké, burger, and ramen results, matching the unfiltered feed defect.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1348,
+        "outputTokens": 218,
+        "reasoningTokens": 69,
+        "cachedInputTokens": 0,
+        "estimatedCost": 0.0006659999999999999,
+        "reportedCost": 0.000666,
+        "durationSeconds": 5.391699328999995
+      }
+    },
+    {
+      "model": "moonshotai/kimi-k3.2-flash",
+      "series": "moonshotai/kimi-k3.2-flash",
+      "imageId": "img_16",
+      "rep": 2,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "major",
+          "category": "functionality",
+          "description": "The 'Pizza' filter chip is highlighted as selected, yet 'Fastest near you' displays Green Bowl Poké, Smash Bros Burgers, and Trattoria Piccola, and 'Popular right now' highlights Tokumaru Ramen Bar (Ramen). The results appear unfiltered or mismatched with the selected category.",
+          "suggestion": "Apply the Pizza filter to all restaurant sections and only show pizza restaurants, or change the selected chip to 'All' to match the displayed results."
+        }
+      ],
+      "summary": "The Pizza category is selected, but the restaurant results shown do not match it.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "Reported issue describes the selected Pizza chip with feed sections still showing non-pizza restaurants, matching the unfiltered feed defect.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1348,
+        "outputTokens": 224,
+        "reasoningTokens": 52,
+        "cachedInputTokens": 0,
+        "estimatedCost": 0.0006731999999999999,
+        "reportedCost": 0.0006732,
+        "durationSeconds": 4.771270124000003
+      }
+    },
+    {
+      "model": "moonshotai/kimi-k3.2-flash",
+      "series": "moonshotai/kimi-k3.2-flash",
+      "imageId": "img_16",
+      "rep": 3,
+      "status": "ok",
+      "reportedIssues": [],
+      "summary": "The page appears visually consistent, with no broken layout or missing elements. The partially visible carousel item and bottom card are expected off-screen content.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": false,
+          "matchedReportedIndexes": [],
+          "reasoning": "No issues were reported.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1348,
+        "outputTokens": 72,
+        "reasoningTokens": 37,
+        "cachedInputTokens": 64,
+        "estimatedCost": 0.0004908,
+        "reportedCost": 0.000471984,
+        "durationSeconds": 2.0061010190000017
+      }
+    },
+    {
+      "model": "moonshotai/kimi-k3.2-flash",
+      "series": "moonshotai/kimi-k3.2-flash",
+      "imageId": "img_16",
+      "rep": 4,
+      "status": "ok",
+      "reportedIssues": [],
+      "summary": "No visually broken elements are apparent. Partially visible carousel items and bottom content are expected and excluded per the request.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": false,
+          "matchedReportedIndexes": [],
+          "reasoning": "No issues were reported.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1348,
+        "outputTokens": 80,
+        "reasoningTokens": 50,
+        "cachedInputTokens": 64,
+        "estimatedCost": 0.0005004,
+        "reportedCost": 0.000481584,
+        "durationSeconds": 2.135743724
+      }
+    },
+    {
+      "model": "moonshotai/kimi-k3.2-flash",
+      "series": "moonshotai/kimi-k3.2-flash",
+      "imageId": "img_16",
+      "rep": 5,
+      "status": "ok",
+      "reportedIssues": [],
+      "summary": "The page layout appears visually intact; the partially visible items at the right edge and bottom are expected scrollable content, and no clear visual defects are present.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": false,
+          "matchedReportedIndexes": [],
+          "reasoning": "No issues were reported.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1348,
+        "outputTokens": 83,
+        "reasoningTokens": 30,
+        "cachedInputTokens": 0,
+        "estimatedCost": 0.000504,
+        "reportedCost": 0.000504,
+        "durationSeconds": 4.488223238999999
+      }
+    },
+    {
+      "model": "moonshotai/kimi-k3.2-flash",
+      "series": "moonshotai/kimi-k3.2-flash",
+      "imageId": "img_17",
+      "rep": 1,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "major",
+          "category": "functionality",
+          "description": "The page shows the restaurant discovery/home feed, but the Profile tab is highlighted as the active destination in the bottom navigation.",
+          "suggestion": "Highlight the Home tab when the home feed is displayed, or navigate to the Profile screen if Profile is intended to be active."
+        }
+      ],
+      "summary": "Found 1 issue: the bottom navigation selection does not match the displayed home/feed screen.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "Reported issue describes the Profile tab being highlighted in the bottom navigation while the home feed is displayed, matching the expected defect.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1348,
+        "outputTokens": 151,
+        "reasoningTokens": 46,
+        "cachedInputTokens": 0,
+        "estimatedCost": 0.0005855999999999999,
+        "reportedCost": 0.0005856,
+        "durationSeconds": 4.859886242000001
+      }
+    },
+    {
+      "model": "moonshotai/kimi-k3.2-flash",
+      "series": "moonshotai/kimi-k3.2-flash",
+      "imageId": "img_17",
+      "rep": 2,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "major",
+          "category": "layout",
+          "description": "The bottom navigation shows 'Profile' as the selected tab, but the content is the home/discovery screen rather than a profile page.",
+          "suggestion": "Set 'Home' as the active tab on this screen, or navigate to the Profile screen when Profile is selected."
+        }
+      ],
+      "summary": "The main visible inconsistency is that the Profile tab is highlighted as active while the page displays the food delivery home screen.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "Reported issue describes the same bottom nav 'Profile' tab being selected while the home screen content is shown.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1348,
+        "outputTokens": 140,
+        "reasoningTokens": 30,
+        "cachedInputTokens": 0,
+        "estimatedCost": 0.0005723999999999999,
+        "reportedCost": 0.0005724,
+        "durationSeconds": 4.5528319190000035
+      }
+    },
+    {
+      "model": "moonshotai/kimi-k3.2-flash",
+      "series": "moonshotai/kimi-k3.2-flash",
+      "imageId": "img_17",
+      "rep": 3,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "major",
+          "category": "functionality",
+          "description": "The Profile tab is highlighted as active in the bottom navigation, but the screen shows the Home feed with restaurant recommendations.",
+          "suggestion": "Highlight the Home tab when displaying the home feed, or navigate to the Profile screen if Profile is intended to be active."
+        }
+      ],
+      "summary": "Found 1 issue: the bottom navigation selected state does not match the displayed home content.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "Reported issue describes the Profile tab being highlighted in the bottom navigation while the Home feed is displayed, the same defect.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1348,
+        "outputTokens": 149,
+        "reasoningTokens": 47,
+        "cachedInputTokens": 0,
+        "estimatedCost": 0.0005832,
+        "reportedCost": 0.0005832,
+        "durationSeconds": 4.162013577000005
+      }
+    },
+    {
+      "model": "moonshotai/kimi-k3.2-flash",
+      "series": "moonshotai/kimi-k3.2-flash",
+      "imageId": "img_17",
+      "rep": 4,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "minor",
+          "category": "styling",
+          "description": "The Profile tab is highlighted as the active destination even though the page displays the Home feed, making the navigation state misleading.",
+          "suggestion": "Highlight the Home tab for this screen and reserve the Profile highlight for the Profile page."
+        }
+      ],
+      "summary": "Found one minor navigation-state inconsistency; the partially visible carousel item and bottom card are expected and not defects.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "Reported issue describes the Profile tab being highlighted as active while the Home feed is displayed, the same defect as expected.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1348,
+        "outputTokens": 168,
+        "reasoningTokens": 81,
+        "cachedInputTokens": 64,
+        "estimatedCost": 0.000606,
+        "reportedCost": 0.000587184,
+        "durationSeconds": 2.204764790000001
+      }
+    },
+    {
+      "model": "moonshotai/kimi-k3.2-flash",
+      "series": "moonshotai/kimi-k3.2-flash",
+      "imageId": "img_17",
+      "rep": 5,
+      "status": "ok",
+      "reportedIssues": [
+        {
+          "priority": "minor",
+          "category": "layout",
+          "description": "The bottom navigation highlights Profile as the active destination even though the screen displays restaurant discovery content (categories, promotions, and restaurant listings), which is typically the Home screen.",
+          "suggestion": "Highlight Home as the selected tab on the restaurant discovery screen, or navigate to the Profile screen when Profile is selected."
+        }
+      ],
+      "summary": "The restaurant discovery content generally renders cleanly. One navigation-state inconsistency is visible: Profile is highlighted while the displayed content appears to be the Home page.",
+      "expected": [
+        {
+          "expectedIndex": 0,
+          "found": true,
+          "matchedReportedIndexes": [
+            0
+          ],
+          "reasoning": "Reported issue states Profile is highlighted as active in the bottom nav while the home-like restaurant discovery screen is shown, matching the expected defect.",
+          "overridden": false
+        }
+      ],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1348,
+        "outputTokens": 192,
+        "reasoningTokens": 83,
+        "cachedInputTokens": 64,
+        "estimatedCost": 0.0006347999999999999,
+        "reportedCost": 0.000615984,
+        "durationSeconds": 2.366956297000004
+      }
+    },
+    {
+      "model": "moonshotai/kimi-k3.2-flash",
+      "series": "moonshotai/kimi-k3.2-flash",
+      "imageId": "img_18",
+      "rep": 1,
+      "status": "ok",
+      "reportedIssues": [],
+      "summary": "No visual defects found. Partially visible carousel items at the right edge and the card cut off by the bottom of the viewport are expected scroll behavior.",
+      "expected": [],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1348,
+        "outputTokens": 53,
+        "reasoningTokens": 16,
+        "cachedInputTokens": 64,
+        "estimatedCost": 0.000468,
+        "reportedCost": 0.000449184,
+        "durationSeconds": 2.78198688
+      }
+    },
+    {
+      "model": "moonshotai/kimi-k3.2-flash",
+      "series": "moonshotai/kimi-k3.2-flash",
+      "imageId": "img_18",
+      "rep": 2,
+      "status": "ok",
+      "reportedIssues": [],
+      "summary": "The page appears visually intact; visible horizontal and vertical clipping are expected for scrollable content.",
+      "expected": [],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1348,
+        "outputTokens": 53,
+        "reasoningTokens": 28,
+        "cachedInputTokens": 64,
+        "estimatedCost": 0.000468,
+        "reportedCost": 0.000449184,
+        "durationSeconds": 1.2834781110000002
+      }
+    },
+    {
+      "model": "moonshotai/kimi-k3.2-flash",
+      "series": "moonshotai/kimi-k3.2-flash",
+      "imageId": "img_18",
+      "rep": 3,
+      "status": "ok",
+      "reportedIssues": [],
+      "summary": "No visual defects found. The page layout, typography, spacing, and imagery appear consistent; partially visible items at the carousel and viewport edges are expected scroll behavior.",
+      "expected": [],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1348,
+        "outputTokens": 83,
+        "reasoningTokens": 29,
+        "cachedInputTokens": 0,
+        "estimatedCost": 0.000504,
+        "reportedCost": 0.000504,
+        "durationSeconds": 3.6275060789999998
+      }
+    },
+    {
+      "model": "moonshotai/kimi-k3.2-flash",
+      "series": "moonshotai/kimi-k3.2-flash",
+      "imageId": "img_18",
+      "rep": 4,
+      "status": "ok",
+      "reportedIssues": [],
+      "summary": "No visually broken elements found; partially visible carousel items and bottom content match normal scrolling behavior.",
+      "expected": [],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1348,
+        "outputTokens": 60,
+        "reasoningTokens": 35,
+        "cachedInputTokens": 64,
+        "estimatedCost": 0.0004764,
+        "reportedCost": 0.000457584,
+        "durationSeconds": 1.5946488079999999
+      }
+    },
+    {
+      "model": "moonshotai/kimi-k3.2-flash",
+      "series": "moonshotai/kimi-k3.2-flash",
+      "imageId": "img_18",
+      "rep": 5,
+      "status": "ok",
+      "reportedIssues": [],
+      "summary": "No visually broken elements found. Partial items at the right edge of the category and restaurant carousels and the card cut off at the bottom are consistent with normal scrolling behavior.",
+      "expected": [],
+      "extraReportedIndexes": [],
+      "overridden": false,
+      "usage": {
+        "inputTokens": 1348,
+        "outputTokens": 92,
+        "reasoningTokens": 35,
+        "cachedInputTokens": 0,
+        "estimatedCost": 0.0005147999999999999,
+        "reportedCost": 0.0005148,
+        "durationSeconds": 4.3776062940000005
       }
     },
     {
