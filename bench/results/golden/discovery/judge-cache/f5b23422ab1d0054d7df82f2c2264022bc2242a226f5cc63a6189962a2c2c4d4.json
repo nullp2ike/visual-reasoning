@@ -1,0 +1,28 @@
+{
+  "judgeModel": "claude-haiku-5-5",
+  "judgePromptVersion": "v1",
+  "expectedIssues": [
+    "The \"Tokumaru Ramen Bar\" heading is cut off mid-word, rendering as \"Tokumaru Ramei\" with no ellipsis"
+  ],
+  "reportedIssues": [
+    "Restaurant name under 'Popular right now' is truncated to 'Tokumaru Ramer', missing the final 'n' of 'Ramen', with no ellipsis despite apparent horizontal space before the rating on the same line. This suggests an incorrect fixed-width/layout clipping bug.",
+    "Secondary small text is low-contrast light grey on white, including delivery fees, restaurant metadata, the search placeholder, and inactive bottom-navigation labels. This is likely below WCAG AA contrast for small text and difficult to read for low-vision users.",
+    "Favourite heart buttons on the 'Popular right now' cards are inconsistent: the pizza card heart sits on a dark circular background, while the ramen card heart is a bare white outline on a busy dark photo. Both are icon-only with no visible label, making the affordance and touch target unclear."
+  ],
+  "verdict": {
+    "expected": [
+      {
+        "expectedIndex": 0,
+        "found": true,
+        "matchedReportedIndexes": [
+          0
+        ],
+        "reasoning": "Reported issue 0 describes the same restaurant name under 'Popular right now' being clipped mid-word ('Ramer' instead of 'Ramen') with no ellipsis, matching the expected truncation defect."
+      }
+    ],
+    "extraReportedIndexes": [
+      1,
+      2
+    ]
+  }
+}

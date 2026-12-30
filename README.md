@@ -691,7 +691,9 @@ All listed models support image/vision input. Pass any model ID to the `model` c
 
 | Model         | Model ID        | Input $/MTok | Output $/MTok | Notes                                |
 | ------------- | --------------- | ------------ | ------------- | ------------------------------------ |
-| GPT-6 Astra   | `gpt-6-astra`   | $10          | $50           | Most capable; restricted access¹     |
+| GPT-6.3 Astra | `gpt-6.3-astra` | $8           | $40           | Newest OpenAI flagship²              |
+| GPT-6.2 Sol   | `gpt-6.2-sol`   | $2           | $10           | Successor to GPT-6.1 Sol²            |
+| GPT-6 Astra   | `gpt-6-astra`   | $10          | $50           | Earlier flagship; restricted access¹ |
 | GPT-6.1 Sol   | `gpt-6.1-sol`   | $2           | $10           | Prior default — near-Astra quality²  |
 | GPT-6.1 Terra | `gpt-6.1-terra` | $1           | $5            | **Default** — Sol-level, half price³ |
 | GPT-6 Sol     | `gpt-6-sol`     | $2           | $10           | GPT-6 generation, frontier tier      |
@@ -711,7 +713,7 @@ All listed models support image/vision input. Pass any model ID to the `model` c
 
 Astra uses the same output budget as other OpenAI models: the 4096 default, raised to 16384 automatically at `high`/`xhigh`. It used to get 32768 at every effort because plain `ask()` calls exhausted the default, which looked like heavy reasoning. That was actually the image `ask()` schema bug fixed in this release: the model spent under 50 reasoning tokens, then printed whitespace until the budget ran out. With the fix, `ask()` and `check()` both completed every call at 4096 in live testing, and no call on the `golden` bench produced more than 548 output tokens. It also accepts a fifth reasoning level, `max`, above `xhigh`; this library's `reasoningEffort` stops at `xhigh`, which is passed through unchanged, so `max` is not currently reachable.
 
-² GPT-6.1 Sol accepts `low`, `medium`, `high`, `xhigh` and `max`; `minimal` and `none` return HTTP 400, so use `low` as the floor.
+² GPT-6.3 Astra, GPT-6.2 Sol and GPT-6.1 Sol accept `low`, `medium`, `high`, `xhigh` and `max`; `minimal` and `none` return HTTP 400, so use `low` as the floor.
 
 ³ GPT-6.1 Terra accepts `none`, `low`, `medium`, `high`, `xhigh` and `max`; `minimal` returns HTTP 400, so use `low` as the floor.
 
@@ -749,6 +751,7 @@ Any [OpenRouter](https://openrouter.ai/models) model slug (always `vendor/model`
 | Grok 4.7                 | `x-ai/grok-4.7`                     | $1.60        | $4.80         | Newest xAI flagship                 |
 | Grok 4.6                 | `x-ai/grok-4.6`                     | $2           | $6            | Previous xAI flagship, 500K context |
 | Grok 4.5                 | `x-ai/grok-4.5`                     | $2           | $6            | Prior xAI flagship, 500K context    |
+| Kimi K3.1 Pro            | `moonshotai/kimi-k3.1-pro`          | $2           | $10           | Successor to Kimi K3; many hosts¹¹  |
 | Kimi K3.2 Flash          | `moonshotai/kimi-k3.2-flash`        | $0.30        | $1.20         | First Kimi Flash tier, 1M context⁹  |
 | Kimi K3                  | `moonshotai/kimi-k3`                | $3           | $15           | Moonshot flagship, 1M context       |
 | Kimi K2.7 Code           | `moonshotai/kimi-k2.7-code`         | $0.82        | $3.75         | Agentic/coding tier with vision⁵    |
@@ -756,11 +759,16 @@ Any [OpenRouter](https://openrouter.ai/models) model slug (always `vendor/model`
 | Qwen3.8 Max              | `qwen/qwen3.8-max`                  | $2           | $6            | First Max tier with image input⁴    |
 | Qwen3.7 Plus             | `qwen/qwen3.7-plus`                 | $0.32        | $1.28         | Cost-effective, GUI/screen-reading⁴ |
 | Qwen3.6 Flash            | `qwen/qwen3.6-flash`                | $0.19        | $1.13         | Prior default — cheap flash vision  |
+| GLM 5.4                  | `z-ai/glm-5.4`                      | $1.40        | $4.40         | Z.ai flagship with vision¹⁰         |
 | GLM 5.3 Flash            | `z-ai/glm-5.3-flash`                | $0.15        | $0.50         | Z.ai flash tier, 1.3M context²      |
 | MiMo V2.6 Pro            | `xiaomi/mimo-v2.6-pro`              | $0.435       | $0.87         | Xiaomi flagship, 1M context³        |
 | Nemotron 3.5 Super VL    | `nvidia/nemotron-3.5-super-vl`      | $0.15        | $0.50         | NVIDIA open MoE, GUI-trained⁸       |
 | DeepSeek V4.1 Flash 1214 | `deepseek/deepseek-v4.1-flash-1214` | $0.15        | $0.60         | December update of V4.1 Flash⁷      |
 | DeepSeek V4.1 Flash 1017 | `deepseek/deepseek-v4.1-flash-1017` | $0.15        | $0.60         | First DeepSeek with vision⁷         |
+| MiniMax M4               | `minimax/minimax-m4`                | $0.80        | $3.10         | MiniMax flagship¹⁰                  |
+| Mistral 5 Flash          | `mistralai/mistral-5-flash`         | $0.084       | $0.24         | Mistral multimodal flash tier       |
+| Hy4.1 Flash              | `tencent/hy4.1-flash`               | $0.035       | $0.14         | Tencent open MoE; slow¹⁰            |
+| Muse Ember 1.1           | `meta/muse-ember-1.1`               | $0.07        | $0.35         | Meta lightweight tier¹⁰             |
 | MiniMax M3.1 Flash       | `minimax/minimax-m3.1-flash`        | $0.15        | $0.60         | MiniMax multimodal flash tier       |
 
 ¹ Muse Spark 1.3 is age-gated by OpenRouter: calls return HTTP 403 (`VisualAIAuthError`) until the account completes the 18+ confirmation at [openrouter.ai/settings/preferences](https://openrouter.ai/settings/preferences). It also reasons by default — expect several hundred reasoning tokens per call even with no `reasoningEffort` set.
@@ -780,6 +788,10 @@ Any [OpenRouter](https://openrouter.ai/models) model slug (always `vendor/model`
 ⁸ Nemotron 3.5 Super VL also reasons long on open-ended prompts (up to about 7,900 reasoning tokens on the discovery bench, often ending with no issues reported), so it gets the same automatic 32768-token budget.
 
 ⁹ Kimi K3.2 Flash always reasons, and with no `reasoningEffort` set it runs at its own `max` effort. In live testing, `ask()` calls then used a median of about 700 output tokens (up to 3,180) and took 6–7s, against about 130 tokens and under 3s at `medium`. Set `reasoningEffort` explicitly to keep it fast and cheap. No call truncated at the 4096-token default either way.
+
+¹⁰ Muse Ember 1.1, Hy4.1 Flash, MiniMax M4 and GLM 5.4 also run at their own top effort when `reasoningEffort` is not set. At the 4096-token default that truncated 9, 9, 2 and 1 of 18 live `ask()` calls, so **they get a 32768-token output budget automatically** at every reasoning effort. With it every call completed except one on Hy4.1 Flash. Setting `reasoningEffort` explicitly makes them much faster, except Hy4.1 Flash: it only has one reasoning level, and took a median of 45s per call on the discovery bench.
+
+¹¹ The Kimi K3.1 Pro rate is Moonshot's own. OpenRouter serves the model from dozens of hosts at $0.30–$5 input and $5–$25 output, with different quantizations, so actual cost and quality vary with routing.
 
 Meta also publishes `meta/muse-spark-1.3-contributor`, the same model at $0.10 / $0.20 per MTok — about 12x cheaper — because Meta uses everything submitted through it for product improvement. It has **no named constant** (`Model.OpenRouter` does not expose it) and never appears by default anywhere in this library, so using it takes a deliberate, explicit choice: pass the slug directly as a plain string, `visualAI({ model: "meta/muse-spark-1.3-contributor" })`. Any OpenRouter slug works this way — see the note above the table — and cost tracking works correctly once you opt in. OpenRouter itself blocks it with HTTP 404 (`paid-model-training-violation-by-account`) until the account's privacy settings allow training endpoints, at [openrouter.ai/settings/privacy](https://openrouter.ai/settings/privacy). Only use it if sending your screenshots to Meta for training is a trade you've deliberately made.
 
@@ -817,8 +829,8 @@ is noise someone has to triage. The prompt names two out-of-scope non-defects
 (edge-clipped carousel items, content cut off by the viewport bottom) so models
 are not penalised for reporting framing as breakage.
 
-Current coverage, at `medium` effort with 5 repeats per cell: 55 models over
-4,950 graded runs, judged by `claude-haiku-5-5`. Six other judges have graded
+Current coverage, at `medium` effort with 5 repeats per cell: 63 models over
+5,670 graded runs, judged by `claude-haiku-5-5`. Six other judges have graded
 most of the same runs, so you can see where the grading itself is contested; a
 newly added model is scored by the default judge only.
 
@@ -831,6 +843,8 @@ A few results worth knowing before you choose a default:
 | `gemini-4-helium`                         | 100%             | 0.06         | $0.010     |
 | `claude-sonnet-5-6`                       | 100%             | 0.44         | $0.0095    |
 | `claude-opus-5-5`                         | 100%             | 0.53         | $0.023     |
+| `gpt-6.2-sol`                             | 100%             | 0.93         | $0.0062    |
+| `meta/muse-ember-1.1`                     | 99%              | 2.58         | $0.0008    |
 | `claude-sonnet-5-5` _(Anthropic default)_ | 94%              | 2.81         | $0.011     |
 | `gemini-4-argon`                          | 94%              | 0.00         | $0.0058    |
 | `gpt-6.1-terra` _(OpenAI default)_        | 93%              | 0.46         | $0.0034    |
@@ -848,6 +862,10 @@ issue every 18 runs. The two newest Claude models split the same way:
 `claude-sonnet-5-6` finds every defect but reports a non-defect on the clean
 control screenshot every time, while `claude-opus-5-6` invents almost nothing
 but missed the Pizza filter showing every cuisine in all five runs.
+`gpt-6.2-sol` is the cheapest model with perfect recall, but it also reports a
+non-defect on the clean control every time. `meta/muse-ember-1.1` comes within
+one miss of perfect at an eighth of that cost, with about as much noise as
+`claude-sonnet-5-5`.
 
 ### Assertion accuracy
 

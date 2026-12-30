@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "model": "meta/muse-ember-1.1",
+  "provider": "openrouter",
+  "imageId": "img_15",
+  "rep": 5,
+  "promptHash": "eb5cd65bcbb75ec155d3cf4ddaa2190b4e967d27e85b3d948f8bc90812282571",
+  "reasoningEffort": "medium",
+  "imageFidelity": "auto",
+  "maxTokens": 8192,
+  "timestamp": "2026-12-30T07:33:46.539Z",
+  "status": "ok",
+  "result": {
+    "summary": "The page header, search, promo banner, category chips, and restaurant cards render correctly, but the bottom navigation bar is visually broken by a thick black horizontal bar overlapping its center icons. There are also minor consistency and contrast issues in the bottom navigation and favorite buttons.",
+    "issues": [
+      {
+        "priority": "major",
+        "category": "layout",
+        "description": "A thick black horizontal line/bar cuts across the bottom navigation bar, obscuring the Search and Saved/Bookmarks icons underneath it and overlapping the gesture area. The center navigation items are barely visible and appear broken or unusable.",
+        "suggestion": "Remove or correctly position the black bar/home-indicator overlay so it does not sit on top of the tab bar icons. Give the bottom navigation a solid background, adequate height and padding, and ensure all icons are fully visible and tappable."
+      },
+      {
+        "priority": "minor",
+        "category": "accessibility",
+        "description": "Inactive bottom navigation icons, especially Profile on the right and the obscured center icons, are very light grey thin outlines with low contrast against the white background, making them hard to see and distinguish.",
+        "suggestion": "Increase contrast and stroke weight for inactive tab icons, and consider adding text labels under icons to improve recognition and touch usability."
+      },
+      {
+        "priority": "minor",
+        "category": "styling",
+        "description": "Favorite heart buttons are inconsistent: the pizza card heart sits on a dark circular background, while the Tokumaru Ramen Bar heart is a white outline directly over a busy photo with no backing, reducing visibility.",
+        "suggestion": "Apply the same semi-transparent dark circular background to all favorite/heart buttons over images for consistent contrast and recognizability."
+      }
+    ]
+  },
+  "usage": {
+    "inputTokens": 1821,
+    "outputTokens": 1308,
+    "reasoningTokens": 913,
+    "cachedInputTokens": 1756,
+    "estimatedCost": 0.0005852699999999999,
+    "reportedCost": 0.000465862,
+    "durationSeconds": 6.0508266370000205
+  }
+}

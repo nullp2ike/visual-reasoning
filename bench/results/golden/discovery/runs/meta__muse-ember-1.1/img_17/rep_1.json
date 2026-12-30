@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "model": "meta/muse-ember-1.1",
+  "provider": "openrouter",
+  "imageId": "img_17",
+  "rep": 1,
+  "promptHash": "eb5cd65bcbb75ec155d3cf4ddaa2190b4e967d27e85b3d948f8bc90812282571",
+  "reasoningEffort": "medium",
+  "imageFidelity": "auto",
+  "maxTokens": 8192,
+  "timestamp": "2026-12-30T07:33:49.967Z",
+  "status": "ok",
+  "result": {
+    "summary": "The page is generally structured correctly, excluding the intentionally scrollable carousel and below-the-fold card. The main visual defects are a mismatched active bottom-navigation state, inconsistently cropped/off-center restaurant images, low-contrast secondary text, and low-visibility favorite buttons.",
+    "issues": [
+      {
+        "priority": "major",
+        "category": "layout",
+        "description": "Bottom navigation shows Profile as the active tab (green icon and label) while the Home feed is displayed and Home is grey/inactive, indicating a mismatched selected state.",
+        "suggestion": "Set Home as the active bottom-navigation item on this screen and only highlight Profile when the Profile screen is shown."
+      },
+      {
+        "priority": "major",
+        "category": "layout",
+        "description": "Food images in the 'Fastest near you' row are badly cropped and off-center: the Green Bowl Poké bowl is pushed to the right edge and clipped with a large empty area on the left, and the burger card has excessive empty dark space with the burger layers appearing horizontally offset. The dishes do not fill their cards consistently.",
+        "suggestion": "Fix object-position/crop for each card image so the dish is centered, fully visible, and fills the image area consistently across cards."
+      },
+      {
+        "priority": "minor",
+        "category": "accessibility",
+        "description": "Secondary text is low contrast light grey on white/light-grey backgrounds, including delivery fees under Fastest cards, the '25-35 min · €0 delivery · Ramen' meta line, inactive category chips, inactive bottom-nav labels, and the search placeholder. This is difficult to read, especially for low-vision users.",
+        "suggestion": "Darken secondary text to meet at least WCAG AA 4.5:1 contrast against its background and avoid relying on light grey for essential pricing, timing, and placeholder text."
+      },
+      {
+        "priority": "minor",
+        "category": "accessibility",
+        "description": "Favorite heart controls on the Popular cards are small icon-only buttons in a translucent dark circle over busy food photography, with no text label, making them hard to see and potentially hard to tap accurately.",
+        "suggestion": "Increase the touch target to at least 44px, use a solid high-contrast background and icon, and provide an accessible label such as 'Save to favorites'."
+      }
+    ]
+  },
+  "usage": {
+    "inputTokens": 1819,
+    "outputTokens": 3332,
+    "reasoningTokens": 2880,
+    "cachedInputTokens": 0,
+    "estimatedCost": 0.00129353,
+    "reportedCost": 0.00129353,
+    "durationSeconds": 11.326671045000024
+  }
+}

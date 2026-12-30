@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "model": "meta/muse-ember-1.1",
+  "provider": "openrouter",
+  "imageId": "img_15",
+  "rep": 1,
+  "promptHash": "eb5cd65bcbb75ec155d3cf4ddaa2190b4e967d27e85b3d948f8bc90812282571",
+  "reasoningEffort": "medium",
+  "imageFidelity": "auto",
+  "maxTokens": 8192,
+  "timestamp": "2026-12-30T07:33:44.953Z",
+  "status": "ok",
+  "result": {
+    "summary": "The page is generally legible, but the bottom navigation is visually broken by an overlapping black bar and faint icons. Minor inconsistencies in card image framing, favorite-button styling, low-contrast secondary text, and duplicated delivery information also need correction.",
+    "issues": [
+      {
+        "priority": "major",
+        "category": "layout",
+        "description": "The bottom navigation bar is obscured by a thick black horizontal bar crossing through the center icons. The search and bookmark icons are partially hidden behind it and appear broken/unreadable, suggesting the OS home indicator or a rendering artifact is overlapping the app UI.",
+        "suggestion": "Move the bottom navigation above the system safe-area/home indicator, remove the overlapping black bar, and re-test on the target device so all navigation icons are fully visible and tappable."
+      },
+      {
+        "priority": "major",
+        "category": "accessibility",
+        "description": "Inactive bottom navigation icons, especially the profile icon at the bottom-right, are rendered in very light grey with thin strokes on white and are barely visible. Secondary metadata such as delivery fees and '25-35 min · €0 delivery · Ramen' is also small, light grey, low-contrast text.",
+        "suggestion": "Darken inactive icon and secondary text colors to meet WCAG contrast ratios, increase stroke weight/icon size, and ensure selected vs unselected states do not rely on faint color alone."
+      },
+      {
+        "priority": "minor",
+        "category": "styling",
+        "description": "Favorite heart buttons on the 'Popular right now' cards are styled inconsistently: the Tokumaru Ramen Bar heart is a white outline directly on the photo with no backing, while the pizza card below has the same heart inside a dark circular background.",
+        "suggestion": "Apply a consistent circular semi-transparent background, padding, and icon style to all favorite buttons so they are equally visible over any photo."
+      },
+      {
+        "priority": "minor",
+        "category": "layout",
+        "description": "Card imagery in 'Fastest near you' has inconsistent framing: the Green Bowl Poké bowl is small and pushed to the top-right leaving large empty beige space, while the other cards have centered images that fill the frame differently.",
+        "suggestion": "Standardize image crop, scale, and focal point for carousel cards so the dish is centered and fills the image area consistently."
+      },
+      {
+        "priority": "minor",
+        "category": "content",
+        "description": "On the Tokumaru Ramen Bar card, '€0 delivery' is shown twice in close proximity: once in the green badge on the image and again in the metadata line below the restaurant name.",
+        "suggestion": "Remove the duplication by keeping the badge on the image and omitting the repeated delivery fee from the sub-text, or vice versa."
+      }
+    ]
+  },
+  "usage": {
+    "inputTokens": 1819,
+    "outputTokens": 1743,
+    "reasoningTokens": 1207,
+    "cachedInputTokens": 0,
+    "estimatedCost": 0.00073738,
+    "reportedCost": 0.00073738,
+    "durationSeconds": 6.473671858999994
+  }
+}

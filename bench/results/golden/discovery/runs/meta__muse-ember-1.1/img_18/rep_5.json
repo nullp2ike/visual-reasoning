@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "model": "meta/muse-ember-1.1",
+  "provider": "openrouter",
+  "imageId": "img_18",
+  "rep": 5,
+  "promptHash": "eb5cd65bcbb75ec155d3cf4ddaa2190b4e967d27e85b3d948f8bc90812282571",
+  "reasoningEffort": "medium",
+  "imageFidelity": "auto",
+  "maxTokens": 8192,
+  "timestamp": "2026-12-30T07:33:02.331Z",
+  "status": "ok",
+  "result": {
+    "summary": "The page is broadly coherent, but several visual/accessibility issues need attention: low-contrast secondary text, a poorly visible and inconsistent favorite icon, mismatched/unfinished-looking food imagery, and inconsistent restaurant metadata between sections.",
+    "issues": [
+      {
+        "priority": "major",
+        "category": "accessibility",
+        "description": "Secondary text is low-contrast light gray on white/light-gray backgrounds, including delivery fees, restaurant metadata, inactive bottom-navigation labels, and the search placeholder. This makes small text difficult to read, especially in bright conditions.",
+        "suggestion": "Darken secondary text to meet WCAG AA contrast (at least 4.5:1 for normal text), increase its font size slightly, and check the search placeholder against its background."
+      },
+      {
+        "priority": "major",
+        "category": "accessibility",
+        "description": "The favorite heart icon on the Tokumaru Ramen Bar card is a thin white outline placed directly on a dark, busy food photo with no solid background circle. It is hard to see and tap, and its treatment is inconsistent with the heart on the pizza card below, which sits on a dark circular background.",
+        "suggestion": "Give all favorite buttons a consistent high-contrast circular background, sufficient padding/touch target, and a visible pressed/favorited state."
+      },
+      {
+        "priority": "minor",
+        "category": "styling",
+        "description": "Card imagery mixes flat illustrations, blurred photographic backgrounds, and top-down food photos with inconsistent cropping. On the ramen card, the nori appears as a plain solid dark-green rectangle and the bowl/food is cropped awkwardly at the card edges, making it look like a placeholder or broken asset.",
+        "suggestion": "Use a consistent image/art direction and cropping system across cards, and replace or properly render the ramen seaweed asset so it does not look like a flat placeholder block."
+      },
+      {
+        "priority": "minor",
+        "category": "layout",
+        "description": "Restaurant information is inconsistent between sections: cards under 'Fastest near you' show only name and delivery fee, while the 'Popular right now' card shows delivery time, fee, cuisine, and rating. The uneven metadata makes scanning and comparison harder.",
+        "suggestion": "Use a consistent metadata layout for restaurant cards across carousels and lists, including rating, delivery time, delivery fee, and cuisine where available."
+      },
+      {
+        "priority": "minor",
+        "category": "accessibility",
+        "description": "The 'See all' links are small green text links with limited touch area and lower emphasis than the section headings, making them easy to miss or mistap.",
+        "suggestion": "Increase the 'See all' touch target height, ensure green text meets contrast requirements, and add clear spacing so the links are easy to identify and tap."
+      }
+    ]
+  },
+  "usage": {
+    "inputTokens": 1819,
+    "outputTokens": 2028,
+    "reasoningTokens": 1490,
+    "cachedInputTokens": 1758,
+    "estimatedCost": 0.0008371300000000001,
+    "reportedCost": 0.000717586,
+    "durationSeconds": 7.145147167999996
+  }
+}

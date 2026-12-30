@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "model": "meta/muse-ember-1.1",
+  "provider": "openrouter",
+  "imageId": "img_11",
+  "rep": 3,
+  "promptHash": "eb5cd65bcbb75ec155d3cf4ddaa2190b4e967d27e85b3d948f8bc90812282571",
+  "reasoningEffort": "medium",
+  "imageFidelity": "auto",
+  "maxTokens": 8192,
+  "timestamp": "2026-12-30T07:33:37.666Z",
+  "status": "ok",
+  "result": {
+    "summary": "The page layout is generally intact, but a few visual defects stand out: an implausible -100% discount badge, a solid dark-green rectangular artifact obscuring part of the ramen photo, the ramen bowl being awkwardly clipped by its card frame, and low-contrast/inconsistent favorite-button styling.",
+    "issues": [
+      {
+        "priority": "major",
+        "category": "content",
+        "description": "The pizza card badge reads '-100%', which is not a valid or understandable discount. It appears to be an erroneous negative sign or data-formatting bug and could mislead users about pricing.",
+        "suggestion": "Validate discount values before rendering and display a plausible value such as '100% off' only if the promotion is genuinely free, otherwise show the correct percentage."
+      },
+      {
+        "priority": "major",
+        "category": "styling",
+        "description": "A solid dark-green rectangle sits over the upper-right edge of the ramen bowl in the Tokumaru Ramen Bar image, looking like a rendering artifact or censor block rather than food. It obscures part of the dish photo.",
+        "suggestion": "Replace the image asset or fix the overlay/graphic causing the rectangle so the ramen photo renders cleanly without the unrelated block."
+      },
+      {
+        "priority": "minor",
+        "category": "layout",
+        "description": "The ramen bowl in the Tokumaru card is oversized and its bottom rim is cut off flat by the bottom edge of the image card, making the circular bowl look improperly cropped.",
+        "suggestion": "Adjust the image crop/scale (e.g., object-fit/contain or a smaller zoom) so the bowl is fully contained within the card with consistent padding."
+      },
+      {
+        "priority": "minor",
+        "category": "accessibility",
+        "description": "The favorite heart on the Tokumaru card is a thin white outline placed directly on a dark, busy part of the photo with no distinct button background, unlike the pizza card below. It has poor edge contrast and does not clearly read as a tappable button.",
+        "suggestion": "Give all favorite buttons a consistent semi-opaque circular background and sufficient contrast/stroke weight so they are clearly visible and identifiable over any photo."
+      }
+    ]
+  },
+  "usage": {
+    "inputTokens": 1821,
+    "outputTokens": 2838,
+    "reasoningTokens": 2315,
+    "cachedInputTokens": 0,
+    "estimatedCost": 0.0011207699999999999,
+    "reportedCost": 0.00112077,
+    "durationSeconds": 11.639415230999992
+  }
+}

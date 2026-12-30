@@ -1,0 +1,34 @@
+{
+  "judgeModel": "claude-haiku-5-5",
+  "judgePromptVersion": "v1",
+  "expectedIssues": [
+    "Pizza category is selected but the feed still shows all cuisines"
+  ],
+  "reportedIssues": [
+    "The Pizza category chip is shown as selected, but the Fastest near you row prominently shows poke, burgers and pasta, and Popular right now shows ramen. The visible content does not reflect the selected filter, making the filter state misleading.",
+    "Secondary information is rendered in small light-grey text, including delivery fees under Fastest near you cards, the metadata line under Tokumaru Ramen Bar, the search placeholder, and the unselected bottom-navigation labels/icons. This creates low contrast and poor readability.",
+    "Favorite heart controls on the large restaurant cards are icon-only white outlines placed on dark translucent circles over busy food imagery. They have no visible text label, are difficult to distinguish from the background, and their favorited/unfavorited state is unclear.",
+    "Restaurant card information is inconsistent: Fastest near you cards show only a time badge on the image and a delivery fee below, with no rating or cuisine, while the Popular card shows rating and a combined time, fee and cuisine line below the image. Users cannot compare restaurants consistently.",
+    "Card imagery uses inconsistent illustration cropping and backgrounds: the poke bowl is off-center and cropped within its card, other dishes are centered on dark backgrounds, and image treatments vary substantially between adjacent cards. This makes the carousel look unfinished and visually uneven.",
+    "The 'See all' links rely only on small green text to indicate interactivity, with no chevron or larger touch target. This is easy to miss and may be difficult to tap or distinguish for users with color-vision deficiencies."
+  ],
+  "verdict": {
+    "expected": [
+      {
+        "expectedIndex": 0,
+        "found": true,
+        "matchedReportedIndexes": [
+          0
+        ],
+        "reasoning": "Reported issue 0 describes the Pizza chip shown as selected while the feed displays poke, burgers, pasta and ramen, which is the same defect."
+      }
+    ],
+    "extraReportedIndexes": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  }
+}

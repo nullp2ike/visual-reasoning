@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "model": "meta/muse-ember-1.1",
+  "provider": "openrouter",
+  "imageId": "img_07",
+  "rep": 4,
+  "promptHash": "eb5cd65bcbb75ec155d3cf4ddaa2190b4e967d27e85b3d948f8bc90812282571",
+  "reasoningEffort": "medium",
+  "imageFidelity": "auto",
+  "maxTokens": 8192,
+  "timestamp": "2026-12-30T07:33:25.692Z",
+  "status": "ok",
+  "result": {
+    "summary": "The page is generally intact, but the large 'Tokumaru Ramen Bar' card has a stuck loading spinner obscuring its image, and there are minor accessibility/styling inconsistencies with icon-only controls and low-contrast placeholder text.",
+    "issues": [
+      {
+        "priority": "major",
+        "category": "functionality",
+        "description": "A white circular loading spinner with a partial green arc is stuck in the center of the 'Tokumaru Ramen Bar' hero image in the Popular right now section, obscuring the dish photo while the rest of the page has loaded.",
+        "suggestion": "Remove the unresolved loading state, ensure the restaurant image loads or shows a proper fallback, and only display a spinner as a temporary centered overlay with an accessible loading label."
+      },
+      {
+        "priority": "minor",
+        "category": "accessibility",
+        "description": "Favorite heart icons on restaurant cards are icon-only with no visible label, and their presentation is inconsistent: the heart on the Tokumaru card sits directly on the image without a background circle, while the heart on the pizza card below has a dark circular backdrop, making tap target and affordance unclear.",
+        "suggestion": "Give every favorite control a consistent circular background, sufficient touch target size, and an accessible label such as 'Save restaurant' with a clear pressed/unpressed state."
+      },
+      {
+        "priority": "minor",
+        "category": "accessibility",
+        "description": "The search placeholder 'Restaurants, dishes, groceries' is light grey on a light grey field and has low contrast against its background.",
+        "suggestion": "Darken the placeholder/search hint text to meet WCAG contrast requirements while keeping it visually secondary to entered text."
+      }
+    ]
+  },
+  "usage": {
+    "inputTokens": 1821,
+    "outputTokens": 2678,
+    "reasoningTokens": 2268,
+    "cachedInputTokens": 1756,
+    "estimatedCost": 0.00106477,
+    "reportedCost": 0.000945362,
+    "durationSeconds": 10.99711119299999
+  }
+}

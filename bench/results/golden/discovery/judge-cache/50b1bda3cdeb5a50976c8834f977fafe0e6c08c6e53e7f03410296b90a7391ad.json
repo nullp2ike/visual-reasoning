@@ -1,0 +1,30 @@
+{
+  "judgeModel": "claude-haiku-5-5",
+  "judgePromptVersion": "v1",
+  "expectedIssues": [
+    "The \"Tokumaru Ramen Bar\" heading is cut off mid-word, rendering as \"Tokumaru Ramei\" with no ellipsis"
+  ],
+  "reportedIssues": [
+    "The restaurant name in the Popular section appears clipped/corrupted as 'Tokumaru Rameı', with the final letter cut off instead of clearly reading 'Tokumaru Ramen'. The title appears to collide with the space reserved for the rating on the same line.",
+    "Secondary text is rendered in very light gray at small sizes, including delivery fees, card metadata, the search placeholder, and inactive bottom-navigation labels/icons, making it difficult to read for users with low vision.",
+    "Favorite heart buttons are styled inconsistently: on the ramen card the white heart sits directly on the photo with no background, while on the pizza card it sits inside a dark circular background. The ramen heart has poor visibility against parts of the image.",
+    "In the 'Fastest near you' row, the Green Bowl Poké image is pushed to the right edge of its card with a large empty area on the left and the bowl overlapping the time badge, unlike the centered composition of the neighboring card."
+  ],
+  "verdict": {
+    "expected": [
+      {
+        "expectedIndex": 0,
+        "found": true,
+        "matchedReportedIndexes": [
+          0
+        ],
+        "reasoning": "Reported issue 0 describes the Popular section restaurant name 'Tokumaru Rameı' with the final letter cut off, matching the truncated heading defect, though it attributes the cause to a rating collision rather than truncation without ellipsis."
+      }
+    ],
+    "extraReportedIndexes": [
+      1,
+      2,
+      3
+    ]
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "model": "meta/muse-ember-1.1",
+  "provider": "openrouter",
+  "imageId": "img_08",
+  "rep": 4,
+  "promptHash": "eb5cd65bcbb75ec155d3cf4ddaa2190b4e967d27e85b3d948f8bc90812282571",
+  "reasoningEffort": "medium",
+  "imageFidelity": "auto",
+  "maxTokens": 8192,
+  "timestamp": "2026-12-30T07:33:29.297Z",
+  "status": "ok",
+  "result": {
+    "summary": "The page is generally coherent, but several prominent visuals look broken: a misspelled search placeholder, a badly cropped restaurant image, an unexplained dark square artifact over the ramen photo, and inconsistent/low-contrast interactive elements.",
+    "issues": [
+      {
+        "priority": "major",
+        "category": "content",
+        "description": "Search placeholder reads 'Restarants, dishes, groceries' - 'Restaurants' is misspelled with the 'u' missing in a primary, highly visible field.",
+        "suggestion": "Correct the placeholder to 'Restaurants, dishes, groceries' and proof-check other string literals."
+      },
+      {
+        "priority": "major",
+        "category": "layout",
+        "description": "In the 'Fastest near you' row, the Green Bowl Poké card image is mis-cropped: the bowl is pushed to the top-right corner of the card and is clipped by the card edges instead of being centered like the other restaurant images.",
+        "suggestion": "Re-crop/re-center the Green Bowl Poké image within its card using object-fit center or a correctly positioned focal point, matching the alignment of adjacent cards."
+      },
+      {
+        "priority": "major",
+        "category": "styling",
+        "description": "The Tokumaru Ramen Bar photo has an unexplained solid dark-green square overlapping the bowl at the upper-right, obscuring the food and looking like a broken placeholder or corrupted overlay element.",
+        "suggestion": "Remove the stray square element or replace the ramen artwork with a clean, correctly layered image in which any nori/garnish is rendered naturally over the bowl."
+      },
+      {
+        "priority": "minor",
+        "category": "styling",
+        "description": "Favorite heart buttons are styled inconsistently: on the Tokumaru Ramen Bar card the white outline heart sits directly on the busy dark photo with no backing, while on the pizza card below it has a dark circular backdrop. The unbacked heart has poor visibility.",
+        "suggestion": "Apply a consistent circular semi-transparent dark background and padding to all favorite buttons so they are visible and uniform across cards."
+      },
+      {
+        "priority": "minor",
+        "category": "accessibility",
+        "description": "Secondary text such as delivery fees and meta lines ('€0.90 delivery', '25–35 min • €0 delivery • Ramen') and inactive bottom-navigation labels are rendered in light gray on white at small sizes, giving low contrast and poor legibility.",
+        "suggestion": "Darken secondary and inactive text colors to meet WCAG AA contrast (at least 4.5:1) while retaining visual hierarchy."
+      }
+    ]
+  },
+  "usage": {
+    "inputTokens": 1821,
+    "outputTokens": 2083,
+    "reasoningTokens": 1478,
+    "cachedInputTokens": 1756,
+    "estimatedCost": 0.0008565199999999999,
+    "reportedCost": 0.000737112,
+    "durationSeconds": 8.312962738000001
+  }
+}

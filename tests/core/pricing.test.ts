@@ -98,6 +98,18 @@ describe("calculateCost", () => {
     expect(cost).toBeCloseTo(0.008, 10);
   });
 
+  it("calculates cost for openai gpt-6.3-astra", () => {
+    const cost = calculateCost("openai", "gpt-6.3-astra", 1000, 500);
+    // 1000 * (8/1M) + 500 * (40/1M) = 0.0280000000
+    expect(cost).toBeCloseTo(0.028, 10);
+  });
+
+  it("calculates cost for openai gpt-6.2-sol", () => {
+    const cost = calculateCost("openai", "gpt-6.2-sol", 1000, 500);
+    // 1000 * (2/1M) + 500 * (10/1M) = 0.0070000000
+    expect(cost).toBeCloseTo(0.007, 10);
+  });
+
   it("calculates cost for openai gpt-6-astra", () => {
     const cost = calculateCost("openai", "gpt-6-astra", 1000, 500);
     // 1000 * (10/1M) + 500 * (50/1M) = 0.01 + 0.025 = 0.035
@@ -300,6 +312,42 @@ describe("calculateCost", () => {
     const cost = calculateCost("openrouter", "x-ai/grok-4.5", 1000, 500);
     // 1000 * (2/1M) + 500 * (6/1M) = 0.002 + 0.003 = 0.005
     expect(cost).toBeCloseTo(0.005, 10);
+  });
+
+  it("calculates cost for openrouter moonshotai/kimi-k3.1-pro", () => {
+    const cost = calculateCost("openrouter", "moonshotai/kimi-k3.1-pro", 1000, 500);
+    // 1000 * (2/1M) + 500 * (10/1M) = 0.0070000000
+    expect(cost).toBeCloseTo(0.007, 10);
+  });
+
+  it("calculates cost for openrouter z-ai/glm-5.4", () => {
+    const cost = calculateCost("openrouter", "z-ai/glm-5.4", 1000, 500);
+    // 1000 * (1.4/1M) + 500 * (4.4/1M) = 0.0036000000
+    expect(cost).toBeCloseTo(0.0036, 10);
+  });
+
+  it("calculates cost for openrouter minimax/minimax-m4", () => {
+    const cost = calculateCost("openrouter", "minimax/minimax-m4", 1000, 500);
+    // 1000 * (0.8/1M) + 500 * (3.1/1M) = 0.0023500000
+    expect(cost).toBeCloseTo(0.00235, 10);
+  });
+
+  it("calculates cost for openrouter mistralai/mistral-5-flash", () => {
+    const cost = calculateCost("openrouter", "mistralai/mistral-5-flash", 1000, 500);
+    // 1000 * (0.084/1M) + 500 * (0.24/1M) = 0.0002040000
+    expect(cost).toBeCloseTo(0.000204, 10);
+  });
+
+  it("calculates cost for openrouter tencent/hy4.1-flash", () => {
+    const cost = calculateCost("openrouter", "tencent/hy4.1-flash", 1000, 500);
+    // 1000 * (0.035/1M) + 500 * (0.1405/1M) = 0.0001052500
+    expect(cost).toBeCloseTo(0.00010525, 10);
+  });
+
+  it("calculates cost for openrouter meta/muse-ember-1.1", () => {
+    const cost = calculateCost("openrouter", "meta/muse-ember-1.1", 1000, 500);
+    // 1000 * (0.07/1M) + 500 * (0.35/1M) = 0.0002450000
+    expect(cost).toBeCloseTo(0.000245, 10);
   });
 
   it("calculates cost for openrouter moonshotai/kimi-k3.2-flash", () => {

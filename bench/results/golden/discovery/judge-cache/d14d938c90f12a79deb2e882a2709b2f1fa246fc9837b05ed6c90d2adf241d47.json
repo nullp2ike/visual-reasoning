@@ -1,0 +1,28 @@
+{
+  "judgeModel": "claude-haiku-5-5",
+  "judgePromptVersion": "v1",
+  "expectedIssues": [
+    "Discount badge shows −100%"
+  ],
+  "reportedIssues": [
+    "The inactive Search, Orders, and Profile tabs use light gray icons and labels on white, making them look disabled and harder to read.",
+    "The search prompt is low-contrast against the pale gray search field.",
+    "The pizza card shows a “−100%” badge without saying what the discount applies to, making the offer look like a pricing error."
+  ],
+  "verdict": {
+    "expected": [
+      {
+        "expectedIndex": 0,
+        "found": true,
+        "matchedReportedIndexes": [
+          2
+        ],
+        "reasoning": "Reported issue 2 describes the same −100% badge on the pizza card, though framed as missing context rather than the value itself, which is the same underlying element and problem."
+      }
+    ],
+    "extraReportedIndexes": [
+      0,
+      1
+    ]
+  }
+}

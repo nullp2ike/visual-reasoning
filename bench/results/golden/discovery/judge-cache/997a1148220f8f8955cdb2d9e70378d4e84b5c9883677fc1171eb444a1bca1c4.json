@@ -1,0 +1,28 @@
+{
+  "judgeModel": "claude-haiku-5-5",
+  "judgePromptVersion": "v1",
+  "expectedIssues": [
+    "Section title shows the raw translation key home_feed.popular_title instead of translated text"
+  ],
+  "reportedIssues": [
+    "Section heading displays the raw localization key 'home_feed.popular_title' instead of translated user-facing text, unlike the properly rendered 'Fastest near you' heading above it.",
+    "Images in the 'Fastest near you' carousel do not fill their cards consistently: the poke bowl is small and off-center toward the top-right with large empty background, the burger floats in the middle of a dark background, and dishes appear letterboxed/contained rather than cropped to fill, unlike the large cards below.",
+    "Secondary text is rendered in light gray with low contrast, including delivery fees/times (e.g. '€0.90 delivery'), the search placeholder, and inactive bottom-navigation labels ('Search', 'Orders', 'Profile')."
+  ],
+  "verdict": {
+    "expected": [
+      {
+        "expectedIndex": 0,
+        "found": true,
+        "matchedReportedIndexes": [
+          0
+        ],
+        "reasoning": "Reported issue 0 describes the same section heading displaying the raw key 'home_feed.popular_title' instead of translated text."
+      }
+    ],
+    "extraReportedIndexes": [
+      1,
+      2
+    ]
+  }
+}

@@ -399,6 +399,21 @@ describe("resolveConfig", () => {
       }
     });
 
+    it.each([
+      // Live ask() calls truncated at 4096 with no effort set (each then runs at
+      // its own top effort): 9/18, 9/18, 2/18 and 1/18. At 32768 they completed
+      // 18/18, except Hy4.1 Flash at 17/18.
+      "meta/muse-ember-1.1",
+      "tencent/hy4.1-flash",
+      "minimax/minimax-m4",
+      "z-ai/glm-5.4",
+    ])("increases maxTokens for %s at every effort level", (model) => {
+      for (const reasoningEffort of [undefined, "low", "medium", "high"] as const) {
+        const resolved = resolveConfig({ model, apiKey: "k", reasoningEffort });
+        expect(resolved.maxTokens).toBe(OPENAI_HEAVY_REASONING_MAX_TOKENS);
+      }
+    });
+
     it("leaves kimi-k2.7-code at the default budget", () => {
       // Its truncated calls are ones where it writes prose instead of JSON; a
       // larger budget turns them into parse errors rather than fixing them.

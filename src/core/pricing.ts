@@ -75,6 +75,16 @@ const PRICING_TABLE: Record<string, ModelPricing> = {
     inputPricePerToken: 1 / PER_MILLION,
     outputPricePerToken: 5 / PER_MILLION,
   },
+  // Verified 2026-12-30 for the two entries below. Prompts above 272K input
+  // tokens bill at 2x input / 1.5x output, far beyond screenshot-sized calls.
+  [`${Provider.OPENAI}:${Model.OpenAI.GPT_6_3_ASTRA}`]: {
+    inputPricePerToken: 8 / PER_MILLION,
+    outputPricePerToken: 40 / PER_MILLION,
+  },
+  [`${Provider.OPENAI}:${Model.OpenAI.GPT_6_2_SOL}`]: {
+    inputPricePerToken: 2 / PER_MILLION,
+    outputPricePerToken: 10 / PER_MILLION,
+  },
   // Cached input is $1/MTok and cache writes $12.50/MTok; neither is modelled
   // here, since `calculateCost` applies no cache discount on any provider.
   [`${Provider.OPENAI}:${Model.OpenAI.GPT_6_ASTRA}`]: {
@@ -308,6 +318,40 @@ const PRICING_TABLE: Record<string, ModelPricing> = {
   [`${Provider.OPENROUTER}:${Model.OpenRouter.MUSE_GLIMMER_1_5}`]: {
     inputPricePerToken: 0.3 / PER_MILLION,
     outputPricePerToken: 1.2 / PER_MILLION,
+  },
+  // Moonshot's own standard endpoint rate, verified 2026-12-30. Dozens of hosts
+  // serve it, from $0.30 to $5 input, so OpenRouter's routing can bill
+  // less or more than this.
+  [`${Provider.OPENROUTER}:${Model.OpenRouter.KIMI_K3_1_PRO}`]: {
+    inputPricePerToken: 2 / PER_MILLION,
+    outputPricePerToken: 10 / PER_MILLION,
+  },
+  // Z.AI's own endpoint rate, verified 2026-12-30; many hosts are cheaper.
+  [`${Provider.OPENROUTER}:${Model.OpenRouter.GLM_5_4}`]: {
+    inputPricePerToken: 1.4 / PER_MILLION,
+    outputPricePerToken: 4.4 / PER_MILLION,
+  },
+  // Verified 2026-12-30: all three hosts charge the same rate.
+  [`${Provider.OPENROUTER}:${Model.OpenRouter.MINIMAX_M4}`]: {
+    inputPricePerToken: 0.8 / PER_MILLION,
+    outputPricePerToken: 3.1 / PER_MILLION,
+  },
+  // Mistral's lower-priced endpoint, verified 2026-12-30; its other one is
+  // $0.105 / $0.30.
+  [`${Provider.OPENROUTER}:${Model.OpenRouter.MISTRAL_5_FLASH}`]: {
+    inputPricePerToken: 0.084 / PER_MILLION,
+    outputPricePerToken: 0.24 / PER_MILLION,
+  },
+  // Tencent's own endpoint rate, verified 2026-12-30, and the cheapest host;
+  // OpenRouter may route to a dearer one.
+  [`${Provider.OPENROUTER}:${Model.OpenRouter.HY_4_1_FLASH}`]: {
+    inputPricePerToken: 0.035 / PER_MILLION,
+    outputPricePerToken: 0.1405 / PER_MILLION,
+  },
+  // Verified 2026-12-30: all three hosts charge the same rate.
+  [`${Provider.OPENROUTER}:${Model.OpenRouter.MUSE_EMBER_1_1}`]: {
+    inputPricePerToken: 0.07 / PER_MILLION,
+    outputPricePerToken: 0.35 / PER_MILLION,
   },
   // Verified 2026-12-30: both hosts (Moonshot AI, Modal) charge the same rate.
   // Cached input is $0.006/MTok, not modelled (no provider gets a cache

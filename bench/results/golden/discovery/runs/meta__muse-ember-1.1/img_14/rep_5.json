@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "model": "meta/muse-ember-1.1",
+  "provider": "openrouter",
+  "imageId": "img_14",
+  "rep": 5,
+  "promptHash": "eb5cd65bcbb75ec155d3cf4ddaa2190b4e967d27e85b3d948f8bc90812282571",
+  "reasoningEffort": "medium",
+  "imageFidelity": "auto",
+  "maxTokens": 8192,
+  "timestamp": "2026-12-30T07:33:43.815Z",
+  "status": "ok",
+  "result": {
+    "summary": "The page is broadly structured as a food-delivery home feed, but it has visible alignment and image-treatment defects. The most noticeable is the vertically misaligned middle card in the Fastest row, accompanied by inconsistent food-image cropping, inconsistent favorite-button styling, low-contrast small grey text, and uneven bottom-navigation icons. Horizontally scrollable edge clipping and the partially visible card at the bottom of the viewport were excluded as intentional scrolling behavior.",
+    "issues": [
+      {
+        "priority": "major",
+        "category": "layout",
+        "description": "In the 'Fastest near you' horizontal row, the middle card 'Smash Bros Burgers' is vertically offset downward compared to the cards on either side. Its thumbnail, title, and delivery fee do not share a common top/baseline with 'Green Bowl Poké' and 'Trattoria Piccol', breaking the row alignment.",
+        "suggestion": "Align all cards in the row to the same top edge and baseline. Remove the vertical offset from the middle card thumbnail and its title/metadata block."
+      },
+      {
+        "priority": "major",
+        "category": "styling",
+        "description": "Food imagery in the restaurant cards is inconsistently cropped and positioned. The Green Bowl plate is pushed to the upper-right with large empty space, the burger image sits off-center, and the Tokumaru Ramen bowl in the large Popular card is oversized and clipped at the bottom of its image container, with a detached dark garnish square at the rim.",
+        "suggestion": "Use a consistent image crop/fill rule for all card thumbnails, center the dish within the container, and ensure bowls/plates are not clipped by the image bounds except by intentional design."
+      },
+      {
+        "priority": "minor",
+        "category": "styling",
+        "description": "Favorite heart buttons on Popular cards are styled inconsistently: the Tokumaru Ramen heart is a bare white outline directly on the dark photo, while the pizza card heart sits inside a visible dark circular background. This creates uneven contrast and an unfinished appearance.",
+        "suggestion": "Apply the same circular background, padding, and contrast treatment to all favorite buttons so the heart is consistently legible over any photo."
+      },
+      {
+        "priority": "minor",
+        "category": "accessibility",
+        "description": "Small secondary text is low contrast on white/light backgrounds, including delivery fees under Fastest cards, metadata under Tokumaru Ramen Bar, category chips other than 'All', and the search placeholder. The light grey text is difficult to read at this size.",
+        "suggestion": "Darken secondary text to meet WCAG AA contrast for small text and increase its size/weight slightly, especially for prices and delivery times that affect user decisions."
+      },
+      {
+        "priority": "minor",
+        "category": "layout",
+        "description": "Bottom navigation icons have inconsistent visual weight and vertical alignment. The Orders icon is taller and bookmark-like compared with Home, Search, and Profile, and its label baseline does not visually match the other items, making the bar look uneven.",
+        "suggestion": "Normalize bottom navigation icons to the same optical size and baseline, use a consistent receipt/list icon for Orders, and align all labels on a shared baseline."
+      }
+    ]
+  },
+  "usage": {
+    "inputTokens": 1819,
+    "outputTokens": 2972,
+    "reasoningTokens": 2351,
+    "cachedInputTokens": 0,
+    "estimatedCost": 0.00116753,
+    "reportedCost": 0.00116753,
+    "durationSeconds": 9.603234052999992
+  }
+}

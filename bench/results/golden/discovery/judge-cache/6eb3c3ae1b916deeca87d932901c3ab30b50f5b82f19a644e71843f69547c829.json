@@ -1,0 +1,28 @@
+{
+  "judgeModel": "claude-haiku-5-5",
+  "judgePromptVersion": "v1",
+  "expectedIssues": [
+    "Green Bowl Poké card appears twice in the carousel"
+  ],
+  "reportedIssues": [
+    "The 'Fastest near you' carousel shows the same restaurant twice in adjacent cards: 'Green Bowl Poké' repeats with the identical food image, '15-25 min' time, and '€0.90 delivery' fee. This looks like duplicated data rather than two distinct restaurants.",
+    "The two Green Bowl Poké card images do not fill their containers like the other restaurant images. A small bowl sits off-center on a large empty beige background, and the delivery-time badge overlaps the bowl, making the cards look like placeholder or unfinished assets.",
+    "Secondary metadata such as '€0.90 delivery', '25-35 min • €0 delivery • Ramen', and '(500+)' is rendered in small, light-grey text, reducing readability. The white outline favourite heart icons on dark image overlays also have low contrast."
+  ],
+  "verdict": {
+    "expected": [
+      {
+        "expectedIndex": 0,
+        "found": true,
+        "matchedReportedIndexes": [
+          0
+        ],
+        "reasoning": "Reported issue 0 describes the same Green Bowl Poké card repeated in adjacent carousel cards with identical image, time, and fee."
+      }
+    ],
+    "extraReportedIndexes": [
+      1,
+      2
+    ]
+  }
+}

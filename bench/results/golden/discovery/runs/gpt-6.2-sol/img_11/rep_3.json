@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "model": "gpt-6.2-sol",
+  "provider": "openai",
+  "imageId": "img_11",
+  "rep": 3,
+  "promptHash": "eb5cd65bcbb75ec155d3cf4ddaa2190b4e967d27e85b3d948f8bc90812282571",
+  "reasoningEffort": "medium",
+  "imageFidelity": "auto",
+  "maxTokens": 8192,
+  "timestamp": "2026-12-30T07:29:38.926Z",
+  "status": "ok",
+  "result": {
+    "summary": "The main layout looks intact. The clearest issues are low-contrast navigation and search text, plus an ambiguous discount badge.",
+    "issues": [
+      {
+        "priority": "major",
+        "category": "accessibility",
+        "description": "The inactive Search, Orders, and Profile tabs use light gray icons and labels on white, making them look disabled and harder to read.",
+        "suggestion": "Darken the inactive icons and labels. Aim for at least 4.5:1 contrast for the labels and 3:1 for the icons, while keeping Home visibly selected."
+      },
+      {
+        "priority": "minor",
+        "category": "accessibility",
+        "description": "The search prompt is low-contrast against the pale gray search field.",
+        "suggestion": "Use a darker gray for the prompt so it reaches at least 4.5:1 contrast against the field background."
+      },
+      {
+        "priority": "minor",
+        "category": "content",
+        "description": "The pizza card shows a “−100%” badge without saying what the discount applies to, making the offer look like a pricing error.",
+        "suggestion": "Verify the promotion value and name what is free if the offer is valid. Remove the badge if the value is incorrect."
+      }
+    ]
+  },
+  "usage": {
+    "inputTokens": 1894,
+    "outputTokens": 404,
+    "reasoningTokens": 111,
+    "cachedInputTokens": 1891,
+    "estimatedCost": 0.007828,
+    "durationSeconds": 5.6980003550000005
+  }
+}

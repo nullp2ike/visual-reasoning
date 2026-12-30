@@ -1,0 +1,27 @@
+{
+  "judgeModel": "claude-haiku-5-5",
+  "judgePromptVersion": "v1",
+  "expectedIssues": [
+    "The \"Tokumaru Ramen Bar\" heading is cut off mid-word, rendering as \"Tokumaru Ramei\" with no ellipsis"
+  ],
+  "reportedIssues": [
+    "The banner headline says “3 free deliveries for you,” but the supporting text only provides one promo code, “TALLINN3,” without clarifying whether it can be used three times or whether three separate codes are required.",
+    "The restaurant title “Trattoria Piccol...” is truncated at the right edge of the horizontally scrolling carousel.",
+    "The “Green Bowl Poké” card displays a delivery fee of €0.90, while the restaurant information below shows a €0 delivery fee, creating an apparent inconsistency."
+  ],
+  "verdict": {
+    "expected": [
+      {
+        "expectedIndex": 0,
+        "found": false,
+        "matchedReportedIndexes": [],
+        "reasoning": "The only truncation report concerns \"Trattoria Piccol...\" in a carousel, a different restaurant name and element than the \"Tokumaru Ramen Bar\" heading cut to \"Tokumaru Ramei\"."
+      }
+    ],
+    "extraReportedIndexes": [
+      0,
+      1,
+      2
+    ]
+  }
+}

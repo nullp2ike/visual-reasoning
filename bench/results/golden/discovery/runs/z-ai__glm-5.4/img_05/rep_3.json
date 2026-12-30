@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "model": "z-ai/glm-5.4",
+  "provider": "openrouter",
+  "imageId": "img_05",
+  "rep": 3,
+  "promptHash": "eb5cd65bcbb75ec155d3cf4ddaa2190b4e967d27e85b3d948f8bc90812282571",
+  "reasoningEffort": "medium",
+  "imageFidelity": "auto",
+  "maxTokens": 8192,
+  "timestamp": "2026-12-30T07:29:33.538Z",
+  "status": "ok",
+  "result": {
+    "summary": "The page is largely well-formed; one notable issue is the low-contrast promo banner text.",
+    "issues": [
+      {
+        "priority": "major",
+        "category": "accessibility",
+        "description": "Promo banner ('3 free deliveries for you', code TALLINN3, 'Order now' button text) uses white text on a light mint-green background, resulting in very low contrast that is hard to read and likely fails WCAG contrast requirements.",
+        "suggestion": "Use a dark green or dark text color on the light background, or darken the banner background so text meets a minimum 4.5:1 contrast ratio."
+      },
+      {
+        "priority": "minor",
+        "category": "content",
+        "description": "Promo code in the banner reads 'TALLINN3' while the surrounding text appears partially faded/overlapped, making the code harder to parse.",
+        "suggestion": "Ensure the promo code is fully legible, e.g., render it in bold or a highlighted pill separate from the descriptive text."
+      }
+    ]
+  },
+  "usage": {
+    "inputTokens": 1882,
+    "outputTokens": 252,
+    "reasoningTokens": 15,
+    "cachedInputTokens": 0,
+    "estimatedCost": 0.0037436,
+    "reportedCost": 0.0032664,
+    "durationSeconds": 1.6941913209999984
+  }
+}

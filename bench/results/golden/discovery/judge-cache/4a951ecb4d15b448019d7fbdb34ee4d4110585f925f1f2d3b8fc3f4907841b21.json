@@ -1,0 +1,28 @@
+{
+  "judgeModel": "claude-haiku-5-5",
+  "judgePromptVersion": "v1",
+  "expectedIssues": [
+    "Pizza category is selected but the feed still shows all cuisines"
+  ],
+  "reportedIssues": [
+    "The search placeholder and inactive Search, Orders, and Profile tabs use light gray text on pale backgrounds, making them hard to read.",
+    "Pizza is highlighted as the active filter, but the visible recommendations still include poké, burgers, and ramen. It’s unclear whether the filter has been applied.",
+    "The white promo code and minimum-order text are harder to read over the brighter green portion of the banner."
+  ],
+  "verdict": {
+    "expected": [
+      {
+        "expectedIndex": 0,
+        "found": true,
+        "matchedReportedIndexes": [
+          1
+        ],
+        "reasoning": "Reported issue 1 describes Pizza being active while the feed still shows poké, burgers, and ramen, matching the unfiltered feed defect."
+      }
+    ],
+    "extraReportedIndexes": [
+      0,
+      2
+    ]
+  }
+}

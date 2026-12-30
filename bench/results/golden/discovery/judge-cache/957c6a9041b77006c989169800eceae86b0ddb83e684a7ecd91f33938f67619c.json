@@ -1,0 +1,28 @@
+{
+  "judgeModel": "claude-haiku-5-5",
+  "judgePromptVersion": "v1",
+  "expectedIssues": [
+    "Loading spinner is shown on top of already loaded content"
+  ],
+  "reportedIssues": [
+    "A circular loading spinner overlays the first popular restaurant image and obscures the food artwork.",
+    "The restaurant name “Trattoria Piccola” is clipped at the right edge of the horizontally scrolling carousel. This is expected behavior for an off-screen carousel item and should not be treated as a defect.",
+    "The second popular restaurant card is cut off by the bottom of the viewport. This is expected for a vertically scrollable page and should not be treated as a defect."
+  ],
+  "verdict": {
+    "expected": [
+      {
+        "expectedIndex": 0,
+        "found": true,
+        "matchedReportedIndexes": [
+          0
+        ],
+        "reasoning": "Reported issue 0 describes a circular loading spinner overlaying already-visible restaurant artwork, which is the same defect as a spinner shown on top of loaded content."
+      }
+    ],
+    "extraReportedIndexes": [
+      1,
+      2
+    ]
+  }
+}

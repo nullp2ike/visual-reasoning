@@ -1,0 +1,30 @@
+{
+  "judgeModel": "claude-haiku-5-5",
+  "judgePromptVersion": "v1",
+  "expectedIssues": [
+    "Fastest near you carousel card heights are misaligned with each other"
+  ],
+  "reportedIssues": [
+    "In the 'Fastest near you' row, the second restaurant card is vertically offset below the first. Its image, time badge, title, and delivery fee do not share the same top/bottom alignment or baseline as the neighboring card, creating a ragged, broken row.",
+    "Restaurant images in the same row are inconsistently framed and scaled: the poke bowl is pushed off-center to the right with excessive empty space on the left, while the burger is very small in the center of a large dark background. The images look like unfinished placeholders rather than a cohesive set.",
+    "Small secondary text has low contrast, including the grey delivery-fee text under restaurants, the grey '25-35 min · €0 delivery · Ramen' line, unselected category chip labels on light grey, and green 'See all' links on white.",
+    "Favorite heart controls on the 'Popular right now' cards are inconsistent: one is a faint white outline directly on the image with almost no backdrop, while another sits on a distinct dark circular background. Visibility varies depending on the image behind it."
+  ],
+  "verdict": {
+    "expected": [
+      {
+        "expectedIndex": 0,
+        "found": true,
+        "matchedReportedIndexes": [
+          0
+        ],
+        "reasoning": "Reported issue 0 describes the second card in the 'Fastest near you' row being vertically offset from the first, matching the misaligned card heights defect."
+      }
+    ],
+    "extraReportedIndexes": [
+      1,
+      2,
+      3
+    ]
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "judgeModel": "claude-haiku-5-5",
+  "judgePromptVersion": "v1",
+  "expectedIssues": [
+    "Discount badge shows −0%"
+  ],
+  "reportedIssues": [
+    "The 'Fastest near you' cards row: the last card is cut off at the right edge — excluded per instructions. The second 'Popular right now' card shows a '-0%' discount badge, which looks like a data/display error.",
+    "The '-0%' badge on the second popular restaurant card is semantically broken (negative zero discount)."
+  ],
+  "verdict": {
+    "expected": [
+      {
+        "expectedIndex": 0,
+        "found": true,
+        "matchedReportedIndexes": [
+          0,
+          1
+        ],
+        "reasoning": "Both reports describe the same '-0%' discount badge on the popular restaurant card as a display/data error."
+      }
+    ],
+    "extraReportedIndexes": []
+  }
+}

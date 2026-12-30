@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "model": "meta/muse-ember-1.1",
+  "provider": "openrouter",
+  "imageId": "img_02",
+  "rep": 4,
+  "promptHash": "eb5cd65bcbb75ec155d3cf4ddaa2190b4e967d27e85b3d948f8bc90812282571",
+  "reasoningEffort": "medium",
+  "imageFidelity": "auto",
+  "maxTokens": 8192,
+  "timestamp": "2026-12-30T07:33:05.395Z",
+  "status": "ok",
+  "result": {
+    "summary": "Found 1 visually broken issue: a restaurant delivery fee is rendered with an invalid value instead of a price.",
+    "issues": [
+      {
+        "priority": "major",
+        "category": "content",
+        "description": "Smash Bros Burgers shows '€NaN delivery' under its name in the 'Fastest near you' row, indicating the delivery fee value is undefined/null and failed numeric formatting.",
+        "suggestion": "Fix the data source and price formatting so the fee is always a valid number, format it consistently (e.g. €0.90), and hide the fee or show a fallback if the value is missing."
+      }
+    ]
+  },
+  "usage": {
+    "inputTokens": 1821,
+    "outputTokens": 1329,
+    "reasoningTokens": 1145,
+    "cachedInputTokens": 1756,
+    "estimatedCost": 0.00059262,
+    "reportedCost": 0.000473212,
+    "durationSeconds": 4.990499497000012
+  }
+}

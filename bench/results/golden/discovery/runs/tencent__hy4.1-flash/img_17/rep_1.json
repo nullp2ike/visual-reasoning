@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "model": "tencent/hy4.1-flash",
+  "provider": "openrouter",
+  "imageId": "img_17",
+  "rep": 1,
+  "promptHash": "eb5cd65bcbb75ec155d3cf4ddaa2190b4e967d27e85b3d948f8bc90812282571",
+  "reasoningEffort": "medium",
+  "imageFidelity": "auto",
+  "maxTokens": 8192,
+  "timestamp": "2026-12-30T07:32:51.335Z",
+  "status": "ok",
+  "result": {
+    "summary": "The page is mostly coherent, but the bottom navigation has an incorrect active tab and a malformed Profile icon; favorite-button styling is also inconsistent between popular restaurant cards.",
+    "issues": [
+      {
+        "priority": "major",
+        "category": "functionality",
+        "description": "The Profile tab is highlighted green even though the displayed screen is the home/discovery feed with the delivery address, search, categories, and restaurant lists; Home is shown as inactive.",
+        "suggestion": "Highlight the Home tab on this screen and reserve the green active state for the actual Profile screen."
+      },
+      {
+        "priority": "minor",
+        "category": "styling",
+        "description": "Unselected favorite hearts have inconsistent treatments on adjacent Popular right now cards: a bare white outline on Tokumaru Ramen Bar versus a white outline inside a dark circular button on the pizza card.",
+        "suggestion": "Use the same heart button container, size, and state styling across all restaurant cards."
+      },
+      {
+        "priority": "minor",
+        "category": "missing-element",
+        "description": "The green Profile icon appears partially rendered, showing a small incomplete arc above a disconnected shoulder arc instead of a complete person glyph.",
+        "suggestion": "Replace it with a complete, properly bounded person/profile icon and verify its rendering at the intended size."
+      }
+    ]
+  },
+  "usage": {
+    "inputTokens": 1568,
+    "outputTokens": 5796,
+    "reasoningTokens": 5492,
+    "cachedInputTokens": 1568,
+    "estimatedCost": 0.0008692180000000002,
+    "reportedCost": 0.0009589272,
+    "durationSeconds": 130.30766710999998
+  }
+}

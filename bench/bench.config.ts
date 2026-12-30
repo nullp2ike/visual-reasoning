@@ -76,9 +76,11 @@ export const benchConfig: BenchConfig = {
     "claude-sonnet-4-6",
     "claude-haiku-5-5",
     "claude-haiku-4-5",
-    // OpenAI: GPT-6 Astra, GPT-6.1 Sol, GPT-6 Sol/Luna, flagship / mini + 5.6 variants.
+    // OpenAI: GPT-6.3 Astra, GPT-6.2 Sol, GPT-6 Astra, GPT-6.1 Sol, GPT-6 Sol/Luna, flagship / mini + 5.6 variants.
     // Astra is gated behind OpenAI's Trusted Access Program; keys without
     // access fail every cell with a VisualAIProviderError naming the model.
+    "gpt-6.3-astra",
+    "gpt-6.2-sol",
     "gpt-6-astra",
     "gpt-6.1-sol",
     "gpt-6.1-terra",
@@ -144,6 +146,7 @@ export const benchConfig: BenchConfig = {
     // First Flash tier in the Kimi family. Always reasons, briefly at medium
     // (~40 tokens/call); with no effort configured it runs at its own max.
     "moonshotai/kimi-k3.2-flash",
+    "moonshotai/kimi-k3.1-pro",
     "moonshotai/kimi-k3",
     "moonshotai/kimi-k2.7-code",
     "qwen/qwen4-max",
@@ -154,6 +157,8 @@ export const benchConfig: BenchConfig = {
     // no effort configured), so its cost per run runs a little above the
     // headline rate.
     "z-ai/glm-5.3-flash",
+    // Z.ai's first flagship with vision.
+    "z-ai/glm-5.4",
     // Xiaomi flagship (1T+ params). Served by two fp8 upstreams at the same
     // price; DeepInfra's throughput (~4 tok/s p50) is far below Xiaomi's own
     // (~36 tok/s), so latency here depends on which host OpenRouter picks.
@@ -168,6 +173,13 @@ export const benchConfig: BenchConfig = {
     // computer use. Same weekday peak-hour doubling as 1017.
     "deepseek/deepseek-v4.1-flash-1214",
     "minimax/minimax-m3.1-flash",
+    "minimax/minimax-m4",
+    "mistralai/mistral-5-flash",
+    // Slow: ~45s median per call on golden, reasoning ~3,000 tokens. Eight
+    // attempts truncated at maxTokens 8192 and completed on retry.
+    "tencent/hy4.1-flash",
+    // Meta's lightweight execution tier.
+    "meta/muse-ember-1.1",
   ],
   repeats: 5,
   reasoningEffort: "medium",

@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "model": "meta/muse-ember-1.1",
+  "provider": "openrouter",
+  "imageId": "img_07",
+  "rep": 5,
+  "promptHash": "eb5cd65bcbb75ec155d3cf4ddaa2190b4e967d27e85b3d948f8bc90812282571",
+  "reasoningEffort": "medium",
+  "imageFidelity": "auto",
+  "maxTokens": 8192,
+  "timestamp": "2026-12-30T07:33:25.763Z",
+  "status": "ok",
+  "result": {
+    "summary": "The page renders overall, but a stuck loading spinner obscures the main restaurant image in the Popular section, with minor contrast and icon-button inconsistencies elsewhere.",
+    "issues": [
+      {
+        "priority": "major",
+        "category": "performance",
+        "description": "A white circular loading spinner with an incomplete green arc is stuck in the center of the Tokomaru Ramen Bar hero image, obscuring the food photo even though the card title, rating, and delivery metadata below have already loaded.",
+        "suggestion": "Dismiss the spinner once the image finishes loading, show it only as a temporary placeholder/skeleton state, and add a timeout/error fallback so it cannot remain permanently over loaded content."
+      },
+      {
+        "priority": "minor",
+        "category": "styling",
+        "description": "The favorite heart button on the Tokomaru Ramen Bar card has no contrasting circular backdrop and is low-visibility against the dark photo, unlike the pizza card below which has a dark circular background behind its heart.",
+        "suggestion": "Give all favorite buttons a consistent semi-transparent dark circular background and sufficient contrast so the icon is clearly visible over any image."
+      },
+      {
+        "priority": "minor",
+        "category": "accessibility",
+        "description": "Secondary text such as delivery fees, delivery times, rating counts, inactive bottom-navigation labels, and the search placeholder is small light gray on white/light-gray backgrounds, reducing readability.",
+        "suggestion": "Increase the font size and darken the secondary text color to meet contrast guidelines, especially for inactive navigation labels and search placeholder text."
+      }
+    ]
+  },
+  "usage": {
+    "inputTokens": 1821,
+    "outputTokens": 1753,
+    "reasoningTokens": 1369,
+    "cachedInputTokens": 1756,
+    "estimatedCost": 0.0007410199999999999,
+    "reportedCost": 0.000621612,
+    "durationSeconds": 7.196880971999985
+  }
+}
