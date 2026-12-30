@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "model": "meta/muse-ember-1.1",
+  "provider": "openrouter",
+  "imageId": "img_16",
+  "rep": 3,
+  "promptHash": "eb5cd65bcbb75ec155d3cf4ddaa2190b4e967d27e85b3d948f8bc90812282571",
+  "reasoningEffort": "medium",
+  "imageFidelity": "auto",
+  "maxTokens": 8192,
+  "timestamp": "2026-12-30T07:33:47.244Z",
+  "status": "ok",
+  "result": {
+    "summary": "The page layout is broadly intact, but restaurant imagery is inconsistently cropped and scaled, card information and favorite affordances are inconsistent between sections, the selected Pizza filter does not match the listed cuisines, and small grey secondary text has low contrast.",
+    "issues": [
+      {
+        "priority": "major",
+        "category": "functionality",
+        "description": "The 'Pizza' category chip is selected, but the results shown are Poké, burgers, pasta and ramen, with only the partially visible card at the bottom appearing to be pizza. The filter state does not match the content.",
+        "suggestion": "Apply the selected Pizza filter to both 'Fastest near you' and 'Popular right now', or change the selected chip to 'All' if filtering is not intended."
+      },
+      {
+        "priority": "major",
+        "category": "layout",
+        "description": "Restaurant images in 'Fastest near you' are awkwardly cropped and scaled: the Green Bowl Poké bowl is small and pushed to the right leaving large empty space and partly covered by the delivery-time pill, while the burger is a small floating illustration on a dark blurred background. Subject scale and centering are inconsistent within the row and versus the large Popular cards.",
+        "suggestion": "Standardize card image aspect ratios and use consistent center-crop/object-fit rules so the main dish fills the frame similarly across all cards, and keep time badges from overlapping the subject."
+      },
+      {
+        "priority": "major",
+        "category": "accessibility",
+        "description": "Small grey secondary text has low contrast on white/light-grey backgrounds, including delivery fees such as '€0.90 delivery', metadata under Tokumaru Ramen Bar, the search placeholder, and inactive bottom-navigation labels/icons.",
+        "suggestion": "Darken secondary text and inactive navigation colors to meet WCAG contrast requirements and increase font size/weight for delivery and metadata lines."
+      },
+      {
+        "priority": "minor",
+        "category": "styling",
+        "description": "Favorite heart affordances are inconsistent: Popular cards have a heart icon, 'Fastest near you' cards have none, the ramen card heart is a bare outline on a dark photo with poor visibility, and the pizza card heart sits on a dark circular background.",
+        "suggestion": "Use the same favorite button treatment on all restaurant cards, with a consistent semi-opaque circular background, sufficient contrast, and a minimum 44pt touch target."
+      },
+      {
+        "priority": "minor",
+        "category": "content",
+        "description": "Card information hierarchy is inconsistent and duplicated: Fastest cards show only name, delivery fee and time badge with no rating or cuisine, while Popular cards show rating, time, delivery and cuisine; Tokumaru Ramen Bar also repeats '€0 delivery' both as an image badge and in the metadata line below.",
+        "suggestion": "Define a single restaurant-card information pattern for both sections and remove redundant delivery-fee text, keeping the fee in only one place."
+      }
+    ]
+  },
+  "usage": {
+    "inputTokens": 1821,
+    "outputTokens": 2392,
+    "reasoningTokens": 1723,
+    "cachedInputTokens": 1756,
+    "estimatedCost": 0.0009646699999999999,
+    "reportedCost": 0.000845262,
+    "durationSeconds": 9.943689972000023
+  }
+}

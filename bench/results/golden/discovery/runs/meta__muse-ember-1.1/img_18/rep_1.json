@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "model": "meta/muse-ember-1.1",
+  "provider": "openrouter",
+  "imageId": "img_18",
+  "rep": 1,
+  "promptHash": "eb5cd65bcbb75ec155d3cf4ddaa2190b4e967d27e85b3d948f8bc90812282571",
+  "reasoningEffort": "medium",
+  "imageFidelity": "auto",
+  "maxTokens": 8192,
+  "timestamp": "2026-12-30T07:32:55.310Z",
+  "status": "ok",
+  "result": {
+    "summary": "The page layout is largely intact with no critical broken elements, but there are several minor accessibility and consistency issues affecting readability and visual uniformity.",
+    "issues": [
+      {
+        "priority": "major",
+        "category": "accessibility",
+        "description": "Secondary text in light grey has insufficient contrast against white, including delivery fees under the Fastest cards, the time/delivery/cuisine metadata under Popular restaurants, the search placeholder, and the inactive bottom navigation labels.",
+        "suggestion": "Darken secondary text to meet WCAG AA contrast of at least 4.5:1 against white and avoid relying on light grey for essential information."
+      },
+      {
+        "priority": "minor",
+        "category": "styling",
+        "description": "Favorite heart buttons are styled inconsistently: the heart on the ramen card has no solid circular backdrop, while the heart on the pizza card sits on a dark translucent circle, making visibility vary over busy food imagery.",
+        "suggestion": "Apply a consistent semi-opaque circular background with sufficient padding and contrast to all favorite buttons."
+      },
+      {
+        "priority": "minor",
+        "category": "missing-element",
+        "description": "Restaurant cards in Fastest near you lack ratings and favorite affordances that are present on Popular right now cards, creating inconsistent metadata and missing interactions between sections.",
+        "suggestion": "Use a consistent card information pattern across sections, including rating where available and a favorite button on every restaurant card."
+      },
+      {
+        "priority": "minor",
+        "category": "accessibility",
+        "description": "The notification bell uses a small red dot alone to indicate unread status, with no visible count or text alternative, relying solely on color and a tiny indicator.",
+        "suggestion": "Add a numeric badge or accessible label such as 'Notifications, unread' and ensure the touch target is at least 44x44pt."
+      },
+      {
+        "priority": "minor",
+        "category": "layout",
+        "description": "Food imagery is inconsistently cropped and scaled, for example the bowl in the first Fastest card is small and positioned toward the right with large empty space on the left, unlike the centered burger image.",
+        "suggestion": "Standardize image crop, scale, and focal-point placement across cards so food items are consistently centered and proportioned."
+      }
+    ]
+  },
+  "usage": {
+    "inputTokens": 1821,
+    "outputTokens": 1773,
+    "reasoningTokens": 1255,
+    "cachedInputTokens": 0,
+    "estimatedCost": 0.00074802,
+    "reportedCost": 0.00074802,
+    "durationSeconds": 7.15583653
+  }
+}

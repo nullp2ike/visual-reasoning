@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "model": "meta/muse-ember-1.1",
+  "provider": "openrouter",
+  "imageId": "img_02",
+  "rep": 3,
+  "promptHash": "eb5cd65bcbb75ec155d3cf4ddaa2190b4e967d27e85b3d948f8bc90812282571",
+  "reasoningEffort": "medium",
+  "imageFidelity": "auto",
+  "maxTokens": 8192,
+  "timestamp": "2026-12-30T07:33:03.009Z",
+  "status": "ok",
+  "result": {
+    "summary": "The page is generally intact, but one restaurant card clearly renders broken data ('€NaN delivery'). There are also minor visual inconsistencies in image cropping, fee formatting, and low-contrast secondary text.",
+    "issues": [
+      {
+        "priority": "major",
+        "category": "content",
+        "description": "Smash Bros Burgers shows '€NaN delivery' instead of a valid delivery fee, indicating a broken/null fee value is being rendered to users.",
+        "suggestion": "Validate and format the delivery fee before rendering; provide a fallback such as 'Delivery fee unavailable' or hide the fee when the value is missing, and fix the upstream data/parsing producing NaN."
+      },
+      {
+        "priority": "minor",
+        "category": "layout",
+        "description": "The Green Bowl Poké card image appears off-center and clipped at the right/top edge of its card, unlike the centered food imagery on adjacent cards.",
+        "suggestion": "Center the image within the card using consistent object-fit/object-position rules for all restaurant cards and verify the source image crop is not clipped."
+      },
+      {
+        "priority": "minor",
+        "category": "styling",
+        "description": "Delivery fees are formatted inconsistently across cards, e.g. '€0.90 delivery', '€1.90 delivery', versus '€0 delivery' and '€NaN delivery'.",
+        "suggestion": "Use a single currency formatter for all fees, with consistent decimal places, and decide whether zero should display as '€0.00' or 'Free delivery'."
+      },
+      {
+        "priority": "minor",
+        "category": "accessibility",
+        "description": "Secondary text including the search placeholder and delivery-fee/meta text is rendered in light gray with low contrast against white/light-gray backgrounds, making it hard to read.",
+        "suggestion": "Darken placeholder and secondary text colors to meet WCAG AA contrast requirements while keeping the visual hierarchy."
+      }
+    ]
+  },
+  "usage": {
+    "inputTokens": 1819,
+    "outputTokens": 2036,
+    "reasoningTokens": 1619,
+    "cachedInputTokens": 0,
+    "estimatedCost": 0.00083993,
+    "reportedCost": 0.00083993,
+    "durationSeconds": 6.82726465300002
+  }
+}

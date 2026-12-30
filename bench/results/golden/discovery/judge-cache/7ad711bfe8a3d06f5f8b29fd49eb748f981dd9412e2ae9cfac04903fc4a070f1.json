@@ -1,0 +1,34 @@
+{
+  "judgeModel": "claude-haiku-5-5",
+  "judgePromptVersion": "v1",
+  "expectedIssues": [
+    "Pizza category is selected but the feed still shows all cuisines"
+  ],
+  "reportedIssues": [
+    "The 'Pizza' category chip is selected, but the 'Fastest near you' and 'Popular right now' sections primarily show non-pizza items such as Green Bowl Poké, Smash Bros Burgers, and Tokumaru Ramen Bar. The visible results therefore do not match the active filter.",
+    "Small secondary text is low contrast, including 'DELIVER TO', delivery-fee lines such as '€0.90 delivery', metadata separators, inactive bottom-navigation labels, and the search placeholder. This makes important information difficult to read for many users.",
+    "Icon-only controls such as the notification bell and favorite hearts have no visible text labels, and the heart buttons are small. The bell's red unread dot is tiny and appears clipped or misplaced against the bell icon.",
+    "Favorite buttons are styled inconsistently: the Tokumaru Ramen Bar heart sits directly on the dark image without a background circle, while the heart on the pizza card below has a dark circular background. The first heart is therefore less distinct and the pair looks uneven.",
+    "The Green Bowl Poké card image is awkwardly composed: the plate is pushed toward the right and cropped near the top edge of the card, leaving substantial empty space on the left. Similar uneven image framing makes the carousel cards feel visually disjointed.",
+    "The partially visible lower card shows a '-20%' badge without nearby text explaining what the discount applies to or any conditions. On its own, the badge is ambiguous."
+  ],
+  "verdict": {
+    "expected": [
+      {
+        "expectedIndex": 0,
+        "found": true,
+        "matchedReportedIndexes": [
+          0
+        ],
+        "reasoning": "Reported issue 0 describes the Pizza chip being selected while the sections still show non-pizza items, the same defect."
+      }
+    ],
+    "extraReportedIndexes": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  }
+}

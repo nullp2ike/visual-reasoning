@@ -1,0 +1,32 @@
+{
+  "judgeModel": "claude-haiku-5-5",
+  "judgePromptVersion": "v1",
+  "expectedIssues": [
+    "Profile is highlighted in the bottom nav bar while the home feed is shown"
+  ],
+  "reportedIssues": [
+    "The bottom navigation highlights 'Profile' in green with a filled-style icon, while the inactive 'Home' icon is grey, even though the visible content is the Home/discovery feed with restaurants and categories. The active tab state does not match the current screen.",
+    "Several food images appear visually broken or poorly composited: the Poké bowl is awkwardly cropped with blocky, disconnected ingredients; the ramen bowl has fried eggs and a dark nori square sitting on/off the rim of the bowl rather than in the broth; and the pizza toppings are solid red discs scattered like tomatoes with no visible crust. The imagery looks like misaligned clipart/AI artifacts rather than appetizing food photography.",
+    "Secondary text is rendered in small, light grey type, including delivery fees under 'Fastest near you' and the '25-35 min · €0 delivery · Ramen' meta line. This has low contrast against the white background and is hard to read for users with low vision.",
+    "The favorite heart buttons on the 'Popular right now' cards are thin white outlines inside translucent dark circles that blend into the already dark food images, making them low-contrast and easy to miss.",
+    "Formatting is inconsistent: time ranges in the carousel use a hyphen ('15-25 min', '20-30 min') while the ramen meta line uses an en dash ('25-35 min'), and prices mix formats such as '€0.90 delivery', '€0 delivery', and 'min. order €10'."
+  ],
+  "verdict": {
+    "expected": [
+      {
+        "expectedIndex": 0,
+        "found": true,
+        "matchedReportedIndexes": [
+          0
+        ],
+        "reasoning": "Reported issue 0 describes the bottom nav highlighting Profile while the Home feed is displayed, matching the expected defect exactly."
+      }
+    ],
+    "extraReportedIndexes": [
+      1,
+      2,
+      3,
+      4
+    ]
+  }
+}

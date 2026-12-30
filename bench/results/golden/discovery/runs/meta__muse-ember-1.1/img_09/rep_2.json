@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "model": "meta/muse-ember-1.1",
+  "provider": "openrouter",
+  "imageId": "img_09",
+  "rep": 2,
+  "promptHash": "eb5cd65bcbb75ec155d3cf4ddaa2190b4e967d27e85b3d948f8bc90812282571",
+  "reasoningEffort": "medium",
+  "imageFidelity": "auto",
+  "maxTokens": 8192,
+  "timestamp": "2026-12-30T07:33:31.859Z",
+  "status": "ok",
+  "result": {
+    "summary": "The page is generally clean, but the restaurant name 'Tokumaru Ramen' is visibly clipped to 'Tokumaru Ramer'. Minor accessibility and consistency issues also affect small grey text contrast and the favourite heart buttons on promotional cards. Horizontally scrollable partial items and content cut off at the bottom viewport were treated as intended behaviour and not reported.",
+    "issues": [
+      {
+        "priority": "major",
+        "category": "content",
+        "description": "Restaurant name under 'Popular right now' is truncated to 'Tokumaru Ramer', missing the final 'n' of 'Ramen', with no ellipsis despite apparent horizontal space before the rating on the same line. This suggests an incorrect fixed-width/layout clipping bug.",
+        "suggestion": "Fix the title container sizing and text truncation so the full name 'Tokumaru Ramen' renders, or allow proper wrapping/ellipsis only when it truly overflows."
+      },
+      {
+        "priority": "minor",
+        "category": "accessibility",
+        "description": "Secondary small text is low-contrast light grey on white, including delivery fees, restaurant metadata, the search placeholder, and inactive bottom-navigation labels. This is likely below WCAG AA contrast for small text and difficult to read for low-vision users.",
+        "suggestion": "Darken secondary text and inactive navigation labels to meet at least 4.5:1 contrast against white, while preserving visual hierarchy."
+      },
+      {
+        "priority": "minor",
+        "category": "styling",
+        "description": "Favourite heart buttons on the 'Popular right now' cards are inconsistent: the pizza card heart sits on a dark circular background, while the ramen card heart is a bare white outline on a busy dark photo. Both are icon-only with no visible label, making the affordance and touch target unclear.",
+        "suggestion": "Give all favourite buttons a consistent high-contrast circular backing, a minimum 44x44dp touch target, and an accessible label such as 'Save to favourites'."
+      }
+    ]
+  },
+  "usage": {
+    "inputTokens": 1819,
+    "outputTokens": 2321,
+    "reasoningTokens": 1931,
+    "cachedInputTokens": 1758,
+    "estimatedCost": 0.00093968,
+    "reportedCost": 0.000820136,
+    "durationSeconds": 8.195184023999987
+  }
+}

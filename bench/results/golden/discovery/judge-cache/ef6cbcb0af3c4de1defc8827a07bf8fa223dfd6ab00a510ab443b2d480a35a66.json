@@ -1,0 +1,32 @@
+{
+  "judgeModel": "claude-haiku-5-5",
+  "judgePromptVersion": "v1",
+  "expectedIssues": [
+    "Bottom nav labels are cut off below the screen edge and a black horizontal bar overlaps the icons"
+  ],
+  "reportedIssues": [
+    "The bottom navigation bar is obscured by a thick black horizontal bar crossing through the center icons. The search and bookmark icons are partially hidden behind it and appear broken/unreadable, suggesting the OS home indicator or a rendering artifact is overlapping the app UI.",
+    "Inactive bottom navigation icons, especially the profile icon at the bottom-right, are rendered in very light grey with thin strokes on white and are barely visible. Secondary metadata such as delivery fees and '25-35 min · €0 delivery · Ramen' is also small, light grey, low-contrast text.",
+    "Favorite heart buttons on the 'Popular right now' cards are styled inconsistently: the Tokumaru Ramen Bar heart is a white outline directly on the photo with no backing, while the pizza card below has the same heart inside a dark circular background.",
+    "Card imagery in 'Fastest near you' has inconsistent framing: the Green Bowl Poké bowl is small and pushed to the top-right leaving large empty beige space, while the other cards have centered images that fill the frame differently.",
+    "On the Tokumaru Ramen Bar card, '€0 delivery' is shown twice in close proximity: once in the green badge on the image and again in the metadata line below the restaurant name."
+  ],
+  "verdict": {
+    "expected": [
+      {
+        "expectedIndex": 0,
+        "found": true,
+        "matchedReportedIndexes": [
+          0
+        ],
+        "reasoning": "Reported issue 0 describes the same bottom navigation bar being overlapped by a black horizontal bar across its icons, though it does not mention the cut-off labels."
+      }
+    ],
+    "extraReportedIndexes": [
+      1,
+      2,
+      3,
+      4
+    ]
+  }
+}

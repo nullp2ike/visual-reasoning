@@ -1,0 +1,33 @@
+{
+  "judgeModel": "claude-haiku-5-5",
+  "judgePromptVersion": "v1",
+  "expectedIssues": [
+    "Pizza category is selected but the feed still shows all cuisines"
+  ],
+  "reportedIssues": [
+    "Tokumaru Ramen Bar hero image is cropped unnaturally by the card bounds: the large bowl is oversized, off-center, and cut off at the bottom/right, leaving large dark empty areas on the sides. It looks like a mismatched aspect-ratio/object-position problem rather than an intentional close-up, and is inconsistent with the smaller, fully-contained dishes in the Fastest row.",
+    "Secondary text is low contrast on white/light backgrounds: search placeholder, delivery fees (e.g. €0.90 delivery), restaurant metadata under Tokumaru Ramen Bar, the grey (500+) rating count, and inactive bottom-navigation labels are light grey and difficult to read, likely below WCAG 4.5:1 contrast.",
+    "Favorite heart controls on the Popular cards are small icon-only buttons with a thin white outline placed over busy, dark food imagery inside a faint circular backdrop. They have low contrast, a likely sub-44pt touch target, and no visible text label.",
+    "Food imagery uses inconsistent art direction and composition: the Fastest row shows small, centered flat illustrations on contrasting backgrounds, while the Popular row uses large zoomed illustrations over blurred photographic-style backgrounds. The Green Bowl Poké dish is also offset so its time badge overlaps and obscures part of the bowl.",
+    "Metadata formatting is inconsistent: time ranges use an en dash in badges (15–25 min) but a hyphen in card details (25–35 min), and delivery prices mix €0 with €0.90/€2.40. This makes otherwise parallel information look uneven.",
+    "The notification bell's unread indicator is a tiny red dot overlapping the bell icon, conveying state by color and position alone and appearing as a stray mark at small sizes."
+  ],
+  "verdict": {
+    "expected": [
+      {
+        "expectedIndex": 0,
+        "found": false,
+        "matchedReportedIndexes": [],
+        "reasoning": "No reported issue mentions the Pizza category selection being ignored or the feed still showing all cuisines; all reports concern imagery, contrast, icons, formatting, and the bell indicator."
+      }
+    ],
+    "extraReportedIndexes": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  }
+}

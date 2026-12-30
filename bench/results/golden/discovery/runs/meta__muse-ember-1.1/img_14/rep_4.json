@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "model": "meta/muse-ember-1.1",
+  "provider": "openrouter",
+  "imageId": "img_14",
+  "rep": 4,
+  "promptHash": "eb5cd65bcbb75ec155d3cf4ddaa2190b4e967d27e85b3d948f8bc90812282571",
+  "reasoningEffort": "medium",
+  "imageFidelity": "auto",
+  "maxTokens": 8192,
+  "timestamp": "2026-12-30T07:33:43.777Z",
+  "status": "ok",
+  "result": {
+    "summary": "The page structure is intact, but the 'Fastest near you' carousel is visibly misaligned, restaurant imagery is inconsistently framed/scaled, and secondary text and icon-only controls have weak visibility and inconsistent styling.",
+    "issues": [
+      {
+        "priority": "major",
+        "category": "layout",
+        "description": "In the 'Fastest near you' row, the second restaurant card is vertically offset below the first. Its image, time badge, title, and delivery fee do not share the same top/bottom alignment or baseline as the neighboring card, creating a ragged, broken row.",
+        "suggestion": "Align all carousel cards to a common top baseline with identical image height and spacing, and verify title and metadata baselines match across cards."
+      },
+      {
+        "priority": "major",
+        "category": "styling",
+        "description": "Restaurant images in the same row are inconsistently framed and scaled: the poke bowl is pushed off-center to the right with excessive empty space on the left, while the burger is very small in the center of a large dark background. The images look like unfinished placeholders rather than a cohesive set.",
+        "suggestion": "Use a consistent image crop, subject size, and focal point for carousel cards so dishes are centered and fill the image area similarly."
+      },
+      {
+        "priority": "minor",
+        "category": "accessibility",
+        "description": "Small secondary text has low contrast, including the grey delivery-fee text under restaurants, the grey '25-35 min · €0 delivery · Ramen' line, unselected category chip labels on light grey, and green 'See all' links on white.",
+        "suggestion": "Darken secondary text and increase font size/weight to meet contrast guidelines while preserving the visual hierarchy."
+      },
+      {
+        "priority": "minor",
+        "category": "styling",
+        "description": "Favorite heart controls on the 'Popular right now' cards are inconsistent: one is a faint white outline directly on the image with almost no backdrop, while another sits on a distinct dark circular background. Visibility varies depending on the image behind it.",
+        "suggestion": "Give all favorite buttons the same semi-opaque circular backdrop, consistent size and padding, and a clear filled/unfilled state."
+      }
+    ]
+  },
+  "usage": {
+    "inputTokens": 1821,
+    "outputTokens": 2597,
+    "reasoningTokens": 2049,
+    "cachedInputTokens": 1756,
+    "estimatedCost": 0.00103642,
+    "reportedCost": 0.000917012,
+    "durationSeconds": 10.009612596000022
+  }
+}

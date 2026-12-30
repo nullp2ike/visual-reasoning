@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "model": "meta/muse-ember-1.1",
+  "provider": "openrouter",
+  "imageId": "img_04",
+  "rep": 1,
+  "promptHash": "eb5cd65bcbb75ec155d3cf4ddaa2190b4e967d27e85b3d948f8bc90812282571",
+  "reasoningEffort": "medium",
+  "imageFidelity": "auto",
+  "maxTokens": 8192,
+  "timestamp": "2026-12-30T07:33:12.535Z",
+  "status": "ok",
+  "result": {
+    "summary": "Found several visually broken elements: an erroneous '-0%' discount badge, inconsistent time-badge placement on the restaurant cards, mismatched image styles and cropping, and low-contrast secondary text that harms readability.",
+    "issues": [
+      {
+        "priority": "major",
+        "category": "content",
+        "description": "The pizza card in 'Popular right now' shows a '-0%' badge in the top-left pill. A negative zero percent discount is nonsensical placeholder/broken data and undermines trust in pricing.",
+        "suggestion": "Fix the discount calculation so a 0% discount shows no badge, and valid discounts show a positive percentage such as '-20%'. Add a guard against rendering zero or negative-zero values."
+      },
+      {
+        "priority": "major",
+        "category": "accessibility",
+        "description": "Secondary text is rendered in very light gray on white and fails readability: delivery fees under 'Fastest near you' (€0.90/€2.40/€1.90 delivery), metadata under 'Tokumaru Ramen Bar', the search placeholder 'Restaurants, dishes, groceries', and inactive bottom navigation labels (Search, Orders, Profile).",
+        "suggestion": "Darken secondary text to meet WCAG AA contrast (at least 4.5:1 for normal text), increase font size/weight slightly, and ensure inactive navigation items remain legible without relying on color alone."
+      },
+      {
+        "priority": "minor",
+        "category": "layout",
+        "description": "Time badges on the 'Fastest near you' cards are inconsistently positioned: the '15–25 min' badge on Green Bowl Poké straddles and overhangs the bottom edge of the image, while the '20–30 min' badge on Smash Bros Burgers sits fully inside the image. This looks clipped/misaligned.",
+        "suggestion": "Standardize badge placement on all cards, e.g. inset 8–12px from the bottom-left inside the image with consistent padding, so badges do not overhang the rounded card bounds unevenly."
+      },
+      {
+        "priority": "minor",
+        "category": "styling",
+        "description": "Card imagery is visually inconsistent and awkwardly cropped within the same rows: photo-style plates sit next to flat illustrations, the Green Bowl Poké bowl is cropped at its card edge, and the Smash Bros burger floats detached against a dark background. This creates an unfinished, mismatched look.",
+        "suggestion": "Use a single image treatment for all restaurant cards (all photography or all illustration) with consistent aspect ratio, object-fit, subject centering, and background treatment."
+      },
+      {
+        "priority": "minor",
+        "category": "accessibility",
+        "description": "Favorite heart buttons on the large restaurant cards have very low-contrast, semi-transparent dark circular backgrounds over dark imagery, making the white heart outline hard to see and the tap target unclear. The bell notification dot in the header also sits awkwardly clipped at the edge of the bell icon.",
+        "suggestion": "Give favorite buttons a solid scrim/background with sufficient contrast and a minimum 44px touch target, and reposition the notification dot fully inside the button/icon bounds with adequate padding."
+      }
+    ]
+  },
+  "usage": {
+    "inputTokens": 1821,
+    "outputTokens": 2533,
+    "reasoningTokens": 1819,
+    "cachedInputTokens": 0,
+    "estimatedCost": 0.00101402,
+    "reportedCost": 0.00101402,
+    "durationSeconds": 9.462711737000005
+  }
+}

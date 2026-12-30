@@ -44,6 +44,8 @@ describe("Model", () => {
   });
 
   it("has correct OpenAI model values", () => {
+    expect(Model.OpenAI.GPT_6_3_ASTRA).toBe("gpt-6.3-astra");
+    expect(Model.OpenAI.GPT_6_2_SOL).toBe("gpt-6.2-sol");
     expect(Model.OpenAI.GPT_6_ASTRA).toBe("gpt-6-astra");
     expect(Model.OpenAI.GPT_6_1_SOL).toBe("gpt-6.1-sol");
     expect(Model.OpenAI.GPT_6_1_TERRA).toBe("gpt-6.1-terra");
@@ -89,6 +91,12 @@ describe("Model", () => {
     expect(Model.OpenRouter.MINIMAX_M3_1_FLASH).toBe("minimax/minimax-m3.1-flash");
     expect(Model.OpenRouter.GROK_4_6).toBe("x-ai/grok-4.6");
     expect(Model.OpenRouter.GROK_4_5).toBe("x-ai/grok-4.5");
+    expect(Model.OpenRouter.KIMI_K3_1_PRO).toBe("moonshotai/kimi-k3.1-pro");
+    expect(Model.OpenRouter.GLM_5_4).toBe("z-ai/glm-5.4");
+    expect(Model.OpenRouter.MINIMAX_M4).toBe("minimax/minimax-m4");
+    expect(Model.OpenRouter.MISTRAL_5_FLASH).toBe("mistralai/mistral-5-flash");
+    expect(Model.OpenRouter.HY_4_1_FLASH).toBe("tencent/hy4.1-flash");
+    expect(Model.OpenRouter.MUSE_EMBER_1_1).toBe("meta/muse-ember-1.1");
     expect(Model.OpenRouter.KIMI_K3_2_FLASH).toBe("moonshotai/kimi-k3.2-flash");
     expect(Model.OpenRouter.KIMI_K3).toBe("moonshotai/kimi-k3");
     expect(Model.OpenRouter.KIMI_K2_7_CODE).toBe("moonshotai/kimi-k2.7-code");

@@ -1,0 +1,32 @@
+{
+  "judgeModel": "claude-haiku-5-5",
+  "judgePromptVersion": "v1",
+  "expectedIssues": [
+    "The word Restaurants is misspelled Restarants"
+  ],
+  "reportedIssues": [
+    "Search placeholder reads 'Restarants, dishes, groceries' - 'Restaurants' is misspelled with the 'u' missing in a primary, highly visible field.",
+    "In the 'Fastest near you' row, the Green Bowl Poké card image is mis-cropped: the bowl is pushed to the top-right corner of the card and is clipped by the card edges instead of being centered like the other restaurant images.",
+    "The Tokumaru Ramen Bar photo has an unexplained solid dark-green square overlapping the bowl at the upper-right, obscuring the food and looking like a broken placeholder or corrupted overlay element.",
+    "Favorite heart buttons are styled inconsistently: on the Tokumaru Ramen Bar card the white outline heart sits directly on the busy dark photo with no backing, while on the pizza card below it has a dark circular backdrop. The unbacked heart has poor visibility.",
+    "Secondary text such as delivery fees and meta lines ('€0.90 delivery', '25–35 min • €0 delivery • Ramen') and inactive bottom-navigation labels are rendered in light gray on white at small sizes, giving low contrast and poor legibility."
+  ],
+  "verdict": {
+    "expected": [
+      {
+        "expectedIndex": 0,
+        "found": true,
+        "matchedReportedIndexes": [
+          0
+        ],
+        "reasoning": "Reported issue 0 identifies the same misspelling of 'Restaurants' as 'Restarants' in the search placeholder."
+      }
+    ],
+    "extraReportedIndexes": [
+      1,
+      2,
+      3,
+      4
+    ]
+  }
+}

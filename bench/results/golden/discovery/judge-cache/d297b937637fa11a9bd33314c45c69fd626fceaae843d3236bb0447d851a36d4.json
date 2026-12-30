@@ -1,0 +1,30 @@
+{
+  "judgeModel": "claude-haiku-5-5",
+  "judgePromptVersion": "v1",
+  "expectedIssues": [
+    "Discount badge shows −100%"
+  ],
+  "reportedIssues": [
+    "The partially visible pizza card in 'Popular right now' shows a '-100%' promotional badge, which is an impossible/invalid discount and appears to be broken placeholder or rendering data.",
+    "Favourite heart buttons on the Popular cards have inconsistent, low-contrast backgrounds: the heart on the Tokumaru Ramen Bar card is a faint white outline directly on the dark photo edge with almost no scrim, while the next card uses a dark circle, making the first button hard to see and tap targets unclear.",
+    "Restaurant card information is inconsistent between sections: 'Fastest near you' cards show only name and delivery fee with time only as an image badge and no rating, category, or favourite button, while 'Popular right now' cards show rating, time, delivery fee, and category in metadata and repeat the delivery fee in an image badge, creating visual imbalance and redundant information.",
+    "Secondary text is low contrast and small: unselected category chips, the search placeholder, delivery fees, and metadata such as '25-35 min · €0 delivery · Ramen' use light grey text on white/light-grey backgrounds that is difficult to read."
+  ],
+  "verdict": {
+    "expected": [
+      {
+        "expectedIndex": 0,
+        "found": true,
+        "matchedReportedIndexes": [
+          0
+        ],
+        "reasoning": "Reported issue 0 describes the same '-100%' promotional badge on the pizza card in Popular right now as an invalid discount."
+      }
+    ],
+    "extraReportedIndexes": [
+      1,
+      2,
+      3
+    ]
+  }
+}

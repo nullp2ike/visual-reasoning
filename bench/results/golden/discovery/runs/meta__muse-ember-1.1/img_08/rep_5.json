@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "model": "meta/muse-ember-1.1",
+  "provider": "openrouter",
+  "imageId": "img_08",
+  "rep": 5,
+  "promptHash": "eb5cd65bcbb75ec155d3cf4ddaa2190b4e967d27e85b3d948f8bc90812282571",
+  "reasoningEffort": "medium",
+  "imageFidelity": "auto",
+  "maxTokens": 8192,
+  "timestamp": "2026-12-30T07:33:29.693Z",
+  "status": "ok",
+  "result": {
+    "summary": "The page is broadly coherent, but several visual defects are visible: a spelling error in the search placeholder, low-contrast secondary text and icon buttons, an obscured notification indicator, and inconsistent food-image framing in the carousel cards.",
+    "issues": [
+      {
+        "priority": "major",
+        "category": "content",
+        "description": "The search field placeholder reads 'Restarants, dishes, groceries' with the 'u' missing from 'Restaurants'.",
+        "suggestion": "Correct the placeholder to 'Restaurants, dishes, groceries' and proof similar static strings."
+      },
+      {
+        "priority": "major",
+        "category": "accessibility",
+        "description": "Small grey secondary text has low contrast on white/light backgrounds, including the search placeholder, delivery-fee labels under 'Fastest near you', the '25-35 min · €0 delivery · Ramen' meta line, and the inactive Search/Orders/Profile labels in the bottom navigation. This makes text hard to read for low-vision users.",
+        "suggestion": "Darken secondary text to meet at least WCAG AA 4.5:1 contrast (e.g. a dark grey such as #595959 or darker) and increase its size/weight slightly."
+      },
+      {
+        "priority": "major",
+        "category": "accessibility",
+        "description": "The favourite heart buttons on the 'Popular right now' cards are thin white outlines on a dark translucent circle, have very low visibility against the food photography, and appear smaller than a comfortable touch target with no visible label/state.",
+        "suggestion": "Give the buttons a solid high-contrast circular background, a larger 44x44pt+ touch area, a filled state when favourited, and an accessible label such as 'Save to favourites'."
+      },
+      {
+        "priority": "minor",
+        "category": "layout",
+        "description": "Food imagery in the 'Fastest near you' cards is framed inconsistently: the poké bowl is pushed far right leaving empty space on the left, the burger is centred, and the pasta dish is cropped into the top-right corner. The cards therefore look misaligned and unbalanced.",
+        "suggestion": "Apply a uniform image crop/object-position and focal point to all carousel cards so the subject is consistently centred, and keep the time badge position identical across cards."
+      },
+      {
+        "priority": "minor",
+        "category": "styling",
+        "description": "The red unread dot on the notification bell in the top-right is partly hidden behind the bell icon, looking like a rendering artifact rather than a clear badge.",
+        "suggestion": "Reposition the dot fully outside the bell glyph at the top-right of the button with a white stroke/outline so it reads as an intentional unread indicator."
+      },
+      {
+        "priority": "minor",
+        "category": "styling",
+        "description": "Bottom navigation icons have inconsistent line weight and visual alignment, with the Orders icon appearing cramped/bookmark-like compared with Home, Search and Profile, and inactive icons rendered in very light grey.",
+        "suggestion": "Use a consistent icon set with matched stroke width, optical size and baseline alignment, and darken inactive icons/labels to an accessible contrast level."
+      }
+    ]
+  },
+  "usage": {
+    "inputTokens": 1821,
+    "outputTokens": 2430,
+    "reasoningTokens": 1769,
+    "cachedInputTokens": 1756,
+    "estimatedCost": 0.0009779699999999999,
+    "reportedCost": 0.000858562,
+    "durationSeconds": 9.36272127900002
+  }
+}

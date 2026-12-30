@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "model": "meta/muse-ember-1.1",
+  "provider": "openrouter",
+  "imageId": "img_17",
+  "rep": 4,
+  "promptHash": "eb5cd65bcbb75ec155d3cf4ddaa2190b4e967d27e85b3d948f8bc90812282571",
+  "reasoningEffort": "medium",
+  "imageFidelity": "auto",
+  "maxTokens": 8192,
+  "timestamp": "2026-12-30T07:33:51.493Z",
+  "status": "ok",
+  "result": {
+    "summary": "The home feed layout is generally polished, but the bottom navigation active state contradicts the visible Home content, restaurant imagery uses inconsistent placeholder-style illustration collages, and several secondary texts and icon buttons have low contrast or inconsistent affordances.",
+    "issues": [
+      {
+        "priority": "major",
+        "category": "functionality",
+        "description": "The bottom navigation highlights 'Profile' in green while the screen content is the Home restaurant feed; 'Home' appears inactive in grey.",
+        "suggestion": "Set the active tab state to match the current screen, highlighting 'Home' on this feed and only highlighting 'Profile' when the profile screen is shown."
+      },
+      {
+        "priority": "major",
+        "category": "styling",
+        "description": "Restaurant card images mix flat illustrations composited over blurred photographic backgrounds (burger, ramen, pizza, poke bowl), with elements floating or cropped awkwardly against the background, making cards look like unfinished placeholders rather than production food photos.",
+        "suggestion": "Replace the collages with consistent, real restaurant/food photography using the same crop, scale, and color treatment across all cards, or use a single coherent illustration style without photographic backdrops."
+      },
+      {
+        "priority": "minor",
+        "category": "accessibility",
+        "description": "Low-contrast grey text is used for the search placeholder, 'DELIVER TO' label, delivery fees, and restaurant metadata on white or light-grey backgrounds, reducing legibility.",
+        "suggestion": "Darken secondary text and placeholder text to meet WCAG contrast requirements against their backgrounds while retaining the visual hierarchy."
+      },
+      {
+        "priority": "minor",
+        "category": "accessibility",
+        "description": "Favourite heart buttons on the large Popular cards are thin white outlines on semi-transparent dark circles over dark food imagery, making them low-contrast and hard to discern; the Fastest carousel cards have no favourite button at all.",
+        "suggestion": "Give favourite buttons a solid high-contrast background and clearer icon stroke, enlarge the touch target, and apply the favourite affordance consistently across all restaurant cards."
+      }
+    ]
+  },
+  "usage": {
+    "inputTokens": 1821,
+    "outputTokens": 2619,
+    "reasoningTokens": 2112,
+    "cachedInputTokens": 0,
+    "estimatedCost": 0.00104412,
+    "reportedCost": 0.00104412,
+    "durationSeconds": 10.78541946299997
+  }
+}

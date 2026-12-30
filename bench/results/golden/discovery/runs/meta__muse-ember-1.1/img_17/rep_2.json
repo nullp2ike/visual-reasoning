@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "model": "meta/muse-ember-1.1",
+  "provider": "openrouter",
+  "imageId": "img_17",
+  "rep": 2,
+  "promptHash": "eb5cd65bcbb75ec155d3cf4ddaa2190b4e967d27e85b3d948f8bc90812282571",
+  "reasoningEffort": "medium",
+  "imageFidelity": "auto",
+  "maxTokens": 8192,
+  "timestamp": "2026-12-30T07:33:50.110Z",
+  "status": "ok",
+  "result": {
+    "summary": "The page layout is generally intact, but the bottom navigation's active state mismatches the Home content being shown, and several food images look distorted or poorly composited. There are also minor contrast and formatting inconsistencies.",
+    "issues": [
+      {
+        "priority": "major",
+        "category": "functionality",
+        "description": "The bottom navigation highlights 'Profile' in green with a filled-style icon, while the inactive 'Home' icon is grey, even though the visible content is the Home/discovery feed with restaurants and categories. The active tab state does not match the current screen.",
+        "suggestion": "Set 'Home' as the active state on this screen and leave 'Profile' inactive, reserving the green highlight only when the Profile screen is open."
+      },
+      {
+        "priority": "major",
+        "category": "styling",
+        "description": "Several food images appear visually broken or poorly composited: the Poké bowl is awkwardly cropped with blocky, disconnected ingredients; the ramen bowl has fried eggs and a dark nori square sitting on/off the rim of the bowl rather than in the broth; and the pizza toppings are solid red discs scattered like tomatoes with no visible crust. The imagery looks like misaligned clipart/AI artifacts rather than appetizing food photography.",
+        "suggestion": "Replace the distorted food imagery with correctly cropped, high-quality photos or illustrations where toppings sit naturally in the dishes and bowls/plates are not unintentionally truncated."
+      },
+      {
+        "priority": "minor",
+        "category": "accessibility",
+        "description": "Secondary text is rendered in small, light grey type, including delivery fees under 'Fastest near you' and the '25-35 min · €0 delivery · Ramen' meta line. This has low contrast against the white background and is hard to read for users with low vision.",
+        "suggestion": "Darken the secondary text color to meet WCAG AA contrast against white and increase its font size slightly."
+      },
+      {
+        "priority": "minor",
+        "category": "accessibility",
+        "description": "The favorite heart buttons on the 'Popular right now' cards are thin white outlines inside translucent dark circles that blend into the already dark food images, making them low-contrast and easy to miss.",
+        "suggestion": "Give the favorite buttons a more opaque, contrasting background and a bolder icon, and ensure they meet minimum touch-target size and contrast requirements."
+      },
+      {
+        "priority": "minor",
+        "category": "content",
+        "description": "Formatting is inconsistent: time ranges in the carousel use a hyphen ('15-25 min', '20-30 min') while the ramen meta line uses an en dash ('25-35 min'), and prices mix formats such as '€0.90 delivery', '€0 delivery', and 'min. order €10'.",
+        "suggestion": "Standardize time-range punctuation and currency formatting (e.g., always two decimal places for delivery fees) across all cards and banners."
+      }
+    ]
+  },
+  "usage": {
+    "inputTokens": 1819,
+    "outputTokens": 2131,
+    "reasoningTokens": 1562,
+    "cachedInputTokens": 0,
+    "estimatedCost": 0.00087318,
+    "reportedCost": 0.00087318,
+    "durationSeconds": 7.546052280000003
+  }
+}

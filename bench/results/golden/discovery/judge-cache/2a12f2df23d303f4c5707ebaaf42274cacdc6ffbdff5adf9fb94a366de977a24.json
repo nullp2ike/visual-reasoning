@@ -1,0 +1,32 @@
+{
+  "judgeModel": "claude-haiku-5-5",
+  "judgePromptVersion": "v1",
+  "expectedIssues": [
+    "Fastest near you carousel card heights are misaligned with each other"
+  ],
+  "reportedIssues": [
+    "In the 'Fastest near you' horizontal row, the middle card 'Smash Bros Burgers' is vertically offset downward compared to the cards on either side. Its thumbnail, title, and delivery fee do not share a common top/baseline with 'Green Bowl Poké' and 'Trattoria Piccol', breaking the row alignment.",
+    "Food imagery in the restaurant cards is inconsistently cropped and positioned. The Green Bowl plate is pushed to the upper-right with large empty space, the burger image sits off-center, and the Tokumaru Ramen bowl in the large Popular card is oversized and clipped at the bottom of its image container, with a detached dark garnish square at the rim.",
+    "Favorite heart buttons on Popular cards are styled inconsistently: the Tokumaru Ramen heart is a bare white outline directly on the dark photo, while the pizza card heart sits inside a visible dark circular background. This creates uneven contrast and an unfinished appearance.",
+    "Small secondary text is low contrast on white/light backgrounds, including delivery fees under Fastest cards, metadata under Tokumaru Ramen Bar, category chips other than 'All', and the search placeholder. The light grey text is difficult to read at this size.",
+    "Bottom navigation icons have inconsistent visual weight and vertical alignment. The Orders icon is taller and bookmark-like compared with Home, Search, and Profile, and its label baseline does not visually match the other items, making the bar look uneven."
+  ],
+  "verdict": {
+    "expected": [
+      {
+        "expectedIndex": 0,
+        "found": true,
+        "matchedReportedIndexes": [
+          0
+        ],
+        "reasoning": "Reported issue 0 describes the middle Fastest card being vertically offset from its neighbors, breaking row alignment, which is the same misalignment defect."
+      }
+    ],
+    "extraReportedIndexes": [
+      1,
+      2,
+      3,
+      4
+    ]
+  }
+}

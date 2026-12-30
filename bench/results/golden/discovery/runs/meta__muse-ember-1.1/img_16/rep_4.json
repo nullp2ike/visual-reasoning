@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "model": "meta/muse-ember-1.1",
+  "provider": "openrouter",
+  "imageId": "img_16",
+  "rep": 4,
+  "promptHash": "eb5cd65bcbb75ec155d3cf4ddaa2190b4e967d27e85b3d948f8bc90812282571",
+  "reasoningEffort": "medium",
+  "imageFidelity": "auto",
+  "maxTokens": 8192,
+  "timestamp": "2026-12-30T07:33:49.373Z",
+  "status": "ok",
+  "result": {
+    "summary": "The overall layout and navigation are intact, ignoring the intentional horizontal carousels and bottom-viewport cutoff. The main visual defects are inconsistent food imagery that looks like mismatched placeholders, a selected category filter that does not match the displayed restaurants, and low-contrast/inconsistent interactive elements.",
+    "issues": [
+      {
+        "priority": "major",
+        "category": "styling",
+        "description": "Food imagery mixes photographic top-down shots (poke bowl, pasta) with flat cartoon illustrations (burger, ramen, pizza) with different backgrounds, lighting and rendering styles, making the cards look pasted together from inconsistent placeholders.",
+        "suggestion": "Use a single consistent photography or illustration style, crop, lighting and background treatment for all restaurant cards."
+      },
+      {
+        "priority": "major",
+        "category": "functionality",
+        "description": "The 'Pizza' category chip is selected, but 'Fastest near you' shows poke, burgers and pasta, and 'Popular right now' leads with ramen, so the active filter does not match the visible results.",
+        "suggestion": "Apply the selected Pizza filter to both sections or change the selected chip to match the restaurants being displayed."
+      },
+      {
+        "priority": "minor",
+        "category": "accessibility",
+        "description": "The favorite heart on the Tokumaru Ramen Bar card is a white outline placed directly on a busy dark photo with no backing circle, while the card below has a dark circular backing, resulting in inconsistent and low contrast for the icon-only button.",
+        "suggestion": "Give both favorite buttons a consistent solid or semi-transparent circular background, sufficient contrast, and a minimum touch target size with an accessible label."
+      },
+      {
+        "priority": "minor",
+        "category": "accessibility",
+        "description": "Secondary text including the search placeholder, delivery fees, delivery metadata separators and 'DELIVER TO' label is small light grey text with low contrast against white/light-grey backgrounds.",
+        "suggestion": "Darken secondary text and increase font size/weight to meet WCAG contrast requirements while retaining visual hierarchy."
+      },
+      {
+        "priority": "minor",
+        "category": "layout",
+        "description": "Restaurant cards are inconsistent: 'Popular right now' cards show rating, delivery time, fee, cuisine and a favorite button, while 'Fastest near you' cards show only name and delivery fee with a time badge, creating an uneven information hierarchy.",
+        "suggestion": "Standardize card metadata across sections, or intentionally differentiate the layouts with a clear visual hierarchy."
+      }
+    ]
+  },
+  "usage": {
+    "inputTokens": 1821,
+    "outputTokens": 2601,
+    "reasoningTokens": 2005,
+    "cachedInputTokens": 1756,
+    "estimatedCost": 0.00103782,
+    "reportedCost": 0.000918412,
+    "durationSeconds": 10.082151393000036
+  }
+}

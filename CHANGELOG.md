@@ -8,6 +8,20 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 
+- **GPT-6.3 Astra (`gpt-6.3-astra`) and GPT-6.2 Sol (`gpt-6.2-sol`)** as supported OpenAI models, at **$8 / $40** and **$2 / $10 per MTok**. No driver changes were needed. `low` is the lowest `reasoningEffort` they accept; `minimal` returns HTTP 400. On the `golden` discovery bench (judged by `claude-haiku-5-5`, `medium` effort, 5 reps, 90 of 90 calls each), **GPT-6.2 Sol scored 100% recall with 0% flakiness**, up from GPT-6.1 Sol's 91%, at a 3.7s median and $0.0062 per run, the cheapest model so far with perfect recall. It is noisier than 6.1 Sol: 0.93 extras per run against 0.04, mostly low-contrast grey text, including on the clean control in all five runs. **GPT-6.3 Astra scored 87%** with 0.69 extras at $0.021 per run, and usually missed the -100% discount badge and the misaligned card heights. Available as `Model.OpenAI.GPT_6_3_ASTRA` and `Model.OpenAI.GPT_6_2_SOL`. The default OpenAI model is still `gpt-6.1-terra`.
+- **Six more OpenRouter models**, all in the discovery bench roster. Scores are from the same `golden` setup, 90 of 90 calls each:
+
+  | Model           | Constant (`Model.OpenRouter`) | $/MTok         | Recall | Extras / run | Median | Cost / run |
+  | --------------- | ----------------------------- | -------------- | ------ | ------------ | ------ | ---------- |
+  | Muse Ember 1.1  | `MUSE_EMBER_1_1`              | $0.07 / $0.35  | 99%    | 2.58         | 7.5s   | $0.0008    |
+  | Mistral 5 Flash | `MISTRAL_5_FLASH`             | $0.084 / $0.24 | 71%    | 0.17         | 4.4s   | $0.0002    |
+  | Hy4.1 Flash     | `HY_4_1_FLASH`                | $0.035 / $0.14 | 71%    | 0.10         | 44.8s  | $0.0005    |
+  | Kimi K3.1 Pro   | `KIMI_K3_1_PRO`               | $2 / $10       | 67%    | 0.16         | 4.3s   | $0.0064    |
+  | MiniMax M4      | `MINIMAX_M4`                  | $0.80 / $3.10  | 55%    | 0.49         | 4.1s   | $0.0029    |
+  | GLM 5.4         | `GLM_5_4`                     | $1.40 / $4.40  | 53%    | 0.36         | 1.5s   | $0.0026    |
+
+  **Muse Ember 1.1, Hy4.1 Flash, MiniMax M4 and GLM 5.4 get the 32768-token output budget automatically**: with no `reasoningEffort` set they reason at their own top effort and truncated at the 4096 default. An explicit `maxTokens` still wins. GLM 5.4, Kimi K3.1 Pro, Mistral 5 Flash and Hy4.1 Flash list no `medium` effort of their own, so OpenRouter decides what a `medium` request runs at.
+
 - **Kimi K3.2 Flash (`moonshotai/kimi-k3.2-flash`)** as a supported OpenRouter model, at **$0.30 / $1.20 per MTok**. It is the first Flash tier in the Kimi family, and both OpenRouter hosts charge the same rate. No driver changes were needed. On the `golden` discovery bench (judged by `claude-haiku-5-5`, `medium` effort, 5 reps, 90 of 90 calls) it scored **76% recall with no extras in any run** at a 2.7s median and $0.0005 per run, against Kimi K3's 75% recall at a 52.6s median and $0.014. It never found the cut-off restaurant name, and usually missed the two missing-icon defects. **Set `reasoningEffort` explicitly:** with none set the model runs at its own `max` effort, using about five times the output tokens. Available as `Model.OpenRouter.KIMI_K3_2_FLASH`, and it is in the discovery bench roster.
 
 ## [0.34.0] - 2026-12-22

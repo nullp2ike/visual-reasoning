@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "model": "meta/muse-ember-1.1",
+  "provider": "openrouter",
+  "imageId": "img_17",
+  "rep": 5,
+  "promptHash": "eb5cd65bcbb75ec155d3cf4ddaa2190b4e967d27e85b3d948f8bc90812282571",
+  "reasoningEffort": "medium",
+  "imageFidelity": "auto",
+  "maxTokens": 8192,
+  "timestamp": "2026-12-30T07:33:51.780Z",
+  "status": "ok",
+  "result": {
+    "summary": "The home feed loads with a generally clean layout, but the bottom navigation active state does not match the current screen, and restaurant cards and favourite controls are styled inconsistently. Small secondary text also has weak contrast and readability.",
+    "issues": [
+      {
+        "priority": "major",
+        "category": "functionality",
+        "description": "Bottom navigation shows Profile highlighted in green as the active tab, while the content displayed is the Home feed. Home is shown inactive in grey.",
+        "suggestion": "Highlight Home as active on the home screen and only highlight Profile when the user is on the Profile screen."
+      },
+      {
+        "priority": "major",
+        "category": "accessibility",
+        "description": "Favourite heart icons on Popular cards and the notification bell are icon-only controls with no visible text label and a small tap target, making them hard to identify and operate for some users.",
+        "suggestion": "Add accessible labels such as 'Save Tokumaru Ramen Bar to favourites' and 'Notifications', and increase tap targets to at least 44x44pt while keeping the visual icon."
+      },
+      {
+        "priority": "minor",
+        "category": "accessibility",
+        "description": "Secondary text including 'DELIVER TO', search placeholder text, delivery fees and card metadata is small light grey on white/light grey, reducing readability.",
+        "suggestion": "Darken secondary text to meet WCAG AA contrast for small text and slightly increase its font size."
+      },
+      {
+        "priority": "minor",
+        "category": "styling",
+        "description": "Favourite button styling is inconsistent in Popular right now: the heart on Tokumaru Ramen Bar has no backing circle, while the heart on the pizza card below has a dark circular background. The first heart has lower visibility against busy imagery.",
+        "suggestion": "Use a consistent semi-transparent circular backdrop behind all favourite hearts for uniform contrast and appearance."
+      },
+      {
+        "priority": "minor",
+        "category": "content",
+        "description": "Restaurant card information is inconsistent between sections. Fastest near you cards show only name and delivery fee, with no rating, category or favourite action, while Popular cards show rating, delivery time, fee and category, and Tokumaru Ramen Bar repeats '€0 delivery' both as an image badge and in the metadata line below.",
+        "suggestion": "Define a single card metadata pattern for all restaurant cards and remove duplicate delivery-fee information."
+      },
+      {
+        "priority": "minor",
+        "category": "layout",
+        "description": "Food imagery framing and style are inconsistent: the Green Bowl Poké bowl is pushed far right leaving large empty space, while other cards centre the dish, and backgrounds alternate between light, dark blurred and wood textures.",
+        "suggestion": "Standardise image aspect ratio, subject centring and background treatment across all restaurant cards."
+      }
+    ]
+  },
+  "usage": {
+    "inputTokens": 1821,
+    "outputTokens": 2517,
+    "reasoningTokens": 1881,
+    "cachedInputTokens": 1756,
+    "estimatedCost": 0.0010084199999999999,
+    "reportedCost": 0.000889012,
+    "durationSeconds": 9.521958431999956
+  }
+}

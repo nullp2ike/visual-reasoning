@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "model": "meta/muse-ember-1.1",
+  "provider": "openrouter",
+  "imageId": "img_01",
+  "rep": 1,
+  "promptHash": "eb5cd65bcbb75ec155d3cf4ddaa2190b4e967d27e85b3d948f8bc90812282571",
+  "reasoningEffort": "medium",
+  "imageFidelity": "auto",
+  "maxTokens": 8192,
+  "timestamp": "2026-12-30T07:28:04.854Z",
+  "status": "ok",
+  "result": {
+    "summary": "Found a major content bug with a raw localization key shown as a heading, a major image layout problem in the restaurant carousel where photos are not filling/centering consistently in their cards, and minor low-contrast secondary text throughout. Horizontally scrollable items partially visible at the right edge and the card cut off at the bottom of the viewport were excluded as intentional.",
+    "issues": [
+      {
+        "priority": "major",
+        "category": "content",
+        "description": "Section heading displays the raw localization key 'home_feed.popular_title' instead of translated user-facing text, unlike the properly rendered 'Fastest near you' heading above it.",
+        "suggestion": "Replace the raw key with the localized string (e.g. 'Popular near you') and add a fallback / QA check so untranslated keys are never shown in production."
+      },
+      {
+        "priority": "major",
+        "category": "layout",
+        "description": "Images in the 'Fastest near you' carousel do not fill their cards consistently: the poke bowl is small and off-center toward the top-right with large empty background, the burger floats in the middle of a dark background, and dishes appear letterboxed/contained rather than cropped to fill, unlike the large cards below.",
+        "suggestion": "Use a consistent aspect ratio and object-fit: cover with centered focal-point cropping for all restaurant card images so each dish fills the image area uniformly."
+      },
+      {
+        "priority": "minor",
+        "category": "accessibility",
+        "description": "Secondary text is rendered in light gray with low contrast, including delivery fees/times (e.g. '€0.90 delivery'), the search placeholder, and inactive bottom-navigation labels ('Search', 'Orders', 'Profile').",
+        "suggestion": "Darken secondary text colors to meet WCAG AA contrast (at least 4.5:1 for normal text) against their white/light-gray backgrounds."
+      }
+    ]
+  },
+  "usage": {
+    "inputTokens": 1819,
+    "outputTokens": 2425,
+    "reasoningTokens": 2055,
+    "cachedInputTokens": 0,
+    "estimatedCost": 0.00097608,
+    "reportedCost": 0.00097608,
+    "durationSeconds": 8.326462042
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "model": "meta/muse-ember-1.1",
+  "provider": "openrouter",
+  "imageId": "img_06",
+  "rep": 4,
+  "promptHash": "eb5cd65bcbb75ec155d3cf4ddaa2190b4e967d27e85b3d948f8bc90812282571",
+  "reasoningEffort": "medium",
+  "imageFidelity": "auto",
+  "maxTokens": 8192,
+  "timestamp": "2026-12-30T07:33:22.704Z",
+  "status": "ok",
+  "result": {
+    "summary": "The page layout is generally intact, but the bottom navigation has a missing icon and there are a few inconsistent visual treatments in the restaurant cards that make them look broken or unfinished.",
+    "issues": [
+      {
+        "priority": "major",
+        "category": "missing-element",
+        "description": "The 'Orders' tab in the bottom navigation bar has no icon above its label, unlike Home, Search, and Profile. This leaves empty space, breaks the alignment and visual rhythm of the four tabs, and makes Orders look unfinished.",
+        "suggestion": "Add an Orders icon (e.g., receipt/bag/list) above the 'Orders' label, using the same size, stroke weight, and vertical spacing as the other tab icons."
+      },
+      {
+        "priority": "minor",
+        "category": "styling",
+        "description": "Favourite heart buttons in 'Popular right now' are inconsistent: the pizza card heart sits on a dark circular button background, while the Tokumaru Ramen Bar heart is only a white outline directly over the dark, busy photo with no scrim/background. This makes the first heart hard to see and gives the two cards different button treatments.",
+        "suggestion": "Give all favourite buttons the same semi-transparent dark circular background, size, and padding so they are consistently visible and tappable."
+      },
+      {
+        "priority": "minor",
+        "category": "layout",
+        "description": "Restaurant thumbnails in 'Fastest near you' have inconsistent framing. The Green Bowl Poké image shows a small bowl floating with a large amount of empty beige space around it, while the other cards fill their frames, making the first card look like a placeholder or broken image crop.",
+        "suggestion": "Standardize image crop/scale across restaurant cards so the food fills the thumbnail consistently, with similar subject size and positioning."
+      },
+      {
+        "priority": "minor",
+        "category": "accessibility",
+        "description": "Secondary metadata such as delivery fees ('€0.90 delivery'), time/delivery details, and inactive bottom-nav labels are rendered in small, light grey text on white/light backgrounds, giving low contrast and readability.",
+        "suggestion": "Darken secondary text and/or increase its font size to meet accessible contrast ratios while retaining the visual hierarchy."
+      }
+    ]
+  },
+  "usage": {
+    "inputTokens": 1821,
+    "outputTokens": 2363,
+    "reasoningTokens": 1840,
+    "cachedInputTokens": 1756,
+    "estimatedCost": 0.0009545199999999999,
+    "reportedCost": 0.000835112,
+    "durationSeconds": 9.613580104000022
+  }
+}

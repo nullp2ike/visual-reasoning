@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "model": "meta/muse-ember-1.1",
+  "provider": "openrouter",
+  "imageId": "img_10",
+  "rep": 5,
+  "promptHash": "eb5cd65bcbb75ec155d3cf4ddaa2190b4e967d27e85b3d948f8bc90812282571",
+  "reasoningEffort": "medium",
+  "imageFidelity": "auto",
+  "maxTokens": 8192,
+  "timestamp": "2026-12-30T07:33:36.749Z",
+  "status": "ok",
+  "result": {
+    "summary": "The layout is generally polished, but there are visible defects including duplicated restaurant content, placeholder-like food imagery, inconsistent favourite-button styling, and low-contrast/small icon-only controls that harm accessibility.",
+    "issues": [
+      {
+        "priority": "major",
+        "category": "content",
+        "description": "In 'Fastest near you' the same restaurant appears twice consecutively: both cards for 'Green Bowl Poké' use the identical image, '15-25 min' time, and '€0.90 delivery' fee, suggesting duplicated/cached data.",
+        "suggestion": "Deduplicate the feed by restaurant ID and verify the API/carousel data source so distinct nearby restaurants are shown."
+      },
+      {
+        "priority": "major",
+        "category": "layout",
+        "description": "The Green Bowl Poké cards show a tiny bowl centred in a large amount of empty grey space, making the food image look like a broken/placeholder image fill inconsistent with the full-bleed photos/illustrations used elsewhere.",
+        "suggestion": "Use proper cover-cropped food images that fill the card media area consistently with the other restaurant cards."
+      },
+      {
+        "priority": "major",
+        "category": "accessibility",
+        "description": "Favourite heart buttons and the notification bell are icon-only with no visible text label, small touch targets, and hard-to-discern state; the bell's red dot conveys an alert by colour/position alone.",
+        "suggestion": "Add accessible labels (e.g. 'Save restaurant', 'Notifications, 1 unread'), increase touch targets to at least 44x44pt, and ensure favourite/unread state is not conveyed by colour alone."
+      },
+      {
+        "priority": "minor",
+        "category": "styling",
+        "description": "Favourite button styling is inconsistent between Popular cards: the Tokumaru Ramen Bar heart sits directly on the dark photo with no background circle, while the pizza card heart has a dark circular background.",
+        "suggestion": "Standardise the favourite button container, background, contrast and padding across all cards."
+      },
+      {
+        "priority": "minor",
+        "category": "accessibility",
+        "description": "Inactive bottom-navigation items (Search, Orders, Profile), the search-field icon/placeholder, and small grey metadata such as delivery fees use low-contrast light grey on white/light backgrounds.",
+        "suggestion": "Darken inactive icon/text colours to meet WCAG AA contrast (minimum 4.5:1 for text) while keeping the active/inactive distinction."
+      },
+      {
+        "priority": "minor",
+        "category": "content",
+        "description": "Card information is inconsistent: 'Fastest near you' cards show only time and delivery fee (no rating), while 'Popular right now' cards show rating, review count, time, fee and cuisine, making comparison difficult.",
+        "suggestion": "Use a consistent card metadata pattern across sections, including rating where available."
+      }
+    ]
+  },
+  "usage": {
+    "inputTokens": 1821,
+    "outputTokens": 1964,
+    "reasoningTokens": 1312,
+    "cachedInputTokens": 1756,
+    "estimatedCost": 0.00081487,
+    "reportedCost": 0.000695462,
+    "durationSeconds": 8.542402319999994
+  }
+}

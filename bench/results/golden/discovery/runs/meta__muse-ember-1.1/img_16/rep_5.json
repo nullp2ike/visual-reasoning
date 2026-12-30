@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "model": "meta/muse-ember-1.1",
+  "provider": "openrouter",
+  "imageId": "img_16",
+  "rep": 5,
+  "promptHash": "eb5cd65bcbb75ec155d3cf4ddaa2190b4e967d27e85b3d948f8bc90812282571",
+  "reasoningEffort": "medium",
+  "imageFidelity": "auto",
+  "maxTokens": 8192,
+  "timestamp": "2026-12-30T07:33:49.958Z",
+  "status": "ok",
+  "result": {
+    "summary": "Overall layout is coherent, but the fully-visible Popular restaurant card has awkwardly cropped food imagery, secondary text and icon-only controls have low contrast/small targets, and metadata formatting is inconsistent between rows. The partially visible carousel item and bottom card are intentional scroll behavior and were not counted as defects.",
+    "issues": [
+      {
+        "priority": "major",
+        "category": "layout",
+        "description": "Tokumaru Ramen Bar hero image is cropped unnaturally by the card bounds: the large bowl is oversized, off-center, and cut off at the bottom/right, leaving large dark empty areas on the sides. It looks like a mismatched aspect-ratio/object-position problem rather than an intentional close-up, and is inconsistent with the smaller, fully-contained dishes in the Fastest row.",
+        "suggestion": "Use a consistent image container and object-fit/object-position for all restaurant cards, either showing the whole dish with padding or applying a deliberate, consistent close-up crop. Recenter the ramen bowl and verify it does not intersect the card's rounded corners."
+      },
+      {
+        "priority": "major",
+        "category": "accessibility",
+        "description": "Secondary text is low contrast on white/light backgrounds: search placeholder, delivery fees (e.g. €0.90 delivery), restaurant metadata under Tokumaru Ramen Bar, the grey (500+) rating count, and inactive bottom-navigation labels are light grey and difficult to read, likely below WCAG 4.5:1 contrast.",
+        "suggestion": "Darken secondary text to meet at least 4.5:1 contrast against its background, and avoid relying on pale grey for essential pricing, timing, and navigation information."
+      },
+      {
+        "priority": "major",
+        "category": "accessibility",
+        "description": "Favorite heart controls on the Popular cards are small icon-only buttons with a thin white outline placed over busy, dark food imagery inside a faint circular backdrop. They have low contrast, a likely sub-44pt touch target, and no visible text label.",
+        "suggestion": "Enlarge the tap target to at least 44x44pt, increase the backdrop opacity/contrast behind the heart, thicken the icon stroke, and provide an accessible label such as 'Save Tokumaru Ramen Bar to favorites'."
+      },
+      {
+        "priority": "minor",
+        "category": "styling",
+        "description": "Food imagery uses inconsistent art direction and composition: the Fastest row shows small, centered flat illustrations on contrasting backgrounds, while the Popular row uses large zoomed illustrations over blurred photographic-style backgrounds. The Green Bowl Poké dish is also offset so its time badge overlaps and obscures part of the bowl.",
+        "suggestion": "Adopt a single image treatment for restaurant cards, standardize background, scale, and dish positioning, and place time/discount badges where they do not cover the main subject."
+      },
+      {
+        "priority": "minor",
+        "category": "content",
+        "description": "Metadata formatting is inconsistent: time ranges use an en dash in badges (15–25 min) but a hyphen in card details (25–35 min), and delivery prices mix €0 with €0.90/€2.40. This makes otherwise parallel information look uneven.",
+        "suggestion": "Standardize range punctuation and currency formatting across all cards, for example always using an en dash and either €0.00 or a consistently localized free-delivery label."
+      },
+      {
+        "priority": "minor",
+        "category": "accessibility",
+        "description": "The notification bell's unread indicator is a tiny red dot overlapping the bell icon, conveying state by color and position alone and appearing as a stray mark at small sizes.",
+        "suggestion": "Make the unread indicator larger, ensure it does not overlap the bell glyph awkwardly, and expose the unread count/state to assistive technology rather than relying on color alone."
+      }
+    ]
+  },
+  "usage": {
+    "inputTokens": 1821,
+    "outputTokens": 2604,
+    "reasoningTokens": 1805,
+    "cachedInputTokens": 1756,
+    "estimatedCost": 0.00103887,
+    "reportedCost": 0.000919462,
+    "durationSeconds": 10.676376858000003
+  }
+}

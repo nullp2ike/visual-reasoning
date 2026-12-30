@@ -88,6 +88,8 @@ export const Model = {
     HAIKU_4_5: "claude-haiku-4-5",
   },
   OpenAI: {
+    GPT_6_3_ASTRA: "gpt-6.3-astra",
+    GPT_6_2_SOL: "gpt-6.2-sol",
     GPT_6_ASTRA: "gpt-6-astra",
     GPT_6_1_SOL: "gpt-6.1-sol",
     GPT_6_1_TERRA: "gpt-6.1-terra",
@@ -129,6 +131,12 @@ export const Model = {
     GROK_4_7: "x-ai/grok-4.7",
     GROK_4_6: "x-ai/grok-4.6",
     GROK_4_5: "x-ai/grok-4.5",
+    KIMI_K3_1_PRO: "moonshotai/kimi-k3.1-pro",
+    GLM_5_4: "z-ai/glm-5.4",
+    MINIMAX_M4: "minimax/minimax-m4",
+    MISTRAL_5_FLASH: "mistralai/mistral-5-flash",
+    HY_4_1_FLASH: "tencent/hy4.1-flash",
+    MUSE_EMBER_1_1: "meta/muse-ember-1.1",
     KIMI_K3_2_FLASH: "moonshotai/kimi-k3.2-flash",
     KIMI_K3: "moonshotai/kimi-k3",
     KIMI_K2_7_CODE: "moonshotai/kimi-k2.7-code",
@@ -226,6 +234,12 @@ export const OPENAI_HEAVY_REASONING_MAX_TOKENS = 32768;
  * deepseek-v4.1-flash-1214 behaves like 1017: on the same bench 17/90 calls
  * went past 4096 (up to 7915 tokens).
  *
+ * muse-ember-1.1, hy4.1-flash, minimax-m4 and glm-5.4 run at their own top
+ * effort when none is set, and at 4096 truncated 9/18, 9/18, 2/18 and 1/18
+ * live `ask()` calls. With this budget they completed 18/18, except
+ * hy4.1-flash at 17/18. The longest call (muse-ember-1.1) used 25330 tokens;
+ * a full budget costs at most about $0.14 (glm-5.4).
+ *
  * kimi-k2.7-code is deliberately absent. It truncates ~8% of calls at 4096,
  * but those are calls where it writes prose instead of JSON: at 32768 they
  * finish and fail to parse instead (~12%), so a larger budget only makes each
@@ -237,6 +251,10 @@ export const MODELS_REQUIRING_LARGE_OUTPUT_BUDGET: ReadonlySet<string> = new Set
   Model.OpenRouter.DEEPSEEK_V4_1_FLASH_1017,
   Model.OpenRouter.DEEPSEEK_V4_1_FLASH_1214,
   Model.OpenRouter.NEMOTRON_3_5_SUPER_VL,
+  Model.OpenRouter.MUSE_EMBER_1_1,
+  Model.OpenRouter.HY_4_1_FLASH,
+  Model.OpenRouter.MINIMAX_M4,
+  Model.OpenRouter.GLM_5_4,
 ]);
 
 // --- Reverse map: model → provider ---

@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "model": "meta/muse-ember-1.1",
+  "provider": "openrouter",
+  "imageId": "img_05",
+  "rep": 1,
+  "promptHash": "eb5cd65bcbb75ec155d3cf4ddaa2190b4e967d27e85b3d948f8bc90812282571",
+  "reasoningEffort": "medium",
+  "imageFidelity": "auto",
+  "maxTokens": 8192,
+  "timestamp": "2026-12-30T07:33:16.078Z",
+  "status": "ok",
+  "result": {
+    "summary": "The page layout is generally intact, but several text elements have very low contrast against their backgrounds, most notably in the promotional banner, and dish imagery and interactive icon styling are inconsistent across cards.",
+    "issues": [
+      {
+        "priority": "critical",
+        "category": "accessibility",
+        "description": "Promotional banner text '3 free deliveries for you' and 'Use code TALLINN3 at checkout - min. order €10' is white/light on a pale mint-green background and is nearly unreadable, especially over the lighter decorative circles.",
+        "suggestion": "Darken the banner background or change the headline and subtext to a dark green/black color that meets WCAG contrast requirements, and verify contrast over all decorative elements."
+      },
+      {
+        "priority": "major",
+        "category": "accessibility",
+        "description": "Secondary metadata text is low-contrast light gray and small, including 'DELIVER TO', delivery fees under Fastest near you cards, '25-35 min - €0 delivery - Ramen', search placeholder text, and inactive bottom-navigation labels.",
+        "suggestion": "Darken secondary text to at least a 4.5:1 contrast ratio against white/light-gray backgrounds and increase font size where it falls below readable minimums."
+      },
+      {
+        "priority": "major",
+        "category": "layout",
+        "description": "Food imagery in the 'Fastest near you' cards is inconsistently cropped and aligned: the poke bowl and pasta plates are awkwardly cut off inside their image containers, while the burger is small with large empty dark space around it and backgrounds vary from light to dark.",
+        "suggestion": "Standardize image aspect ratio, object-fit, subject centering, and background treatment across all restaurant cards so subjects are fully and consistently framed."
+      },
+      {
+        "priority": "major",
+        "category": "accessibility",
+        "description": "Favorite heart buttons on Popular cards have inconsistent, low-contrast backgrounds — one is a faint outline on a dark transparent circle over a dark image, the other sits on a solid brown circle — and they appear to be small touch targets with no visible label.",
+        "suggestion": "Use a consistent high-contrast circular background behind every heart icon, enlarge the tap target to at least 44x44pt, and ensure the favorited/unfavorited state is not conveyed by outline alone."
+      },
+      {
+        "priority": "minor",
+        "category": "styling",
+        "description": "Illustration/photography style and image brightness are inconsistent between cards, with some dark vignetted images obscuring the dish edges and others on bright or wood backgrounds, making the feed feel uneven.",
+        "suggestion": "Apply a consistent image treatment, brightness, and vignette level across all cards, or use a uniform photo style with matching crops."
+      },
+      {
+        "priority": "minor",
+        "category": "styling",
+        "description": "Bottom navigation icons have inconsistent line weight and detail, notably the Orders icon, and inactive items are rendered in thin light gray that blends into the white bar.",
+        "suggestion": "Redraw navigation icons at a consistent stroke weight and darken inactive icon/label colors while keeping the active Home state clearly distinguishable."
+      }
+    ]
+  },
+  "usage": {
+    "inputTokens": 1821,
+    "outputTokens": 1757,
+    "reasoningTokens": 1061,
+    "cachedInputTokens": 0,
+    "estimatedCost": 0.0007424199999999999,
+    "reportedCost": 0.00074242,
+    "durationSeconds": 7.683485229000013
+  }
+}

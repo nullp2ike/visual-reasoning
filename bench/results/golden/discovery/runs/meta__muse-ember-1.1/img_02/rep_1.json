@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "model": "meta/muse-ember-1.1",
+  "provider": "openrouter",
+  "imageId": "img_02",
+  "rep": 1,
+  "promptHash": "eb5cd65bcbb75ec155d3cf4ddaa2190b4e967d27e85b3d948f8bc90812282571",
+  "reasoningEffort": "medium",
+  "imageFidelity": "auto",
+  "maxTokens": 8192,
+  "timestamp": "2026-12-30T07:33:02.523Z",
+  "status": "ok",
+  "result": {
+    "summary": "The page is generally intact, but one restaurant card shows broken delivery-fee data ('€NaN delivery'), and there are minor consistency and accessibility problems with card imagery and small secondary text. Intentionally partial horizontal-scroll items and the card cut off at the bottom of the viewport were excluded.",
+    "issues": [
+      {
+        "priority": "major",
+        "category": "content",
+        "description": "The 'Smash Bros Burgers' card displays '€NaN delivery' instead of a valid delivery fee, indicating an unformatted NaN value from the data/pricing calculation.",
+        "suggestion": "Fix the delivery-fee calculation/formatting, validate that fees are numbers before rendering, and add a fallback such as hiding the fee or showing an em dash when the value is unavailable."
+      },
+      {
+        "priority": "minor",
+        "category": "accessibility",
+        "description": "Small secondary text, including delivery fees, metadata, the search placeholder, and inactive bottom-navigation labels, uses light gray on white/light backgrounds with low contrast. Favorite heart buttons on restaurant images are icon-only and sit over busy imagery with inconsistent backing.",
+        "suggestion": "Darken secondary text and placeholders to meet WCAG contrast requirements, add accessible labels to icon-only favorite buttons, and give them a consistent high-contrast background."
+      },
+      {
+        "priority": "minor",
+        "category": "styling",
+        "description": "Card image treatment is inconsistent: the first 'Fastest near you' card shows a small bowl centered on a large pale background, while neighboring cards use full-bleed dark imagery, making the row look uneven.",
+        "suggestion": "Standardize card image cropping and background treatment across the carousel so all thumbnails fill their containers consistently."
+      }
+    ]
+  },
+  "usage": {
+    "inputTokens": 1821,
+    "outputTokens": 2446,
+    "reasoningTokens": 2012,
+    "cachedInputTokens": 1756,
+    "estimatedCost": 0.00098357,
+    "reportedCost": 0.000864162,
+    "durationSeconds": 9.946865511000011
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "judgeModel": "claude-haiku-5-5",
+  "judgePromptVersion": "v1",
+  "expectedIssues": [
+    "The \"Tokumaru Ramen Bar\" heading is cut off mid-word, rendering as \"Tokumaru Ramei\" with no ellipsis"
+  ],
+  "reportedIssues": [
+    "\"Tokumaru Ramen\" is rendered with its final character clipped/garbled, appearing as \"Tokumaru Rameı\" in the Popular right now section, despite the card being full-width and not part of a horizontal carousel.",
+    "Placeholder text in the search bar and secondary metadata such as delivery fees and delivery details use small light-grey text on white/light-grey backgrounds, resulting in low contrast and reduced readability.",
+    "Favorite heart icons in the Popular cards have inconsistent presentation: the pizza card heart sits on a dark circular background while the ramen card heart is a faint white outline directly over a dark busy photo, making it hard to see and inconsistent.",
+    "Delivery and discount badges are placed inconsistently: time badges sit at the bottom-left of Fastest near you cards, while delivery/discount badges sit at the top-left of Popular right now cards, with delivery information also repeated below the ramen title."
+  ],
+  "verdict": {
+    "expected": [
+      {
+        "expectedIndex": 0,
+        "found": true,
+        "matchedReportedIndexes": [
+          0
+        ],
+        "reasoning": "Reported issue 0 describes the same 'Tokumaru Ramen' heading with its final character clipped/garbled, matching the mid-word truncation defect."
+      }
+    ],
+    "extraReportedIndexes": [
+      1,
+      2,
+      3
+    ]
+  }
+}

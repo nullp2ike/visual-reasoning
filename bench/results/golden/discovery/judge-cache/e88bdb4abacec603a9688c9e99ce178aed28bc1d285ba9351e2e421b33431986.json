@@ -1,0 +1,32 @@
+{
+  "judgeModel": "claude-haiku-5-5",
+  "judgePromptVersion": "v1",
+  "expectedIssues": [
+    "Pizza category is selected but the feed still shows all cuisines"
+  ],
+  "reportedIssues": [
+    "Food imagery mixes photographic top-down shots (poke bowl, pasta) with flat cartoon illustrations (burger, ramen, pizza) with different backgrounds, lighting and rendering styles, making the cards look pasted together from inconsistent placeholders.",
+    "The 'Pizza' category chip is selected, but 'Fastest near you' shows poke, burgers and pasta, and 'Popular right now' leads with ramen, so the active filter does not match the visible results.",
+    "The favorite heart on the Tokumaru Ramen Bar card is a white outline placed directly on a busy dark photo with no backing circle, while the card below has a dark circular backing, resulting in inconsistent and low contrast for the icon-only button.",
+    "Secondary text including the search placeholder, delivery fees, delivery metadata separators and 'DELIVER TO' label is small light grey text with low contrast against white/light-grey backgrounds.",
+    "Restaurant cards are inconsistent: 'Popular right now' cards show rating, delivery time, fee, cuisine and a favorite button, while 'Fastest near you' cards show only name and delivery fee with a time badge, creating an uneven information hierarchy."
+  ],
+  "verdict": {
+    "expected": [
+      {
+        "expectedIndex": 0,
+        "found": true,
+        "matchedReportedIndexes": [
+          1
+        ],
+        "reasoning": "Reported issue 1 describes the Pizza chip being selected while the feed shows poke, burgers, pasta and ramen, which is the same filter-not-applied defect."
+      }
+    ],
+    "extraReportedIndexes": [
+      0,
+      2,
+      3,
+      4
+    ]
+  }
+}

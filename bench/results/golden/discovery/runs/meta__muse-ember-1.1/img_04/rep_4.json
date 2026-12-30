@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "model": "meta/muse-ember-1.1",
+  "provider": "openrouter",
+  "imageId": "img_04",
+  "rep": 4,
+  "promptHash": "eb5cd65bcbb75ec155d3cf4ddaa2190b4e967d27e85b3d948f8bc90812282571",
+  "reasoningEffort": "medium",
+  "imageFidelity": "auto",
+  "maxTokens": 8192,
+  "timestamp": "2026-12-30T07:33:14.232Z",
+  "status": "ok",
+  "result": {
+    "summary": "Overall layout is functional, but several visual defects are visible: a broken '-0%' promotion badge, low-contrast gray text/icons, inconsistent card imagery/formatting, and low-contrast favorite controls. Horizontally scrollable carousels with a partially visible last item and content cut off at the bottom viewport were excluded as requested.",
+    "issues": [
+      {
+        "priority": "major",
+        "category": "content",
+        "description": "The second card under 'Popular right now' shows a '-0%' badge in the top-left corner. A zero-percent discount is meaningless and looks like a missing or failed placeholder value, misleading users about any promotion.",
+        "suggestion": "Populate the badge with the real discount value (e.g. '-20%') from the data source, or hide the badge entirely when there is no active discount. Add validation to prevent rendering 0% or negative-zero values."
+      },
+      {
+        "priority": "major",
+        "category": "accessibility",
+        "description": "Low-contrast light-gray text and icons are used for the search placeholder 'Restaurants, dishes, groceries' on a light-gray field, inactive bottom-navigation labels/icons (Search, Orders, Profile), delivery-fee/meta text, and the location label. These likely fail WCAG contrast for small text and are hard to read outdoors or for low-vision users.",
+        "suggestion": "Darken secondary text/icons to at least 4.5:1 contrast against their backgrounds (and 3:1 for large/graphical elements), e.g. use a darker gray for placeholder, meta text, and inactive nav items while keeping visual hierarchy."
+      },
+      {
+        "priority": "minor",
+        "category": "layout",
+        "description": "Restaurant images in 'Fastest near you' are inconsistently cropped and scaled: the Green Bowl Poké bowl is pushed far right leaving large empty space, while the burger and pasta images use different scales and background darkness. This makes the carousel look misaligned compared to the full-bleed, centered 'Popular right now' cards.",
+        "suggestion": "Standardize image aspect ratio, object-fit/position, and focal-point cropping for all restaurant cards so the subject is consistently centered and fills the frame similarly across sections."
+      },
+      {
+        "priority": "minor",
+        "category": "accessibility",
+        "description": "Favorite heart icons on the Popular cards are thin white outlines placed directly over busy, variable food photography with no backing contrast, label, or clear selected state. They are difficult to see and distinguish, especially on the lighter pizza image.",
+        "suggestion": "Place hearts on a semi-opaque dark circular background, increase stroke weight/size to a minimum 44dp touch target, and provide an accessible label and distinct filled state when favorited."
+      },
+      {
+        "priority": "minor",
+        "category": "content",
+        "description": "Delivery information is inconsistently formatted and redundant: carousel cards use '€0.90 delivery' / '€2.40 delivery' while Tokumaru Ramen Bar repeats '€0 delivery' both as an image badge and again in the meta line below, with different formatting (€0 vs €0.00).",
+        "suggestion": "Use a single consistent price format throughout and remove duplicated delivery text, keeping it either as a badge on the image or in the meta line, not both."
+      },
+      {
+        "priority": "minor",
+        "category": "accessibility",
+        "description": "'See all' links next to section headings are small green text with no extra hit-area padding, making them hard to tap accurately and potentially below recommended minimum contrast/size for secondary navigation.",
+        "suggestion": "Increase font size/weight slightly, darken the green to meet contrast requirements, and add vertical padding so the tappable area is at least 44dp high."
+      }
+    ]
+  },
+  "usage": {
+    "inputTokens": 1821,
+    "outputTokens": 2166,
+    "reasoningTokens": 1324,
+    "cachedInputTokens": 1756,
+    "estimatedCost": 0.0008855699999999999,
+    "reportedCost": 0.000766162,
+    "durationSeconds": 9.752502822999988
+  }
+}

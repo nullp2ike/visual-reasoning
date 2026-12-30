@@ -1,0 +1,32 @@
+{
+  "judgeModel": "claude-haiku-5-5",
+  "judgePromptVersion": "v1",
+  "expectedIssues": [
+    "Pizza category is selected but the feed still shows all cuisines"
+  ],
+  "reportedIssues": [
+    "The 'Pizza' category chip is selected, but the results shown are Poké, burgers, pasta and ramen, with only the partially visible card at the bottom appearing to be pizza. The filter state does not match the content.",
+    "Restaurant images in 'Fastest near you' are awkwardly cropped and scaled: the Green Bowl Poké bowl is small and pushed to the right leaving large empty space and partly covered by the delivery-time pill, while the burger is a small floating illustration on a dark blurred background. Subject scale and centering are inconsistent within the row and versus the large Popular cards.",
+    "Small grey secondary text has low contrast on white/light-grey backgrounds, including delivery fees such as '€0.90 delivery', metadata under Tokumaru Ramen Bar, the search placeholder, and inactive bottom-navigation labels/icons.",
+    "Favorite heart affordances are inconsistent: Popular cards have a heart icon, 'Fastest near you' cards have none, the ramen card heart is a bare outline on a dark photo with poor visibility, and the pizza card heart sits on a dark circular background.",
+    "Card information hierarchy is inconsistent and duplicated: Fastest cards show only name, delivery fee and time badge with no rating or cuisine, while Popular cards show rating, time, delivery and cuisine; Tokumaru Ramen Bar also repeats '€0 delivery' both as an image badge and in the metadata line below."
+  ],
+  "verdict": {
+    "expected": [
+      {
+        "expectedIndex": 0,
+        "found": true,
+        "matchedReportedIndexes": [
+          0
+        ],
+        "reasoning": "Reported issue 0 describes the Pizza chip being selected while the feed shows Poké, burgers, pasta and ramen, matching the filter-not-applied defect."
+      }
+    ],
+    "extraReportedIndexes": [
+      1,
+      2,
+      3,
+      4
+    ]
+  }
+}
