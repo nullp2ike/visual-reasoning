@@ -117,6 +117,45 @@ describe("buildJudgeComparison", () => {
     expect(comparison.disagreements).toHaveLength(0);
   });
 
+  it("does not count a judge that never scored the model as disagreeing", () => {
+    const comparison = buildJudgeComparison(
+      [scores("judge-a", [cell(true)], 1.0), scores("judge-b", [], 0)],
+      manifest,
+    );
+    expect(comparison.disagreements).toHaveLength(0);
+  });
+
+  it("does not count a rep only one judge scored as a disagreement", () => {
+    const comparison = buildJudgeComparison(
+      [
+        scores("judge-a", [cell(true), cell(false, { rep: 2 })], 0.5),
+        scores("judge-b", [cell(true)], 1.0),
+      ],
+      manifest,
+    );
+    expect(comparison.disagreements).toHaveLength(0);
+  });
+
+  it("still finds disagreements among the judges that did score the model", () => {
+    const issue = {
+      priority: "minor" as const,
+      category: "content" as const,
+      description: "Typo in the title",
+      suggestion: "",
+    };
+    const comparison = buildJudgeComparison(
+      [
+        scores("judge-a", [], 0),
+        scores("judge-b", [cell(true, { reportedIssues: [issue] })], 1.0),
+        scores("judge-c", [cell(false, { reportedIssues: [issue] })], 0),
+      ],
+      manifest,
+    );
+    expect(comparison.disagreements).toHaveLength(1);
+    // The reports come from whichever judges scored the run, not just the first.
+    expect(comparison.disagreements[0]!.reportedByRep).toEqual({ "1": ["Typo in the title"] });
+  });
+
   it("excludes overridden cells from disagreements but counts them", () => {
     const overriddenCell = cell(true, {
       overridden: true,

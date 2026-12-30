@@ -24,6 +24,9 @@ afterEach(async () => {
   await rm(root, { recursive: true, force: true });
 });
 
+// Builds the real golden site, which grows with every benchmarked model.
+const SITE_BUILD_TIMEOUT_MS = 30_000;
+
 describe("writeAssertionPage", () => {
   it("writes the report under assertion/, linking back and reusing the site's screenshots", async () => {
     const scores = scoresFor([{ model: "sharp", policy: oracle }]);
@@ -85,45 +88,49 @@ describe("writeLocatePage", () => {
 });
 
 describe("buildPages", () => {
-  it("publishes both benchmarks for golden, cross-linked, from tracked scores alone", async () => {
-    selectDataset("golden");
-    const out = join(root, "site");
-    const summary = await buildPages(out);
+  it(
+    "publishes both benchmarks for golden, cross-linked, from tracked scores alone",
+    async () => {
+      selectDataset("golden");
+      const out = join(root, "site");
+      const summary = await buildPages(out);
 
-    expect(summary.assertion).toBe(true);
-    expect(summary.locate).toBe(true);
-    expect(summary.discovery.screenshots).toBe(18);
+      expect(summary.assertion).toBe(true);
+      expect(summary.locate).toBe(true);
+      expect(summary.discovery.screenshots).toBe(18);
 
-    // The discovery report stays at the root and gains a link to the assertion report.
-    const index = await readFile(join(out, "index.html"), "utf8");
-    expect(index).toContain("<h1>Defect discovery benchmark</h1>");
-    expect(index).toContain('<a href="assertion/">Assertion accuracy benchmark</a>');
+      // The discovery report stays at the root and gains a link to the assertion report.
+      const index = await readFile(join(out, "index.html"), "utf8");
+      expect(index).toContain("<h1>Defect discovery benchmark</h1>");
+      expect(index).toContain('<a href="assertion/">Assertion accuracy benchmark</a>');
 
-    // The assertion page survives the discovery build, which clears the directory first.
-    const assertion = await readFile(join(out, ASSERTION_DIR, "index.html"), "utf8");
-    expect(assertion).toContain("<h1>Assertion accuracy benchmark</h1>");
-    expect(assertion).toContain('<a href="../">Defect discovery benchmark</a>');
-    expect(assertion).toContain('"imageBase":"../screenshots"');
+      // The assertion page survives the discovery build, which clears the directory first.
+      const assertion = await readFile(join(out, ASSERTION_DIR, "index.html"), "utf8");
+      expect(assertion).toContain("<h1>Assertion accuracy benchmark</h1>");
+      expect(assertion).toContain('<a href="../">Defect discovery benchmark</a>');
+      expect(assertion).toContain('"imageBase":"../screenshots"');
 
-    // Every screenshot the assertion report can open is on the site.
-    const data = /<script id="data" type="application\/json">(.*?)<\/script>/s.exec(assertion);
-    const grid = (JSON.parse(data![1]!) as { grid: { filename: string }[] }).grid;
-    expect(grid.length).toBeGreaterThan(0);
-    for (const row of grid) {
-      expect(existsSync(join(out, "screenshots", row.filename))).toBe(true);
-    }
+      // Every screenshot the assertion report can open is on the site.
+      const data = /<script id="data" type="application\/json">(.*?)<\/script>/s.exec(assertion);
+      const grid = (JSON.parse(data![1]!) as { grid: { filename: string }[] }).grid;
+      expect(grid.length).toBeGreaterThan(0);
+      for (const row of grid) {
+        expect(existsSync(join(out, "screenshots", row.filename))).toBe(true);
+      }
 
-    // The element location page is published beside it, and the three link to each other.
-    const locate = await readFile(join(out, LOCATE_DIR, "index.html"), "utf8");
-    expect(locate).toContain("<h1>Element location benchmark</h1>");
-    expect(locate).toContain('<a href="../assertion/">Assertion accuracy benchmark</a>');
-    expect(index).toContain('<a href="locate/">Element location benchmark</a>');
-    expect(assertion).toContain('<a href="../locate/">Element location benchmark</a>');
-    expect((await readdir(join(out, LOCATE_DIR))).sort()).toEqual(["index.html", "points.html"]);
+      // The element location page is published beside it, and the three link to each other.
+      const locate = await readFile(join(out, LOCATE_DIR, "index.html"), "utf8");
+      expect(locate).toContain("<h1>Element location benchmark</h1>");
+      expect(locate).toContain('<a href="../assertion/">Assertion accuracy benchmark</a>');
+      expect(index).toContain('<a href="locate/">Element location benchmark</a>');
+      expect(assertion).toContain('<a href="../locate/">Element location benchmark</a>');
+      expect((await readdir(join(out, LOCATE_DIR))).sort()).toEqual(["index.html", "points.html"]);
 
-    // Nothing but pages and screenshots: no scores, records or markdown.
-    const files = await readdir(out);
-    expect(files.some((f) => f.endsWith(".json") || f.endsWith(".md"))).toBe(false);
-    expect(await readdir(join(out, ASSERTION_DIR))).toEqual(["index.html"]);
-  });
+      // Nothing but pages and screenshots: no scores, records or markdown.
+      const files = await readdir(out);
+      expect(files.some((f) => f.endsWith(".json") || f.endsWith(".md"))).toBe(false);
+      expect(await readdir(join(out, ASSERTION_DIR))).toEqual(["index.html"]);
+    },
+    SITE_BUILD_TIMEOUT_MS,
+  );
 });
