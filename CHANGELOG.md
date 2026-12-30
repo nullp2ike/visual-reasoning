@@ -4,7 +4,7 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [0.35.0] - 2026-12-30
 
 ### Added
 
@@ -23,6 +23,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   **Muse Ember 1.1, Hy4.1 Flash, MiniMax M4 and GLM 5.4 get the 32768-token output budget automatically**: with no `reasoningEffort` set they reason at their own top effort and truncated at the 4096 default. An explicit `maxTokens` still wins. GLM 5.4, Kimi K3.1 Pro, Mistral 5 Flash and Hy4.1 Flash list no `medium` effort of their own, so OpenRouter decides what a `medium` request runs at.
 
 - **Kimi K3.2 Flash (`moonshotai/kimi-k3.2-flash`)** as a supported OpenRouter model, at **$0.30 / $1.20 per MTok**. It is the first Flash tier in the Kimi family, and both OpenRouter hosts charge the same rate. No driver changes were needed. On the `golden` discovery bench (judged by `claude-haiku-5-5`, `medium` effort, 5 reps, 90 of 90 calls) it scored **76% recall with no extras in any run** at a 2.7s median and $0.0005 per run, against Kimi K3's 75% recall at a 52.6s median and $0.014. It never found the cut-off restaurant name, and usually missed the two missing-icon defects. **Set `reasoningEffort` explicitly:** with none set the model runs at its own `max` effort, using about five times the output tokens. Available as `Model.OpenRouter.KIMI_K3_2_FLASH`, and it is in the discovery bench roster.
+
+### Notes for upgraders
+
+- No breaking changes. Default models are unchanged and no `VisualAIErrorCode` was added.
+- If you already pass `meta/muse-ember-1.1`, `tencent/hy4.1-flash`, `minimax/minimax-m4` or `z-ai/glm-5.4` as a plain string, those calls now get the 32768-token output budget unless you set `maxTokens`, so a long call can cost more instead of being truncated.
 
 ## [0.34.0] - 2026-12-22
 
