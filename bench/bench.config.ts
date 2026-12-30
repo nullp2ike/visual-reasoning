@@ -141,6 +141,9 @@ export const benchConfig: BenchConfig = {
     "x-ai/grok-4.7",
     "x-ai/grok-4.6",
     "x-ai/grok-4.5",
+    // First Flash tier in the Kimi family. Always reasons, briefly at medium
+    // (~40 tokens/call); with no effort configured it runs at its own max.
+    "moonshotai/kimi-k3.2-flash",
     "moonshotai/kimi-k3",
     "moonshotai/kimi-k2.7-code",
     "qwen/qwen4-max",

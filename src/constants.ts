@@ -129,6 +129,7 @@ export const Model = {
     GROK_4_7: "x-ai/grok-4.7",
     GROK_4_6: "x-ai/grok-4.6",
     GROK_4_5: "x-ai/grok-4.5",
+    KIMI_K3_2_FLASH: "moonshotai/kimi-k3.2-flash",
     KIMI_K3: "moonshotai/kimi-k3",
     KIMI_K2_7_CODE: "moonshotai/kimi-k2.7-code",
     QWEN_4_MAX: "qwen/qwen4-max",

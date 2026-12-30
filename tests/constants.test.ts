@@ -89,6 +89,7 @@ describe("Model", () => {
     expect(Model.OpenRouter.MINIMAX_M3_1_FLASH).toBe("minimax/minimax-m3.1-flash");
     expect(Model.OpenRouter.GROK_4_6).toBe("x-ai/grok-4.6");
     expect(Model.OpenRouter.GROK_4_5).toBe("x-ai/grok-4.5");
+    expect(Model.OpenRouter.KIMI_K3_2_FLASH).toBe("moonshotai/kimi-k3.2-flash");
     expect(Model.OpenRouter.KIMI_K3).toBe("moonshotai/kimi-k3");
     expect(Model.OpenRouter.KIMI_K2_7_CODE).toBe("moonshotai/kimi-k2.7-code");
     expect(Model.OpenRouter.QWEN_4_MAX).toBe("qwen/qwen4-max");
