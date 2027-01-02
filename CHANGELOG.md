@@ -4,6 +4,25 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.36.0] - 2027-01-02
+
+### Changed
+
+- **Node.js 20.9 or later is now required.** The patched sharp releases no longer support Node 18.
+- **zod 4 is now supported**, alongside zod 3.25.28 and later. The peer range is `^3.25.28 || ^4.0.0`.
+- sharp is upgraded from 0.33 to 0.35.6, which clears three high-severity advisories in the image libraries it bundles ([GHSA-f88m-g3jw-g9cj](https://github.com/advisories/GHSA-f88m-g3jw-g9cj), [GHSA-rgj7-g3m4-5g8c](https://github.com/advisories/GHSA-rgj7-g3m4-5g8c), [GHSA-wq5f-xc86-pv6w](https://github.com/advisories/GHSA-wq5f-xc86-pv6w)).
+
+### Fixed
+
+- **Response schemas sent to OpenAI and OpenRouter models were empty when zod 4 was installed**, which is what `npm install zod` installs today. The schema accepted anything instead of describing the expected fields.
+- **An image's format is now always decided by its contents.** File extensions, `Content-Type` headers and data URL types used to be trusted, so an AVIF or SVG file named `.jpg` was decoded, which exposed the decoders named in the advisories above. Such files now throw `VisualAIImageError`. A PNG named `.jpg` still works, and is now sent to the model as the PNG it is.
+
+### Notes for upgraders
+
+- On Node 18, stay on 0.35.x or upgrade Node first.
+- On zod older than 3.25.28, upgrade to that version or later. To clear [npm's zod advisory](https://github.com/advisories/GHSA-mrhx-c7xc-m3w5) as well, install zod 4.6.6 or later.
+- The exported schemas, such as `CheckResultSchema`, are still zod 3 schemas whichever version you install. `parse()` and `safeParse()` work as before. To combine them with your own schemas under zod 4, build yours with `import { z } from "zod/v3"`.
+
 ## [0.35.1] - 2027-01-02
 
 ### Changed

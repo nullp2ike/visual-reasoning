@@ -21,11 +21,13 @@ npm install @anthropic-ai/sdk    # for Claude
 npm install @google/genai        # for Gemini
 # OpenRouter (Grok, Kimi, Qwen, GLM, ...) uses the OpenAI SDK — no extra install
 
-# Zod is a peer dependency
+# Zod is a peer dependency (3.25.28 or later, or 4)
 npm install zod
 ```
 
 ### System Requirements
+
+Node.js 20.9 or later.
 
 This library uses [sharp](https://sharp.pixelplumbing.com/) for image processing.
 Sharp downloads native binaries automatically for most supported platforms.

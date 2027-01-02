@@ -1,6 +1,8 @@
-import { describe, it, expect, vi, afterEach } from "vitest";
-import { readFile } from "node:fs/promises";
+import { describe, it, expect, vi, afterAll, afterEach, beforeAll } from "vitest";
+import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
 import { basename, join } from "node:path";
+import sharp from "sharp";
 import { normalizeImage, normalizeImageWithSize } from "../../src/core/image.js";
 import { VisualAIImageError } from "../../src/errors.js";
 
@@ -62,7 +64,7 @@ describe("normalizeImage", () => {
       expect(result.base64).toBeTruthy();
     });
 
-    it("detects mime type from extension", async () => {
+    it("detects the mime type of a JPEG file", async () => {
       const result = await normalizeImage(join(FIXTURES_DIR, "small.jpg"));
       expect(result.mimeType).toBe("image/jpeg");
     });
@@ -203,6 +205,68 @@ describe("normalizeImage", () => {
       await expect(normalizeImage("data:image/png;base64,A")).rejects.toThrow(
         "Empty image data after base64 decode",
       );
+    });
+  });
+
+  describe("content that does not match its label", () => {
+    let dir: string;
+    let avif: Buffer;
+    const svg = Buffer.from(
+      '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"><rect width="9" height="9"/></svg>',
+    );
+
+    beforeAll(async () => {
+      dir = await mkdtemp(join(tmpdir(), "image-label-"));
+      avif = await sharp({ create: { width: 20, height: 20, channels: 3, background: "red" } })
+        .avif({ effort: 0 })
+        .toBuffer();
+    });
+
+    afterAll(async () => {
+      await rm(dir, { recursive: true, force: true });
+    });
+
+    const inputsLabelledJpeg: [string, (data: Buffer) => Promise<string>][] = [
+      [
+        "file path",
+        async (data) => {
+          const path = join(dir, "labelled.jpg");
+          await writeFile(path, data);
+          return path;
+        },
+      ],
+      [
+        "URL",
+        (data) => {
+          const response = new Response(new Uint8Array(data), {
+            headers: { "content-type": "image/jpeg" },
+          });
+          vi.stubGlobal("fetch", vi.fn().mockResolvedValue(response));
+          return Promise.resolve("https://example.com/labelled.jpg");
+        },
+      ],
+      ["data URL", (data) => Promise.resolve(`data:image/jpeg;base64,${data.toString("base64")}`)],
+    ];
+
+    describe.each(inputsLabelledJpeg)("%s", (_name, toInput) => {
+      it("rejects an AVIF labelled as JPEG before decoding it", async () => {
+        await expect(normalizeImageWithSize(await toInput(avif))).rejects.toThrow(
+          "Unable to detect image format from file content",
+        );
+      });
+
+      it("rejects an SVG labelled as JPEG before decoding it", async () => {
+        await expect(normalizeImageWithSize(await toInput(svg))).rejects.toThrow(
+          "Unable to detect image format from file content",
+        );
+      });
+
+      it("reports the real type of a PNG labelled as JPEG", async () => {
+        const png = await readFile(join(FIXTURES_DIR, "small.png"));
+        const result = await normalizeImage(await toInput(png));
+        expect(result.mimeType).toBe("image/png");
+        expect(result.data).toEqual(png);
+      });
     });
   });
 

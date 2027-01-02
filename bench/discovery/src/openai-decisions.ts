@@ -1,4 +1,4 @@
-import { z } from "zod";
+import { z } from "zod/v3";
 import {
   OPENAI_DECISIONS_JUDGE_PREFIX,
   createDecisionsPost,

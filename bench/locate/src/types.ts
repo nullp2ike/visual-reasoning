@@ -1,4 +1,4 @@
-import { z } from "zod";
+import { z } from "zod/v3";
 import { UsageInfoSchema } from "../../../src/types.js";
 
 // --- Ground truth: the target bank ---
