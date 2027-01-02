@@ -4,6 +4,7 @@ import {
   AskResultSchema,
   CheckResultSchema,
   CompareResultSchema,
+  IssueSchema,
   StatementResultSchema,
 } from "../types.js";
 import type { AskResult, CheckResult, CompareResult } from "../types.js";
@@ -42,7 +43,10 @@ export const CheckVideoResponseSchema = z.object({
 export const CheckImageResponseSchema = CheckVideoResponseSchema.extend({
   statements: z.array(StatementResultSchema.omit({ timestampSeconds: true })),
 });
-export const AskResponseSchema = AskResultSchema.omit({ usage: true });
+/** `boxes` is left out: only `AskBoxesResponseSchema` asks for it, in the model's coordinates. */
+export const AskResponseSchema = AskResultSchema.omit({ usage: true }).extend({
+  issues: z.array(IssueSchema),
+});
 /**
  * What `ask()` requests from strict structured-output providers, one schema per
  * media kind so the schema never requires a field its prompt does not mention.
@@ -60,6 +64,22 @@ export const AskImageResponseSchema = AskResponseSchema.omit({
 });
 export const AskFramesResponseSchema = AskResponseSchema.omit({ timestampReferences: true });
 export const AskNativeVideoResponseSchema = AskResponseSchema.omit({ frameReferences: true });
+/**
+ * What image `ask()` requests and parses when the caller wants boxes. `boxes`
+ * comes last in an issue so the model has described the issue before it places
+ * it, and the edges are named because models disagree on the order of a bare
+ * four-number array (Gemini's own format puts y first).
+ */
+export const AskBoxesResponseSchema = AskImageResponseSchema.extend({
+  issues: z.array(
+    IssueSchema.extend({
+      boxes: z.array(
+        z.object({ left: z.number(), top: z.number(), right: z.number(), bottom: z.number() }),
+      ),
+    }),
+  ),
+});
+export type AskBoxesResponse = z.infer<typeof AskBoxesResponseSchema>;
 export const CompareResponseSchema = CompareResultSchema.omit({ usage: true });
 /**
  * What `locate()` asks the model for: coordinates in whichever convention the
@@ -330,6 +350,10 @@ export function parseAskResponse(raw: string): Omit<AskResult, "usage"> {
     frameReferences: result.frameReferences ?? undefined,
     timestampReferences: result.timestampReferences ?? undefined,
   };
+}
+
+export function parseAskBoxesResponse(raw: string): AskBoxesResponse {
+  return parseResponse(raw, AskBoxesResponseSchema);
 }
 
 export function parseCompareResponse(raw: string): Omit<CompareResult, "usage"> {

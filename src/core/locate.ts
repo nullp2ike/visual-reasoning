@@ -3,9 +3,9 @@ import { VisualAIConfigError, VisualAIResponseParseError } from "../errors.js";
 import type { ImageSize, LocateCoordinates, LocateMatch, ProviderName } from "../types.js";
 import type { LocateResponse } from "./response.js";
 
-type Convention = Exclude<LocateCoordinates, "auto">;
+export type Convention = Exclude<LocateCoordinates, "auto">;
 
-/** The convention a `locate()` call uses: the caller's choice, or the provider's default. */
+/** The convention a `locate()` or `ask({ boxes })` call uses: the caller's choice, or the provider's default. */
 export function resolveLocateCoordinates(
   requested: LocateCoordinates | undefined,
   provider: ProviderName,
@@ -17,6 +17,25 @@ export function resolveLocateCoordinates(
   throw new VisualAIConfigError(
     `Invalid locate coordinates: ${value}. Expected "auto", "normalized", or "pixels".`,
   );
+}
+
+/** The range a convention allows on each axis, and how to describe it in an error. */
+export function coordinateBounds(
+  coordinates: Convention,
+  sentSize: ImageSize,
+): { xMax: number; yMax: number; range: string } {
+  if (coordinates === "pixels") {
+    return {
+      xMax: sentSize.width,
+      yMax: sentSize.height,
+      range: `the ${sentSize.width}x${sentSize.height} image`,
+    };
+  }
+  return {
+    xMax: LOCATE_NORMALIZED_SCALE,
+    yMax: LOCATE_NORMALIZED_SCALE,
+    range: `0-${LOCATE_NORMALIZED_SCALE}`,
+  };
 }
 
 export interface LocateMappingContext {
@@ -41,12 +60,7 @@ export function toLocateMatches(
   rawResponse: string,
 ): LocateMatch[] {
   const { coordinates, sentSize, originalSize } = context;
-  const xMax = coordinates === "pixels" ? sentSize.width : LOCATE_NORMALIZED_SCALE;
-  const yMax = coordinates === "pixels" ? sentSize.height : LOCATE_NORMALIZED_SCALE;
-  const range =
-    coordinates === "pixels"
-      ? `the ${sentSize.width}x${sentSize.height} image`
-      : `0-${LOCATE_NORMALIZED_SCALE}`;
+  const { xMax, yMax, range } = coordinateBounds(coordinates, sentSize);
 
   const matches = raw.map((match): LocateMatch => {
     for (const [axis, value, max] of [

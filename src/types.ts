@@ -170,6 +170,39 @@ export type CompareResult = z.infer<typeof CompareResultSchema> & {
 
 // --- ask() result ---
 
+const BoxEdgesSchema = z.object({
+  /** Left edge. */
+  x: z.number().nonnegative(),
+  /** Top edge. */
+  y: z.number().nonnegative(),
+  width: z.number().nonnegative(),
+  height: z.number().nonnegative(),
+});
+
+/** Zod schema for a region of an image where an issue is visible. */
+export const IssueBoxSchema = BoxEdgesSchema.extend({
+  /**
+   * The same box as fractions of the image's width and height, 0 to 1. The
+   * other fields are whole pixels of the image as it was passed in, before any
+   * resizing the library did.
+   */
+  normalized: BoxEdgesSchema,
+});
+/** A region of an image where an issue is visible. */
+export type IssueBox = z.infer<typeof IssueBoxSchema>;
+
+/** Zod schema for an issue reported by `ask()`. */
+export const AskIssueSchema = IssueSchema.extend({
+  /**
+   * Where the issue is visible, one box per affected element. Present only when
+   * `ask()` was called with `boxes`; empty when the issue has no particular
+   * place on the image.
+   */
+  boxes: z.array(IssueBoxSchema).optional(),
+});
+/** Issue reported by `ask()`, with its place on the image when `boxes` was set. */
+export type AskIssue = z.infer<typeof AskIssueSchema>;
+
 /**
  * Zod schema for results returned by `ask()`.
  *
@@ -180,7 +213,7 @@ export type CompareResult = z.infer<typeof CompareResultSchema> & {
  */
 export const AskResultSchema = z.object({
   summary: z.string(),
-  issues: z.array(IssueSchema),
+  issues: z.array(AskIssueSchema),
   /**
    * For video inputs, the indices of frames the model relied on to answer.
    * Indices are 0-based and refer to entries in `frames.timestampsSeconds`.
@@ -401,9 +434,25 @@ export interface CheckOptions {
   video?: VideoSamplingOptions;
 }
 
+/** Settings for the bounding boxes `ask()` returns with each issue. */
+export interface IssueBoxOptions {
+  /**
+   * Coordinate convention the model is asked to answer in. Defaults to
+   * `"auto"`. Change it only to compare conventions: the result is in
+   * original-image pixels either way.
+   */
+  coordinates?: LocateCoordinates;
+}
+
 /** Optional instructions for `ask()`. */
 export interface AskOptions {
   instructions?: readonly string[];
+  /**
+   * Also return where each issue is on the image, as `issues[].boxes`. Default
+   * `false`. Image input only: a video or `FramesInput` throws
+   * `VisualAIConfigError`. Draw the result with `drawIssueBoxes()`.
+   */
+  boxes?: boolean | IssueBoxOptions;
   /**
    * Frame-sampling configuration applied when the input is a video.
    * Ignored for image inputs. See `VideoSamplingOptions` for defaults.

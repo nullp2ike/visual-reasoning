@@ -9,6 +9,7 @@ TypeScript library for AI-powered visual assertions in E2E tests.
 - `pnpm lint` — Lint with ESLint
 - `pnpm format` — Format with Prettier
 - `pnpm typecheck` — Type check with tsc --noEmit
+- `pnpm find-issues <image...>` — Find issues in screenshots and write annotated copies (calls real models)
 - `pnpm build` — Build with tsup (ESM + CJS + .d.ts)
 
 ## Before every commit
@@ -36,6 +37,7 @@ Run all checks: `pnpm typecheck && pnpm lint && pnpm test && pnpm build`
 - **Image handling**: Always validate image input type and format before sending to providers. Auto-resize to provider limits.
 - **Video handling**: Auto-detect via magic bytes / extension / data URL. Probe duration before any provider call and reject videos exceeding `maxDurationSeconds` — on both delivery paths. Providers that accept video natively (Google) implement the optional `ProviderDriver.sendVideoMessage` and receive a `NormalizedVideo`; `video.mode` (`auto` | `native` | `frames`) decides in `src/core/client.ts` and `normalizeMedia` returns `{ kind: "native-video" }` for that path, with `result.video` / `timestampReferences` instead of `result.frames` / `frameReferences`. Everywhere else sampled frames are passed to providers as ordinary `NormalizedImage`s — drivers must stay format-agnostic. Frames that did not visibly change from the preceding kept frame are dropped in `src/core/frame-dedupe.ts` (on by default, for both video and pre-sampled `FramesInput`) before `saveDebugFrames` and before the provider call; surviving frames get contiguous `Frame.index` values so `frameReferences` stay valid, and the timeline prompt must state how many were dropped.
 - **`locate()` coordinates**: Results are always in pixels of the image the caller passed in, mapped back from whatever the model saw (`normalizeImageWithSize` returns both sizes). The convention the model answers in comes from `PROVIDER_LOCATE_COORDINATES`; change a provider's entry only on locate-benchmark evidence. A coordinate outside its convention's range throws `VisualAIResponseParseError` — never clamp it.
+- **`ask({ boxes })` coordinates**: Boxes follow the `locate()` rules above and share its convention table. The boxes prompt and schema are separate (`buildAskOutputSchemaBoxes`, `AskBoxesResponseSchema`), so `ask()` without `boxes` keeps the exact prompt and schema the discovery benchmark was run with.
 - **Errors over silent failures**: Throw typed errors (`VisualAIError` subclasses). Never swallow exceptions or return ambiguous results.
 - **Keep prompts in dedicated functions**: Prompt text lives in `src/core/prompt.ts` and `src/templates/*.ts`, not inline in provider drivers.
 

@@ -1,5 +1,6 @@
 // Client
 export { visualAI } from "./core/client.js";
+export { drawIssueBoxes } from "./core/annotate.js";
 
 // Constants
 export {
@@ -31,8 +32,11 @@ export type {
   ChangeEntry,
   Confidence,
   AskResult,
+  AskIssue,
   AskOptions,
   Issue,
+  IssueBox,
+  IssueBoxOptions,
   IssuePriority,
   IssueCategory,
   StatementResult,
@@ -73,7 +77,9 @@ export {
   ChangeEntrySchema,
   ConfidenceSchema,
   AskResultSchema,
+  AskIssueSchema,
   IssueSchema,
+  IssueBoxSchema,
   IssuePrioritySchema,
   IssueCategorySchema,
   StatementResultSchema,

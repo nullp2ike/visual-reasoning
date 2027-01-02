@@ -181,12 +181,32 @@ const result = await ai.ask(screenshot, "Check for accessibility issues", {
 });
 ```
 
+**Mark the issues on the screenshot.** Set `boxes: true` to also get where each issue is, and pass the result to `drawIssueBoxes()` for an annotated copy. Works with every provider.
+
+```typescript
+import { writeFile } from "node:fs/promises";
+import { drawIssueBoxes, visualAI } from "visual-ai-assertions";
+
+const { issues } = await ai.ask(screenshot, "What looks visually broken on this page?", {
+  boxes: true,
+});
+await writeFile("issues.png", await drawIssueBoxes(screenshot, issues));
+```
+
+- **`issues[].boxes` is a list**: one box per affected element, so a duplicated card gets two. It is empty when an issue has no particular place on the image. Something missing is boxed where it should have been.
+- **Boxes are in pixels of the image you passed in**, with the same box as 0-1 fractions in `normalized`.
+- **`drawIssueBoxes()` returns a PNG `Buffer`** the size of the input. Outlines are red, orange or blue for critical, major or minor. Badge 1 is `issues[0]`, and each number has its own badge colour, so the boxes of one issue are easy to match.
+- **Image input only.** A video or `FramesInput` with `boxes` throws `VisualAIConfigError`, and a box outside the image throws `VisualAIResponseParseError`.
+- **Placing issues can use more reasoning tokens.** If a call throws `VisualAITruncationError`, raise `maxTokens`.
+
+In this repository, `pnpm find-issues shot.png --model claude-sonnet-5-6,gemini-4-helium` does the same from the command line, writing an annotated PNG and a JSON file per model.
+
 **Returns:** `AskResult`
 
 ```typescript
 {
   summary: string;           // high-level analysis
-  issues: Issue[];           // categorized findings
+  issues: AskIssue[];        // categorized findings, with `boxes` when asked for
   usage?: {
     inputTokens: number;
     outputTokens: number;
@@ -601,11 +621,13 @@ The `VisualAIKnownError` union and `isVisualAIKnownError()` helper are useful wh
 
 ```typescript
 import type {
+  AskIssue,
   AskResult,
   CheckResult,
   CompareResult,
   Frame,
   FrameDedupeOptions,
+  IssueBox,
   LocateMatch,
   LocateOptions,
   LocateResult,

@@ -148,6 +148,53 @@ Example:
 }
 ${JSON_INSTRUCTIONS}`;
 
+export interface AskBoxesPromptOptions {
+  /** The convention the model answers in. */
+  readonly coordinates: Exclude<LocateCoordinates, "auto">;
+  /** Pixel size of the image as sent. Stated in the prompt for the pixel convention only. */
+  readonly imageSize: ImageSize;
+}
+
+function buildBoxCoordinatesRule({ coordinates, imageSize }: AskBoxesPromptOptions): string {
+  if (coordinates === "pixels") {
+    return `The image is ${imageSize.width} pixels wide and ${imageSize.height} pixels tall. Give the edges as whole pixel coordinates in this image: (0, 0) is the top-left corner, "left" and "right" go up to ${imageSize.width}, "top" and "bottom" go up to ${imageSize.height}.`;
+  }
+  return `Give the edges as whole numbers from 0 to ${LOCATE_NORMALIZED_SCALE}, relative to the image: "left" and "right" run from 0 at the left edge to ${LOCATE_NORMALIZED_SCALE} at the right edge, "top" and "bottom" from 0 at the top edge to ${LOCATE_NORMALIZED_SCALE} at the bottom edge.`;
+}
+
+/** `ASK_OUTPUT_SCHEMA_IMAGE` with each issue also placed on the image. */
+function buildAskOutputSchemaBoxes(options: AskBoxesPromptOptions): string {
+  return `Respond with a JSON object matching this exact structure:
+{
+  "summary": string,        // high-level analysis summary
+  "issues": [...]           // list of issues/findings, can be empty
+}
+${ISSUE_SCHEMA_INSTRUCTIONS.trimEnd()}
+- "boxes": where the issue is visible, as a list of { "left": number, "top": number, "right": number, "bottom": number }
+
+Prioritize issues by severity:
+- "critical": blocks functionality, breaks accessibility, data loss risk
+- "major": significant usability or visual problem
+- "minor": cosmetic issue, minor improvement suggestion
+
+Rules for "boxes":
+- Draw each box tightly around the affected element itself: the text, icon, badge, image or button that is wrong, not the card or section that contains it.
+- Use one box per affected element. If the issue is about how several elements relate (duplicated, overlapping, misaligned), box each of them.
+- If something is missing, box the empty place where it should be.
+- If the issue has no particular place on the image, use an empty list. Do not guess a place.
+- ${buildBoxCoordinatesRule(options)}
+
+Example:
+{
+  "summary": "Found 2 issues: a critical accessibility problem and a minor performance concern.",
+  "issues": [
+    { "priority": "critical", "category": "accessibility", "description": "Submit button has insufficient color contrast", "suggestion": "Increase contrast so text is clearly readable against the background", "boxes": [{ "left": 120, "top": 540, "right": 380, "bottom": 590 }] },
+    { "priority": "minor", "category": "performance", "description": "The page appears to have been captured before it finished loading", "suggestion": "Wait for the content to load before showing the page", "boxes": [] }
+  ]
+}
+${JSON_INSTRUCTIONS}`;
+}
+
 const ASK_OUTPUT_SCHEMA_VIDEO = `Respond with a JSON object matching this exact structure:
 {
   "summary": string,            // high-level summary of what happens across the timeline
@@ -279,6 +326,8 @@ export interface CheckPromptOptions {
 export interface AskPromptOptions {
   readonly instructions?: readonly string[];
   readonly media?: MediaContext;
+  /** Ask for a bounding box per issue. Image input only. */
+  readonly boxes?: AskBoxesPromptOptions;
 }
 
 export interface ComparePromptOptions {
@@ -368,7 +417,9 @@ export function buildAskPrompt(userPrompt: string, options?: AskPromptOptions): 
       ? ASK_OUTPUT_SCHEMA_VIDEO
       : media?.kind === "native-video"
         ? ASK_OUTPUT_SCHEMA_NATIVE_VIDEO
-        : ASK_OUTPUT_SCHEMA_IMAGE,
+        : options?.boxes
+          ? buildAskOutputSchemaBoxes(options.boxes)
+          : ASK_OUTPUT_SCHEMA_IMAGE,
   );
 
   return sections.join("\n\n");

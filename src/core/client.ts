@@ -18,6 +18,7 @@ import type {
   ElementsVisibilityOptions,
   FramesInput,
   ImageInput,
+  IssueBoxOptions,
   LayoutOptions,
   LocateOptions,
   LocateResult,
@@ -52,6 +53,7 @@ import {
 import { DIFF_ALLOWED_MODELS, generateAiDiff } from "./diff.js";
 import { DEFAULT_LOCATE_MAX_MATCHES } from "../constants.js";
 import { normalizeImage, normalizeImageWithSize } from "./image.js";
+import { toIssueBoxes } from "./issue-boxes.js";
 import { resolveLocateCoordinates, toLocateMatches } from "./locate.js";
 import { isFramesInput, isVideoInput, normalizeMedia, type NormalizedMedia } from "./media.js";
 import {
@@ -62,6 +64,7 @@ import {
   type MediaContext,
 } from "./prompt.js";
 import {
+  AskBoxesResponseSchema,
   AskFramesResponseSchema,
   AskImageResponseSchema,
   AskNativeVideoResponseSchema,
@@ -69,6 +72,7 @@ import {
   CheckVideoResponseSchema,
   CompareResponseSchema,
   LocateResponseSchema,
+  parseAskBoxesResponse,
   parseAskResponse,
   parseCheckResponse,
   parseCompareResponse,
@@ -146,10 +150,15 @@ export interface VisualAIClient {
    * `FramesInput` (`{ frames, fps? }`) to supply pre-sampled frames directly —
    * handled identically to a sampled timeline but without loading ffmpeg.
    *
+   * Set `boxes: true` on an image to also get where each issue is, as
+   * `issues[].boxes`, and pass them to `drawIssueBoxes()` for a marked-up copy.
+   *
    * @param input Image or video source as a buffer, URL, file path, or base64 string, or a `FramesInput` of pre-sampled frames.
    * @param prompt Prompt describing what to inspect in the input.
-   * @param options Optional additional instructions and video sampling overrides.
+   * @param options Optional additional instructions, bounding boxes, and video sampling overrides.
    * @returns A summary with any detected issues.
+   * @throws {VisualAIConfigError} When `boxes` is set for a video or frames input.
+   * @throws {VisualAIResponseParseError} When the model returns a box outside the image.
    * @throws {VisualAIImageError} When an image input cannot be loaded or decoded.
    * @throws {VisualAIVideoError} When a video input cannot be loaded, exceeds the duration cap, or ffmpeg is missing.
    * @throws {VisualAIError} When the provider rejects the request or returns invalid output.
@@ -342,6 +351,7 @@ const askSchemaOptionsByMedia = {
   video: toSchemaOptions(AskFramesResponseSchema),
   "native-video": toSchemaOptions(AskNativeVideoResponseSchema),
 } as const satisfies Record<MediaContext["kind"], SendMessageOptions>;
+const askBoxesSchemaOptions = toSchemaOptions(AskBoxesResponseSchema);
 const compareSchemaOptions = toSchemaOptions(CompareResponseSchema);
 const locateSchemaOptions = toSchemaOptions(LocateResponseSchema);
 
@@ -518,6 +528,48 @@ export function visualAI(config: VisualAIConfig = {}): VisualAIClient {
     });
   }
 
+  /** `ask()` on an image, with each issue's place on it. */
+  async function askWithBoxes(
+    input: MediaInput | FramesInput,
+    userPrompt: string,
+    options: AskOptions,
+    boxOptions: IssueBoxOptions,
+  ): Promise<AskResult> {
+    if (isFramesInput(input) || isVideoInput(input)) {
+      throw new VisualAIConfigError(
+        "ask() can return boxes for a single image only. Remove `boxes` for a video or frames input.",
+      );
+    }
+    const coordinates = resolveLocateCoordinates(boxOptions.coordinates, resolvedConfig.provider);
+    const { image, originalSize, sentSize } = await normalizeImageWithSize(
+      input,
+      maxImageDimension,
+    );
+    const prompt = buildAskPrompt(userPrompt, {
+      instructions: options.instructions,
+      boxes: { coordinates, imageSize: sentSize },
+    });
+    debugLog(resolvedConfig, "ask prompt", prompt, "prompt");
+
+    const response = await timedSendMessage(driver, [image], prompt, askBoxesSchemaOptions);
+    debugLog(resolvedConfig, "ask response", response.text, "response");
+
+    const { summary, issues } = parseAskBoxesResponse(response.text);
+    return {
+      summary,
+      issues: issues.map(({ boxes, ...issue }) => ({
+        ...issue,
+        boxes: toIssueBoxes(
+          boxes,
+          issue.description,
+          { coordinates, sentSize, originalSize },
+          response.text,
+        ),
+      })),
+      usage: processUsage("ask", response.usage, response.durationSeconds, resolvedConfig),
+    };
+  }
+
   return {
     async check(input, statements, options) {
       const stmts = Array.isArray(statements) ? statements : [statements];
@@ -559,6 +611,14 @@ export function visualAI(config: VisualAIConfig = {}): VisualAIClient {
 
     async ask(input, userPrompt, options) {
       return withErrorDebug(resolvedConfig, "ask", async () => {
+        if (options?.boxes) {
+          return askWithBoxes(
+            input,
+            userPrompt,
+            options,
+            options.boxes === true ? {} : options.boxes,
+          );
+        }
         const nativeVideo = resolveNativeVideo(
           input,
           options?.video,

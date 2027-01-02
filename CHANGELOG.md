@@ -4,10 +4,13 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [0.35.0] - 2026-12-30
+## [0.35.0] - 2027-01-02
 
 ### Added
 
+- **`ask()` can return where each issue is on the image.** Pass `{ boxes: true }` and every issue carries `boxes`: one per affected element, in whole pixels of the image you passed in, plus the same box as 0-1 fractions in `normalized`. An issue with no particular place on the image has an empty list. It works with every provider, on image input only: a video or `FramesInput` throws `VisualAIConfigError`. As with `locate()`, a box outside the image throws `VisualAIResponseParseError` instead of being clamped. Without the option, prompts and results are unchanged.
+- **`drawIssueBoxes(image, issues)` draws those boxes on the screenshot** and returns a PNG `Buffer`. Boxes are coloured by priority, and badges are numbered and coloured by the issue's position in the list.
+- New exported types `AskIssue`, `IssueBox` and `IssueBoxOptions`, and schemas `AskIssueSchema` and `IssueBoxSchema`.
 - **GPT-6.3 Astra (`gpt-6.3-astra`) and GPT-6.2 Sol (`gpt-6.2-sol`)** as supported OpenAI models, at **$8 / $40** and **$2 / $10 per MTok**. No driver changes were needed. `low` is the lowest `reasoningEffort` they accept; `minimal` returns HTTP 400. On the `golden` discovery bench (judged by `claude-haiku-5-5`, `medium` effort, 5 reps, 90 of 90 calls each), **GPT-6.2 Sol scored 100% recall with 0% flakiness**, up from GPT-6.1 Sol's 91%, at a 3.7s median and $0.0062 per run, the cheapest model so far with perfect recall. It is noisier than 6.1 Sol: 0.93 extras per run against 0.04, mostly low-contrast grey text, including on the clean control in all five runs. **GPT-6.3 Astra scored 87%** with 0.69 extras at $0.021 per run, and usually missed the -100% discount badge and the misaligned card heights. Available as `Model.OpenAI.GPT_6_3_ASTRA` and `Model.OpenAI.GPT_6_2_SOL`. The default OpenAI model is still `gpt-6.1-terra`.
 - **Six more OpenRouter models**, all in the discovery bench roster. Scores are from the same `golden` setup, 90 of 90 calls each:
 

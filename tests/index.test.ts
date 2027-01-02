@@ -6,6 +6,10 @@ describe("public API exports", () => {
     expect(mod.visualAI).toBeTypeOf("function");
   });
 
+  it("exports drawIssueBoxes function", () => {
+    expect(mod.drawIssueBoxes).toBeTypeOf("function");
+  });
+
   it("exports Zod schemas", () => {
     expect(mod.CheckResultSchema).toBeDefined();
     expect(mod.CompareResultSchema).toBeDefined();
@@ -19,6 +23,8 @@ describe("public API exports", () => {
     expect(mod.UsageInfoSchema).toBeDefined();
     expect(mod.LocateResultSchema).toBeDefined();
     expect(mod.LocateMatchSchema).toBeDefined();
+    expect(mod.AskIssueSchema).toBeDefined();
+    expect(mod.IssueBoxSchema).toBeDefined();
   });
 
   it("exports error classes", () => {
