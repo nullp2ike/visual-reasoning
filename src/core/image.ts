@@ -1,5 +1,4 @@
 import { readFile } from "node:fs/promises";
-import { extname } from "node:path";
 import sharp from "sharp";
 import { DEFAULT_MAX_IMAGE_DIMENSION } from "../constants.js";
 import { VisualAIImageError } from "../errors.js";
@@ -21,25 +20,17 @@ const SUPPORTED_FORMATS: ReadonlySet<SupportedMimeType> = new Set([
   "image/gif",
 ]);
 
-const EXTENSION_TO_MIME: Record<string, SupportedMimeType> = {
-  ".jpg": "image/jpeg",
-  ".jpeg": "image/jpeg",
-  ".png": "image/png",
-  ".webp": "image/webp",
-  ".gif": "image/gif",
-};
-
 const URL_FETCH_TIMEOUT_MS = 10_000;
 
 function isSupportedMimeType(value: string): value is SupportedMimeType {
   return SUPPORTED_FORMATS.has(value as SupportedMimeType);
 }
 
-function getMimeFromExtension(filePath: string): SupportedMimeType | undefined {
-  const ext = extname(filePath).toLowerCase();
-  return EXTENSION_TO_MIME[ext];
-}
-
+/**
+ * Identifies an image by its magic bytes. File extensions, Content-Type headers
+ * and data URL types are never trusted: a mislabelled file would otherwise reach
+ * sharp's decoders for formats this library does not accept, such as AVIF and SVG.
+ */
 function detectMimeType(data: Buffer): SupportedMimeType {
   // Check magic bytes
   if (data[0] === 0xff && data[1] === 0xd8 && data[2] === 0xff) {
@@ -87,9 +78,7 @@ async function resizeIfNeeded(
 
   // Fall back to sharp for other formats or when resizing is needed
   const pipeline = sharp(data);
-  const metadata = await pipeline.metadata();
-  const width = metadata.width ?? 0;
-  const height = metadata.height ?? 0;
+  const { width, height } = await pipeline.metadata();
 
   if (width <= maxDimension && height <= maxDimension) {
     return data;
@@ -117,31 +106,25 @@ async function loadFromFilePath(
     );
   }
 
-  const mimeType = getMimeFromExtension(filePath) ?? detectMimeType(fileData);
-  return { data: fileData, mimeType };
+  return { data: fileData, mimeType: detectMimeType(fileData) };
 }
 
 async function loadFromUrl(url: string): Promise<{ data: Buffer; mimeType: SupportedMimeType }> {
-  let result: { data: Buffer; contentType: string | null };
+  let data: Buffer;
   try {
-    result = await fetchToBuffer(url, URL_FETCH_TIMEOUT_MS);
+    ({ data } = await fetchToBuffer(url, URL_FETCH_TIMEOUT_MS));
   } catch (err) {
     throw new VisualAIImageError(
       `Failed to fetch image from URL: ${url} — ${err instanceof Error ? err.message : String(err)}`,
     );
   }
 
-  const { data, contentType } = result;
-  const mimeType =
-    contentType && isSupportedMimeType(contentType) ? contentType : detectMimeType(data);
-
-  return { data, mimeType };
+  return { data, mimeType: detectMimeType(data) };
 }
 
 function loadFromBase64(input: string): { data: Buffer; mimeType: SupportedMimeType } {
   // Handle data URLs: data:image/png;base64,iVBOR...
   let base64Data = input;
-  let mimeType: SupportedMimeType | undefined;
 
   if (isDataUrl(input)) {
     const parsed = parseDataUrl(input);
@@ -151,7 +134,6 @@ function loadFromBase64(input: string): { data: Buffer; mimeType: SupportedMimeT
     if (!isSupportedMimeType(parsed.mimeType)) {
       throw new VisualAIImageError(`Unsupported image format: ${parsed.mimeType}`);
     }
-    mimeType = parsed.mimeType;
     base64Data = parsed.base64Payload;
   }
 
@@ -166,7 +148,7 @@ function loadFromBase64(input: string): { data: Buffer; mimeType: SupportedMimeT
     throw new VisualAIImageError("Empty image data after base64 decode");
   }
 
-  return { data, mimeType: mimeType ?? detectMimeType(data) };
+  return { data, mimeType: detectMimeType(data) };
 }
 
 async function loadImage(
@@ -217,8 +199,8 @@ export async function normalizeImage(
 }
 
 async function readSize(data: Buffer): Promise<ImageSize> {
-  let width: number | undefined;
-  let height: number | undefined;
+  let width: number;
+  let height: number;
   try {
     ({ width, height } = await sharp(data).metadata());
   } catch (err) {
@@ -226,7 +208,7 @@ async function readSize(data: Buffer): Promise<ImageSize> {
       `Unable to read image dimensions: ${err instanceof Error ? err.message : String(err)}`,
     );
   }
-  if (width === undefined || height === undefined || width <= 0 || height <= 0) {
+  if (width <= 0 || height <= 0) {
     throw new VisualAIImageError("Unable to read image dimensions");
   }
   return { width, height };

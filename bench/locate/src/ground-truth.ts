@@ -208,9 +208,6 @@ export async function loadTargets(datasetDir: string): Promise<LoadedTargets> {
     const bytes = await readFile(join(datasetDir, file));
     imageSha256.set(file, sha256(bytes));
     const { width, height } = await sharp(bytes).metadata();
-    if (width === undefined || height === undefined) {
-      throw new Error(`Cannot read the size of ${join(datasetDir, file)}`);
-    }
     imageSizes.set(file, { width, height });
   }
   const outOfBounds = boundsProblems(bank, imageSizes);

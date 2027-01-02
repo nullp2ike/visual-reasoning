@@ -1,4 +1,4 @@
-import { z } from "zod";
+import { z } from "zod/v3";
 import { ConfidenceSchema, UsageInfoSchema } from "../../../src/types.js";
 
 // --- Ground truth: the statement bank ---

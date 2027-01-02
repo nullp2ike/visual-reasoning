@@ -62,8 +62,8 @@ export async function generateAiDiff(
 
   return {
     data: pngData,
-    width: meta.width ?? 0,
-    height: meta.height ?? 0,
+    width: meta.width,
+    height: meta.height,
     mimeType: "image/png",
   };
 }

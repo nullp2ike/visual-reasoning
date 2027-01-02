@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { buildCheckPrompt } from "../../../src/core/prompt.js";
 import { BENCH_DIR } from "../../shared/dataset.js";
 import { sha256 } from "../../shared/util.js";

@@ -1,4 +1,4 @@
-import { z } from "zod";
+import { z } from "zod/v3";
 import { retryWithBackoff } from "../../shared/util.js";
 import type { JudgeDecision, JudgeVerdict } from "./types.js";
 

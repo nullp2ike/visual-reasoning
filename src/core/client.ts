@@ -79,7 +79,7 @@ import {
   parseLocateResponse,
 } from "./response.js";
 import { zodToJsonSchema } from "zod-to-json-schema";
-import type { z } from "zod";
+import type { z } from "zod/v3";
 
 function toSchemaOptions(schema: z.ZodType): SendMessageOptions {
   return {
