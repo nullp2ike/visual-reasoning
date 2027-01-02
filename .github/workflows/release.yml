@@ -1,0 +1,128 @@
+name: Release
+
+# Publishes a version to npm, tags it and creates its GitHub release. Runs when a
+# version bump reaches main, and does nothing when package.json's version is
+# already tagged. Publishing waits for approval in the `npm` environment and
+# uses npm trusted publishing (OIDC), so there is no npm token. Setup and the
+# release steps are in AGENTS.md. npm's trusted publisher names this file:
+# renaming it breaks publishing.
+on:
+  push:
+    branches: [main]
+    paths: [package.json]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One release at a time; a newer one waits rather than cancelling a publish.
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    outputs:
+      release: ${{ steps.version.outputs.release }}
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read the version and its changelog section
+        id: version
+        run: |
+          version=$(jq -r .version package.json)
+          if ! [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::Only X.Y.Z versions are released, got '$version'."
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          tag=$(git ls-remote --tags origin "refs/tags/v$version")
+          if [ -n "$tag" ]; then
+            echo "v$version is already tagged; nothing to release." >> "$GITHUB_STEP_SUMMARY"
+            echo "release=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          awk -v v="$version" '$0 ~ "^## \\[" v "\\]" {f=1; next} f && /^## \[/ {exit} f' CHANGELOG.md > "$RUNNER_TEMP/notes.md"
+          if ! grep -q '[^[:space:]]' "$RUNNER_TEMP/notes.md"; then
+            echo "::error::CHANGELOG.md has no [$version] section."
+            exit 1
+          fi
+          {
+            echo "## v$version is ready to publish"
+            cat "$RUNNER_TEMP/notes.md"
+          } >> "$GITHUB_STEP_SUMMARY"
+          printf '\n---\n\n**npm:** [`visual-ai-assertions@%s`](https://www.npmjs.com/package/visual-ai-assertions/v/%s) · **Full changelog:** [CHANGELOG.md](https://github.com/%s/blob/v%s/CHANGELOG.md)\n' \
+            "$version" "$version" "$GITHUB_REPOSITORY" "$version" >> "$RUNNER_TEMP/notes.md"
+          mkdir release
+          mv "$RUNNER_TEMP/notes.md" release/notes.md
+          echo "release=true" >> "$GITHUB_OUTPUT"
+      - uses: pnpm/action-setup@v4
+        if: steps.version.outputs.release == 'true'
+      - uses: actions/setup-node@v4
+        if: steps.version.outputs.release == 'true'
+        with:
+          node-version: 22
+      - name: Check, build and pack
+        if: steps.version.outputs.release == 'true'
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm typecheck
+          pnpm lint
+          pnpm test
+          pnpm build
+          npm pack --ignore-scripts --pack-destination release
+      - uses: actions/upload-artifact@v4
+        if: steps.version.outputs.release == 'true'
+        with:
+          name: release
+          path: release/
+          if-no-files-found: error
+
+  # Publishes the tarball built above. It installs no dependencies, so no
+  # third-party install script runs with permission to publish.
+  publish:
+    needs: verify
+    if: needs.verify.outputs.release == 'true'
+    runs-on: ubuntu-latest
+    environment: npm
+    permissions:
+      contents: write
+      id-token: write
+    env:
+      VERSION: ${{ needs.verify.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: release
+          path: release
+      # npm trusted publishing needs Node 22.14+ and npm 11.5.1+.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      # Every step skips what an earlier, partly failed run already did, so the
+      # job can be re-run.
+      - name: Publish to npm
+        run: |
+          if [ "$(npm view "visual-ai-assertions@$VERSION" version 2>/dev/null)" = "$VERSION" ]; then
+            echo "visual-ai-assertions@$VERSION is already on npm."
+          else
+            npm publish "./release/visual-ai-assertions-$VERSION.tgz" --access public
+          fi
+      - name: Tag the commit
+        run: |
+          if [ -z "$(git ls-remote --tags origin "refs/tags/v$VERSION")" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git tag -a "v$VERSION" -m "v$VERSION"
+            git push origin "refs/tags/v$VERSION"
+          fi
+      - name: Create the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view "v$VERSION" > /dev/null 2>&1 ||
+            gh release create "v$VERSION" --title "v$VERSION" --notes-file release/notes.md --verify-tag --latest
