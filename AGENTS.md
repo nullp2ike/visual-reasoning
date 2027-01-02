@@ -71,15 +71,12 @@ Run all checks: `pnpm typecheck && pnpm lint && pnpm test && pnpm build`
 2. Add a `## [X.Y.Z]` section at the top of [`CHANGELOG.md`](./CHANGELOG.md) covering every user-visible change (Added / Changed / Fixed / Notes for upgraders)
 3. Run all checks: `pnpm typecheck && pnpm lint && pnpm test && pnpm build`
 4. Commit: `git commit -m "Bump to vX.Y.Z: <summary of changes>"`
-5. Tag: `git tag -a vX.Y.Z -m "vX.Y.Z: <summary>"`
-6. Push: `git push origin main --tags`
-7. Publish: `pnpm publish --access public`
-8. Create the GitHub release (a pushed tag alone does not create one, so GitHub keeps showing the previous version as latest). The body is the version's `CHANGELOG.md` section plus an npm / changelog footer:
+5. Get the commit onto `main`. Do not tag it or run `pnpm publish`.
+6. [`.github/workflows/release.yml`](./.github/workflows/release.yml) re-runs the checks and packs the tarball, then waits for the maintainer to approve the `npm` environment on the run's page. Once approved it publishes to npm, pushes the `vX.Y.Z` tag and creates the GitHub release from the changelog section. If it fails partway, use "Re-run failed jobs": finished steps are skipped.
 
-   ```bash
-   V=X.Y.Z
-   { awk -v v="$V" '$0 ~ "^## \\[" v "\\]" {f=1; next} f && /^## \[/ {exit} f' CHANGELOG.md
-     printf '\n---\n\n**npm:** [`visual-ai-assertions@%s`](https://www.npmjs.com/package/visual-ai-assertions/v/%s) · **Full changelog:** [CHANGELOG.md](https://github.com/nullp2ike/visual-reasoning/blob/v%s/CHANGELOG.md)\n' "$V" "$V" "$V"
-   } > /tmp/release-notes.md
-   gh release create "v$V" --title "v$V" --notes-file /tmp/release-notes.md --verify-tag --latest
-   ```
+The workflow releases only when the version has no tag, so pushing a tag by hand stops it from publishing.
+
+One-time setup, in this order:
+
+1. GitHub: Settings → Environments → New environment `npm`, with yourself as a required reviewer and deployment branches limited to `main`. Without the reviewer, releases publish with no approval.
+2. npmjs.com: `visual-ai-assertions` → Settings → Trusted publishing → GitHub Actions, with user `nullp2ike`, repository `visual-reasoning`, workflow `release.yml`, environment `npm`, and `npm publish` ticked as an allowed action. npm drops a new trusted publisher that has not published within 2 days, so add it just before the first release that uses it.
